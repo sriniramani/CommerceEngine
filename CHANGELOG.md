@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Simulated competitors, prices and seller facts for commerce publisher demos (`--demo`), always marked.
 - Mock barcodes, CSV input and a sample file (`data/sample_catalog.csv`) for commerce publisher demos. Mock drafts can never be sent.
 - Deployment files for AWS, Google Cloud, Azure and Docker (`deploy/`).
+- Project guide (`docs/project-guide.pdf`, `.docx`): requirements, current scope, a 34-capability roadmap with dollar targets, production readiness for agents, and review criteria. The demo video covers the design, security and roadmap parts.
 - QA scoring checks calls that mention the OTC benefit against the booklet's rules and prices.
 
 - `LICENSE` file (MIT) at the repo root.

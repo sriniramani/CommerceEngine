@@ -89,6 +89,7 @@ User-facing:
 - 5-tab Gradio UI: Analyze Call, Sales Assistant, Creative Studio, All MP3 History, Observability.
 - HealthSpring 2026 OTC catalog (628 items) with a sales assistant and a creative studio that publishes it. See [docs/healthspring.md](docs/healthspring.md).
 - Commerce publisher: checked drafts for a website, marketplaces and AI shopping feeds. See [docs/commerce-publisher.md](docs/commerce-publisher.md).
+- Project guide with requirements, current scope, roadmap and estimated value: [PDF](docs/project-guide.pdf), [Word](docs/project-guide.docx). Demo video: [docs/safeotc-demo.mp4](docs/safeotc-demo.mp4).
 - Upload or microphone-record audio, get a transcript with timestamps, an LLM-generated summary, weighted QA scores, and downloadable PDF and JSON reports.
 - Browse every past analysis on the History tab; click a row to load the full transcript and analysis.
 - Observability tab shows pipeline metrics, a LangSmith status panel, and the last 20 audit events.
