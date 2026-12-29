@@ -1,0 +1,20 @@
+{
+  "acetaminophen-limit-check": "69640944d425335bcdd16f5da6729c8b6daa88ee0837a2da511802c5725a2535",
+  "aetna-limit-check": "182f330e0fff87ef39f7f750cd48f6c5126b1ee60cf1292c226154991faa3811",
+  "allergy-check": "9e299864a1e1d8742df5b767b33e637778c6ec10b8dc7db3ef9635c3857caec9",
+  "california-rules-check": "7f7a683b9bbee1b0e3baf2d57c88a1c3c7ae29fd945fdec0b000528051947778",
+  "care-card-review": "80da4595efdb0fbee823631519979378a3f910eb796edd7cece9cd60b65ae161",
+  "care-card-writing": "034393906bae07ab020430a7f03807f24f1da3778547cef5c82944ee926c6951",
+  "catalog-edition-review": "0dec94f87d2f82ad61c31b3d0fa99273a1c44d55980ff793415f373c01b186c7",
+  "catalog-edition-writing": "19b6da7657dad8c450560ef56e6efa838cc1871f930195a4448a1b82c93102a0",
+  "commerce-kit-review": "83db36bacda2402484d8d81152d5f52df0117134b01ed1564640d4381fd0b877",
+  "commerce-kit-writing": "2d7c378d1e5f0c13fb344b6b45008e71daffc9db19ae53f7cb57d97d388cf4bf",
+  "duplicate-ingredient-check": "6086721deb204812173509647c806032f513e908def4d3267568bd8f9240596e",
+  "faa-fitness-to-fly": "79bca9fb22951841b18332a8967bdc8d84c4741b90ab25e656414f06f8746753",
+  "healthspring-benefit-check": "cee833d934db4bf3bb912a86f5cad69142609f96cf09bf0cdd01fbc27ca249fb",
+  "ingredient-normalization": "220cfddbb1456c7e5c7d597c8f833f969170a81ee240c8494ccb00e113d58605",
+  "intake-screening": "1ed47e181663c8e440073a20fe23623dd35ec405c056467a34c5b0591c2ba8b1",
+  "nsaid-stacking-check": "f4abd60c44eade49957043afed74e60aae2abf91c0f6b129116e9bc457807839",
+  "price-grounding-check": "be8b1bb7abcc3edb87187d2377f1f9ddfede83e7ff3c9db0bfe017a74db0aecb",
+  "service-quality-review": "308318d2168fd68e56b95ef7beba272cb675d183153a0f1935a7089767a59ef1"
+}

@@ -1,0 +1,49 @@
+# California rules for selling and advertising over-the-counter items.
+# source_read: the text we opened. "no" means the rule comes from general knowledge and was not
+# checked against its text. A California lawyer must confirm every rule before real use.
+checked_on: 2026-12-29
+rules:
+  - id: CA-P65
+    title: Proposition 65 warning beside each listed item
+    law: Cal. Code Regs. tit. 27, §§ 25602(b)-(c), 25603(a), 27001
+    source: https://www.law.cornell.edu/regulations/california/27-CCR-25602
+    source_read: "yes"
+    control: The warning is printed inside the item's own box in the catalog and in the shop.
+    limit: >-
+      We match listed active ingredients only. We can't see inactive ingredients, trace
+      contaminants or exposure levels, and the list we read was last changed on January 1, 2025.
+      Whether the law requires the warning, or an FDA-approved label takes its place, is for a lawyer.
+  - id: CA-DXM
+    title: No dextromethorphan for anyone under 18 without a prescription
+    law: Health & Safety Code §§ 11110, 11111 (SB 514, Stats. 2011, ch. 199)
+    source: https://www.leginfo.ca.gov/pub/11-12/bill/sen/sb_0501-0550/sb_514_bill_20110831_chaptered.html
+    source_read: As enacted in 2011. Later changes were not checked.
+    control: The age rule is printed beside the item, and checkout refuses a buyer under 18.
+    limit: >-
+      The law asks for government ID unless the buyer looks 25 or older. Checkout only has the birth
+      date the buyer types, so the seller must still check ID.
+  - id: CA-PRIVACY
+    title: No use of a person's health details for marketing
+    law: Civil Code § 1798.140 (sensitive personal information), CCPA regulations § 7001
+    source: https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf
+    source_read: CCPA regulations only
+    control: Editions are built for a described group. The studio can't read member records.
+    limit: Health plans have further duties under HIPAA and state medical privacy law.
+  - id: CA-ADS
+    title: No untrue or misleading advertising
+    law: Business & Professions Code § 17500
+    source: ""
+    source_read: "no"
+    control: Prices and names are checked against the booklet. Health claims and superlatives are blocked.
+    limit: Automatic wording checks can miss a misleading impression, so a person must review.
+
+# Ingredients in this catalog that are on the Proposition 65 list (27 CCR 27001).
+prop65:
+  aspirin: {listed_as: aspirin, harm: reproductive, type: "developmental, female", cas: 50-78-2, listed: 1990-07-01}
+  nicotine: {listed_as: nicotine, harm: reproductive, type: developmental, cas: 54-11-5, listed: 1990-04-01}
+  fluticasone: {listed_as: fluticasone propionate, harm: reproductive, type: developmental, cas: 80474-14-2, listed: 1998-05-15}
+  phenazopyridine: {listed_as: phenazopyridine, harm: cancer, type: cancer, cas: 94-78-0, listed: 1988-01-01}
+prop65_not_applied:
+  neomycin: Listed as "Neomycin sulfate (internal use)". The catalog's neomycin items go on the skin.
+
+age_18: [dextromethorphan]

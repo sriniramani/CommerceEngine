@@ -1,0 +1,60 @@
+# What a catalog edition can cover, and ready-made audiences. An audience describes a group.
+# It must never hold one person's health details (see CA-PRIVACY in data/safety/california.yaml).
+needs:
+  pain:
+    label: Aches and pain
+    sections: [Pain Relievers & Fever Reducers]
+    skip: 'children|urinary'
+    medicine: true
+    no_medicine: ["1859", "1761"]
+  skin_pain:
+    label: Pain relief for the skin
+    sections: [Pain Relief Aids]
+    skip: 'epsom'
+    medicine: true
+    no_medicine: ["1859", "1761"]
+  cuts:
+    label: Cuts and scrapes
+    sections: [First Aid]
+    only: 'adhesive bandage|band-aid|nexcare|bacitracin|antibiotic|neosporin|gauze pad|peroxide'
+    medicine: false
+  allergy:
+    label: Allergies
+    sections: [Allergy]
+    skip: 'children'
+    medicine: true
+    no_medicine: ["1052"]
+  cough_cold:
+    label: Cough and cold
+    sections: [Cold & Flu]
+    only: 'cough|mucus|mucinex|tussin|cold|vapor'
+    medicine: true
+  heartburn:
+    label: Heartburn and acid
+    sections: [Antacids & Acid Reducers]
+    skip: 'simethicone'
+    medicine: true
+  quit_smoking:
+    label: Quitting smoking
+    sections: [Smoking Cessation]
+    medicine: true
+  sun:
+    label: Sun care
+    sections: [Skin & Sun Care]
+    only: 'sunscreen'
+    medicine: false
+
+presets:
+  - name: Pilots over 50
+    needs: [pain, cuts, allergy]
+    avoid: []
+    non_drowsy: true
+    pilots: true
+  - name: Members who avoid aspirin and NSAIDs
+    needs: [pain, skin_pain, cough_cold]
+    avoid: [aspirin, nsaids]
+  - name: Members on a tight budget
+    needs: [pain, cuts, cough_cold]
+    max_price: 8
+  - name: Members who plan to quit smoking
+    needs: [quit_smoking]

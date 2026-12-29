@@ -1,0 +1,34 @@
+{
+ "source": "Before-You-Combine-OTC-Checklist.pdf (U.S. Pain Foundation)",
+ "method": "Typed from the PDF, shortened",
+ "checks": [
+  {
+   "topic": "Know the active ingredients",
+   "ask": "What does the Drug Facts label list?",
+   "skill": "ingredient-normalization"
+  },
+  {
+   "topic": "Check for duplicate ingredients",
+   "ask": "Is the same ingredient or drug class in another medicine?",
+   "skill": "duplicate-ingredient-check"
+  },
+  {
+   "topic": "Verify the timing and dose",
+   "ask": "When was the last dose, how much, and when is the next allowed?",
+   "skill": null
+  },
+  {
+   "topic": "Consider interactions and health conditions",
+   "ask": "Is there kidney disease, liver disease, high blood pressure or a bleeding disorder?",
+   "skill": "nsaid-stacking-check"
+  }
+ ],
+ "nsaids": [
+  "ibuprofen",
+  "naproxen sodium",
+  "aspirin",
+  "magnesium salicylate",
+  "diclofenac sodium"
+ ],
+ "topical_products_count": true
+}

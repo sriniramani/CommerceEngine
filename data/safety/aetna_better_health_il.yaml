@@ -1,0 +1,58 @@
+# Aetna Better Health OTC list (Illinois). Items not listed here are not on Aetna's list.
+# page = page of otc-il_limits.pdf. A limit counts every item in the group together.
+plan: Aetna_Better_Health_OTC
+notice: ALL OTC PRODUCTS REQUIRE A PRESCRIPTION
+covered:
+  - {listed_as: OTC bacitracin topical ointment, page: 1, items: ["1020"]}
+  - {listed_as: OTC clotrimazole (vaginal use), page: 1, items: ["1115"]}
+  - {listed_as: "OTC miconazole vaginal suppositories, cream", page: 1, items: ["1117"]}
+  - listed_as: "OTC acetaminophen tablets, capsules, suppositories, liquids, drops"
+    page: 1
+    items: ["1001", "1105", "1311", "1423", "2051", "2058"]
+    quote: QLL= up to 4 grams APAP/day
+  - {listed_as: "OTC EC aspirin 81 mg, 325 mg", page: 1, items: ["1002", "1096"]}
+  - {listed_as: OTC aspirin 325 mg, page: 1, items: ["1095"]}
+  - {listed_as: OTC ibuprofen, page: 1, items: ["1004", "2050"]}
+  - {listed_as: OTC naproxen, page: 1, items: ["1097", "1104"]}
+  - listed_as: OTC nicotine patch
+    page: 1
+    items: ["1369", "1370", "1371"]
+    quote: Duration for all formulary smoking cessation meds=84 days/year
+    limit: {max: 84, unit: days, per: year, units_per_package: 14}
+  - {listed_as: OTC capsaicin, page: 1, items: ["1367"]}
+  - {listed_as: hydrocortisone (prescription and OTC forms covered), page: 1, items: ["1074"]}
+  - {listed_as: OTC glucose chewable tablets, page: 1, items: ["1997"]}
+  - {listed_as: OTC loperamide, page: 2, items: ["1133"]}
+  - {listed_as: OTC hemorrhoidal cream, page: 2, items: ["1248"]}
+  - {listed_as: OTC famotidine, page: 2, items: ["1108"]}
+  - listed_as: OTC omeprazole
+    page: 2
+    items: ["1970", "1966", "2053"]
+    quote: QLL=120 tabs /30 days
+    limit: {max: 120, unit: tablets, per: 30 days, units_per_package: 42}
+  - {listed_as: OTC bisacodyl, page: 2, items: ["1128"]}
+  - {listed_as: OTC docusate, page: 2, items: ["1126"]}
+  - {listed_as: OTC glycerin, page: 2, items: ["1125"]}
+  - listed_as: OTC MIRALAX
+    page: 2
+    items: ["1969"]
+    quote: QLL=510 g/30 days
+    limit: {max: 510, unit: g, per: 30 days, units_per_package: 235}  # 8.3 oz
+  - {listed_as: "OTC antacid liquid, suspension", page: 2, items: ["1006"]}
+  - {listed_as: OTC calcium antacid tablet, page: 2, items: ["1346", "2019"]}
+  - {listed_as: OTC effervescent pain relief, page: 2, items: ["1313", "1314"]}
+  - {listed_as: OTC calcium carbonate 600 mg + D, page: 2, items: ["1373"]}
+  - {listed_as: OTC ferrous gluconate, page: 2, items: ["1417"]}
+  - {listed_as: OTC ferrous sulfate, page: 2, items: ["1376"]}
+  - {listed_as: "OTC multivitamins (generic, adult multivitamins)", page: 2, items: ["1385", "1393", "1392"]}
+  - {listed_as: OTC niacin, page: 3, items: ["1394"]}
+  - {listed_as: OTC pyridoxine (vitamin B6), page: 3, items: ["1388"]}
+  - {listed_as: "OTC vitamin C 500, 1000 mg", page: 3, items: ["1017", "1706"]}
+  - {listed_as: OTC vitamin D, page: 3, items: ["1390", "1973", "1978"]}
+  - {listed_as: OTC thiamine (vitamin B1), page: 3, items: ["1016"]}
+  - {listed_as: OTC artificial tears, page: 3, items: ["1192"]}
+  - {listed_as: "cetirizine OTC tablets, OTC Zyrtec", page: 3, items: ["2003", "2301", "2302", "2303"]}
+  - {listed_as: OTC diphenhydramine, page: 3, items: ["1009", "1308", "1428", "1927"]}
+  - {listed_as: "OTC loratadine, OTC Claritin", page: 3, items: ["1611", "2033", "2300"]}
+  - {listed_as: "OTC MUCINEX, DM", page: 3, items: ["2063", "2514"]}
+  - {listed_as: OTC nasal spray (Afrin), page: 3, items: ["1091"]}

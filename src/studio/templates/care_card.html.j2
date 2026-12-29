@@ -1,0 +1,32 @@
+<article style="background:{{ palette.paper }};color:{{ palette.dark }};border:2px solid {{ palette.dark }};border-radius:6px;font-family:'Open Sans','Segoe UI',Arial,sans-serif;font-size:16px;line-height:1.5;overflow:hidden">
+<header style="background:{{ palette.dark }};color:#ffffff;padding:18px 20px">
+<h2 style="margin:0;font-size:24px;color:#ffffff">{{ card.copy_text.headline }}</h2>
+<p style="margin:6px 0 0;color:#ffffff">{{ card.copy_text.opening }}</p>
+</header>
+<p style="margin:0;padding:10px 20px;font-weight:700;color:#ffffff;background:{{ '#1B5E20' if card.allergy_cleared else '#7A4100' }}">Allergies: {{ card.allergy_badge }}</p>
+{% if card.faa_badge %}
+<p style="margin:0;padding:10px 20px;font-weight:700;color:#ffffff;background:{{ {'DO NOT FLY': '#B00020', 'Ground trial first': '#7A4100', 'Ask your AME first': '#7A4100'}.get(card.faa_badge, '#1B5E20') }}">Flying: {{ card.faa_badge }}</p>
+{% endif %}
+<div style="padding:8px 20px 16px">
+{% for i in card.items %}
+<section style="padding:12px 0;border-bottom:1px solid {{ palette.dark }}">
+<div style="display:flex;justify-content:space-between;gap:12px"><strong>{{ i.name }}{{ i.marks }}</strong><strong style="white-space:nowrap">{{ i.quantity }} × {{ i.price }}</strong></div>
+<div>Item {{ i.item_number }}{% if i.size %}, {{ i.size }}{% endif %}</div>
+<div>Active ingredients: {{ i.ingredients }}</div>
+{% if i.faa_text %}
+<div style="margin-top:4px{% if i.faa_status == 'NO_GO' %};color:#B00020{% endif %}"><strong>{{ i.faa_label }}.</strong> {{ i.faa_text }}</div>
+{% endif %}
+</section>
+{% endfor %}
+<p style="display:flex;justify-content:space-between;margin:12px 0;font-size:18px;font-weight:700"><span>Total before tax</span><span>{{ card.total }}</span></p>
+{% macro block(title, lines) %}
+{% if lines %}
+<h3 style="margin:14px 0 4px;font-size:17px;color:{{ palette.primary }}">{{ title }}</h3>
+<ul style="margin:0;padding-left:20px">{% for ln in lines %}<li>{{ ln }}</li>{% endfor %}</ul>
+{% endif %}
+{% endmacro %}
+{{ block("Before you use these", card.reminders) }}
+{{ block(card.plan_name, card.benefit) }}
+{{ block("Important", ([card.faa_text] if card.faa_text else []) + card.legal) }}
+</div>
+</article>

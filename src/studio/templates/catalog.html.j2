@@ -1,0 +1,90 @@
+{% from "_product.html.j2" import marks, legal_block %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ d.brand }} {{ d.program }} Catalog</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.5 "Open Sans","Segoe UI",Arial,sans-serif;color:{{ palette.dark }};background:{{ palette.paper }}}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header{background:{{ palette.dark }};color:#fff;padding:36px 0}
+header h1{font-size:34px;line-height:1.2;margin:0 0 16px}
+header p{margin:0 0 8px;max-width:38em}
+header .cta{font-weight:700;margin-top:16px}
+.tools{position:sticky;top:0;background:{{ palette.tint }};padding:14px 0;border-bottom:2px solid {{ palette.primary }}}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:end}
+label{display:block;font-size:16px;font-weight:600}
+input,select{font:inherit;padding:8px 10px;min-height:46px;border:2px solid {{ palette.dark }};border-radius:4px;background:#fff;color:inherit;width:100%}
+.tools label{flex:1 1 260px}
+:focus-visible{outline:3px solid {{ palette.primary }};outline-offset:2px}
+h2{background:{{ palette.dark }};color:#fff;font-size:22px;padding:10px 14px;margin:32px 0 0}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:16px;padding:10px 8px;color:{{ palette.primary }}}
+td{padding:8px;border-bottom:1px solid {{ palette.dark }}}
+td img{display:block;width:72px;height:52px;object-fit:contain}
+.price{text-align:right;font-weight:700;white-space:nowrap}
+footer{font-size:16px;margin:40px 0;padding-top:16px;border-top:2px solid {{ palette.dark }}}
+@media(max-width:640px){
+ thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ tr{display:grid;grid-template-columns:84px 1fr auto;padding:10px 0;border-bottom:1px solid {{ palette.dark }}}
+ tr[hidden]{display:none}
+ td{border:0;padding:2px 6px}
+ .pic{grid-row:1/4}.num{grid-column:2}.price{grid-column:3;grid-row:1}.name,.size{grid-column:2/4}
+}
+@media print{.tools{display:none}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>{{ asset.headline.text }}</h1>
+{% for claim in asset.body %}
+<p>{{ claim.text }}</p>
+{% endfor %}
+<p class="cta">{{ asset.call_to_action.text }}</p>
+</div></header>
+<div class="tools"><div class="wrap">
+<label>Search by name or item number<input id="q" type="search" autocomplete="off"></label>
+<label>Section<select id="s"><option value="">All sections</option>
+{% for name, _ in sections %}
+<option>{{ name }}</option>
+{% endfor %}
+</select></label>
+</div></div>
+<main class="wrap">
+<p id="count" role="status">{{ d.products|length }} items</p>
+{% for name, products in sections %}
+<section data-name="{{ name }}">
+<h2>{{ name }}</h2>
+<table>
+<thead><tr><th>Item #</th><th>Photo</th><th>Product</th><th>Strength and size</th><th class="price">Price</th></tr></thead>
+<tbody>
+{% for p in products %}
+<tr><td class="num">{{ p.item_number }}</td><td class="pic">{% if image(p.item_number) %}<img loading="lazy" src="{{ image(p.item_number) }}" alt="{{ p.name }}">{% endif %}</td><td class="name">{{ p.name }}{{ marks(p) }}</td><td class="size">{{ [p.strength, p.packaging]|select|join(", ") }}</td><td class="price">{{ p.price }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</section>
+{% endfor %}
+{{ legal_block(legal, material_line) }}
+</main>
+<script>
+const q=document.getElementById("q"),s=document.getElementById("s"),count=document.getElementById("count");
+function filter(){
+  const words=q.value.toLowerCase().split(/\s+/).filter(Boolean);let n=0;
+  document.querySelectorAll("section").forEach(sec=>{
+    const inSection=!s.value||sec.dataset.name===s.value;let shown=0;
+    sec.querySelectorAll("tbody tr").forEach(row=>{
+      const text=row.textContent.toLowerCase();
+      row.hidden=!(inSection&&words.every(w=>text.includes(w)));
+      if(!row.hidden)shown++;
+    });
+    sec.hidden=!shown;n+=shown;
+  });
+  count.textContent=n?n+(n===1?" item":" items"):"No items match. Try a shorter word.";
+}
+q.addEventListener("input",filter);s.addEventListener("change",filter);
+</script>
+</body>
+</html>

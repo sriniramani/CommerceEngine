@@ -1,0 +1,103 @@
+# Commerce publisher
+
+Turns catalog items into drafts for a website, marketplaces, ads, creators and AI shopping agents. It checks the drafts, then stops for a person. Use it in **Staff tools > Sales channels**, or from the command line.
+
+```bash
+python -m src.publisher.pipeline --items 1344,1004,2033,1095 --output output
+```
+
+## Steps
+
+| | Step | File |
+|---|---|---|
+| 1 | Read market facts | `src/publisher/amazon.py` |
+| 2 | Write titles, search text, questions and answers | `src/publisher/content.py` |
+| 3 | Write bullets and answers to concerns | `src/publisher/content.py` |
+| 4 | Fill six zones | `src/publisher/zones.py` |
+| 5 | Check the finished files against the source | `src/publisher/audit.py` |
+
+All five are fixed rules. No language model is used, so the same input gives the same files.
+
+## Output
+
+| Zone | Files |
+|---|---|
+| Website | `index.html`, `items/*.html`, `jsonld_graph.json` |
+| Marketplaces | `channels/amazon.json`, `walmart.json`, `target_plus.json`, `shopify.json` |
+| Search and AI answers | `channels/google_merchant.json`, `answer_engines.json` |
+| Ads | `channels/ads.json` |
+| Creators | `channels/creators.json` |
+| AI shopping agents | `channels/acp_feed.json`, `ucp_profile.json` |
+
+`catalog_manifest.json` holds one record per product. The command line also writes `amazon_mcp_orchestration.json`: the market report, what each channel needs, and a log in which each entry seals the one before it.
+
+Walmart, Target Plus and Shopify files use plain field names. Match them to the partner's current template before upload.
+
+## Facts only you have
+
+The booklet has no barcodes, maker names, costs, stock or selling prices. Until you give them, each channel lists what is missing. Pass a JSON or CSV file with `--input`. A CSV has an `item_number` column and the same field names:
+
+```json
+{"1004": {"may_sell": true, "price_cents": 899, "cost_cents": 300, "fee_cents": 250,
+          "conversion_rate": 0.1, "gtin": "…", "brand": "…", "product_type": "…",
+          "image_url": "https://…", "availability": "in_stock", "asin": "…"}}
+```
+
+`may_sell` is your confirmation that you have the right, and any channel approval, to sell the item there. The booklet lists plan benefit items. It does not give that right. Amazon may also ask for approval and a Drug Facts label for medicines.
+
+Market facts come from `--live`, or from a file passed with `--market`. The file needs a `source` and an `as_of` date. With neither, they are `UNAVAILABLE`, unless you ask for a demo.
+
+## Simulated facts for a demo
+
+```bash
+python -m src.publisher.pipeline --demo --output output
+```
+
+`--demo`, or **Simulate missing facts** on the staff screen, makes up everything nobody has given: three competitors and their prices, sales rank, review scores, your price, cost, fees, order rate, brand, barcode, stock and permission to sell. The same item always gets the same values. Facts you give are kept.
+
+Everything made up is marked `simulated` or `mock_values`. Those drafts can never be marked ready or sent to Amazon, their values stay off the web pages, and `--demo` can't be combined with `--live`. The code is in `src/publisher/demo.py`.
+
+### Mock barcodes only
+
+```bash
+python -m src.publisher.pipeline --input data/sample_catalog.csv --brand "MobilityCommerce" --mock-barcodes --output output
+```
+
+`--mock-barcodes` fills each missing barcode with a valid-looking number that starts with 952. [GS1 keeps that prefix for examples](https://gs1.org/prefixes), so it can't belong to a real product. The prices, costs, fees, order rates and brand in the sample CSV are made up too.
+
+Drafts with mock values say `"mock_values": true` and can never be ready, get an approval code or be sent to Amazon. Mock values stay off the web pages. A real barcode is never replaced.
+
+`--brand` sets the seller's name in the shopping feed and creator briefs. The web pages keep the catalog's name.
+
+## Rules
+
+- The plan's price stays off marketplaces. Comparisons with Amazon's prices are for staff only.
+- California warnings follow the item into every channel.
+- Structured data must match the page. Google stopped showing question-and-answer results in May 2026, so that markup now serves other readers only.
+- A missing barcode is reported. Google's `identifier_exists: no` is only for products known to have none.
+- A click bid is set only if 15% of the price is left after cost, fees and ads. Change this in `src/publisher/publisher.yaml`.
+- AI shopping agents can't check out. The allergy, age and flying checks run only in our own checkout.
+- Every page says "Material ID: pending. Not for distribution" and asks search engines not to list it.
+
+## Writing to Amazon
+
+1. Set `SP_API_CLIENT_ID`, `SP_API_CLIENT_SECRET`, `SP_API_REFRESH_TOKEN` and `SP_API_SELLER_ID` as environment variables. `SP_API_MARKETPLACE_ID` is optional and defaults to the US. AWS keys are not needed.
+2. Run with `--input` and `--live`. Read the drafts. The run prints an approval code if any are ready.
+3. Run again with `--live --approve-amazon-writes CODE --approved-by "Name"`.
+
+The code stands for those exact drafts, so any change needs a new review. Amazon checks every listing first, and one error stops them all. The staff screen and the MCP server can't write to Amazon.
+
+**Tested only with a stand-in for Amazon.** No Amazon account was available.
+
+## MCP
+
+`config/amazon_mcp.json` has two servers and no secrets.
+
+- `amazon-selling-partner`: Amazon's own connector, in beta for US stores. You sign in through Seller Central. Its writes follow Amazon's approval steps, not the ones above.
+- `commerce-publisher`: `get_competitive_intel` and `draft_product` from this project. It has no tool that publishes.
+
+The npm package `amazon-sp-api-mcp-server` did not exist when checked in December 2026. Don't install it if it appears later without checking who published it.
+
+## Sources
+
+[Amazon connector](https://github.com/amzn/selling-partner-agentic-toolkit) · [Listing preview](https://developer-docs.amazon.com/sp-api/docs/preview-errors-before-creating-a-listing) · [OpenAI product feed](https://developers.openai.com/commerce/specs/file-upload/products.md) · [UCP](https://ucp.dev/latest/specification/overview/) · [Google merchant listings](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing) · [Google identifier rule](https://support.google.com/merchants/answer/6324478)

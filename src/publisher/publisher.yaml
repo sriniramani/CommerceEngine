@@ -1,0 +1,41 @@
+# Limits for the commerce publisher. Every number here is a policy choice for a person to set.
+default_items: ["1344", "1004", "2033", "1095"]
+max_items: 20
+
+ads:
+  margin_floor_pct: 15        # what must be left of the price after cost, fees and ads
+  max_cost_per_click_cents: 150
+  negative_keywords: [prescription, overdose, cure, kids, baby, pregnancy]
+
+amazon:
+  max_title: 200
+  max_bullets: 5
+
+creators:
+  disclosure: "#ad Paid partnership with {brand}."
+  rules:
+    - Put the disclosure at the start of the post and say it aloud in a video.
+    - Say only what the brief says. Show the item's own package and label.
+    - Do not talk about your own health results or tell people what to take.
+    - Never post as an ordinary customer, in reviews, or in a forum without the disclosure.
+
+# What each channel needs before a draft can go live. Names are fields of SellerInfo.
+channels:
+  amazon: [may_sell, price_cents, gtin, brand, product_type]
+  walmart: [may_sell, price_cents, gtin, brand]
+  target_plus: [may_sell, price_cents, gtin, brand]
+  shopify: [may_sell, price_cents]
+  google_merchant: [may_sell, page_url, image_url, availability, brand, gtin]
+  acp_feed: [may_sell, page_url, image_url, brand]
+needs:
+  may_sell: confirmation that you may sell it here
+  price_cents: your selling price (the booklet's price is a plan benefit price)
+  gtin: the barcode number (GTIN)
+  brand: the maker's brand name
+  product_type: the Amazon product type
+  page_url: a public page for the item
+  image_url: a public picture of the item
+  availability: whether it is in stock
+  cost_cents: your cost
+  fee_cents: marketplace fees for one sale
+  conversion_rate: orders per click

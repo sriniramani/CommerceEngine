@@ -1,0 +1,45 @@
+{% from "_product.html.j2" import marks, legal_block %}
+{# Shared by email, landing page, direct mail and social. Tables and inline styles, because
+   email programs drop most other CSS. #}
+{% set width = {"EMAIL": 600, "LANDING_PAGE": 960, "DIRECT_MAIL": 720, "PAID_SOCIAL": 540}[asset.channel] %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ asset.headline.text }}</title>
+<style>footer p{font-size:16px;line-height:1.5;margin:0 0 10px}</style>
+</head>
+<body style="margin:0;background:{{ palette.tint }};color:{{ palette.dark }};font-family:'Open Sans','Segoe UI',Arial,sans-serif;font-size:18px;line-height:1.5">
+<table role="presentation" align="center" cellpadding="0" cellspacing="0" style="width:100%;max-width:{{ width }}px;margin:0 auto;background:{{ palette.paper }}">
+<tr><td style="background:{{ palette.dark }};color:#ffffff;padding:32px 28px">
+<h1 style="margin:0;font-size:30px;line-height:1.25">{{ asset.headline.text }}</h1>
+</td></tr>
+<tr><td style="padding:24px 28px 8px">
+{% for claim in asset.body %}
+<p style="margin:0 0 14px">{{ claim.text }}</p>
+{% endfor %}
+</td></tr>
+<tr><td style="padding:0 28px">
+<table cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse">
+<tr><th scope="col" colspan="2" align="left" style="padding:8px 0;color:{{ palette.primary }}">Item</th><th scope="col" align="right" style="padding:8px 0;color:{{ palette.primary }}">Price</th></tr>
+{% for p in products %}
+<tr>
+<td style="width:84px;padding:8px 8px 8px 0;border-top:1px solid {{ palette.dark }}">{% if image(p.item_number) %}<img src="{{ image(p.item_number) }}" alt="{{ p.name }}" width="76" style="display:block">{% endif %}</td>
+<td style="padding:8px 8px 8px 0;border-top:1px solid {{ palette.dark }}"><strong>{{ p.name }}{{ marks(p) }}</strong><br>{{ [p.strength, p.packaging]|select|join(", ") }}<br>Item {{ p.item_number }}</td>
+<td align="right" style="padding:8px 0;border-top:1px solid {{ palette.dark }};font-weight:700">{{ p.price }}</td>
+</tr>
+{% endfor %}
+</table>
+</td></tr>
+<tr><td style="padding:24px 28px">
+{% if asset.channel == "DIRECT_MAIL" %}
+<p style="margin:0;font-size:22px;font-weight:700">{{ asset.call_to_action.text }}</p>
+{% else %}
+<a href="https://{{ d.website }}" style="display:inline-block;background:{{ palette.primary }};color:#ffffff;padding:14px 22px;border-radius:4px;font-weight:700;text-decoration:none">{{ asset.call_to_action.text }}</a>
+{% endif %}
+</td></tr>
+<tr><td style="padding:8px 28px 28px">{{ legal_block(legal, material_line) }}</td></tr>
+</table>
+</body>
+</html>

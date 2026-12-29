@@ -1,0 +1,37 @@
+# Hard rules for member-facing copy. Product names are removed before the word checks,
+# so an item called "Dye-Free" does not trip the "free" rule.
+max_reading_grade: 8.0
+
+prohibited:
+  - id: G-04-FREE
+    pattern: '\bfree\b'
+    reason: '"Free" is not allowed for plan benefits.'
+    fix: 'Say "included with your plan" or "at no added cost".'
+  - id: G-04-UNLIMITED
+    pattern: '\b(unlimited|no limits?)\b'
+    reason: The benefit has a set quarterly amount.
+    fix: Describe the quarterly allowance.
+  - id: G-04-GUARANTEE
+    pattern: '\b(guarante\w+|risk[- ]free|100%)'
+    reason: Guarantees are not allowed.
+    fix: Remove the guarantee.
+  - id: G-04-HEALTH
+    pattern: '\b(cures?|cured|heals?|healed|treats?|prevents?|clinically proven|doctor[- ]recommended|eliminates?)\b'
+    reason: This reads as a medical claim that the catalog does not make.
+    fix: Name the item without saying what it does for health.
+  - id: G-04-SUPERLATIVE
+    pattern: '\b(best|cheapest|lowest|greatest|amazing|number one|top[- ]rated)\b|#1\b'
+    reason: Superlatives need proof that the catalog does not give.
+    fix: Remove the superlative.
+  - id: G-04-SAVINGS
+    pattern: '\b(save (?:money|big|\$)|savings|discount|bargain)\b'
+    reason: The catalog says its prices may be higher than in stores.
+    fix: State the catalog price only.
+  - id: G-04-PRESSURE
+    pattern: '\b(act now|hurry|limited time|last chance|don.t miss)\b'
+    reason: Pressure tactics are not allowed in Medicare marketing.
+    fix: State the quarter end date plainly.
+  - id: G-04-ENDORSEMENT
+    pattern: '\b(medicare|cms|government)[- ](approved|endorsed|recommended)\b'
+    reason: Medicare does not endorse plans or products.
+    fix: Remove the endorsement.

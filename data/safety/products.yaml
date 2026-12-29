@@ -1,0 +1,267 @@
+# Active ingredients of each catalog item. The booklet rarely prints them, so most are inferred
+# from the product name, strength and usual US formula. The app says so and points to the label.
+#   "name 25"            strength per unit in mg (only used for acetaminophen)
+#   "a + b"              combination product
+#   trailing "?"         the exact formula is uncertain: "may contain"
+#   items in `topical`   used on the skin, eyes, nose or mouth, not swallowed
+ingredients:
+  # Allergy
+  "1927": diphenhydramine 25
+  "2003": cetirizine 10
+  "1008": chlorpheniramine 4
+  "2300": loratadine 10
+  "1009": diphenhydramine 25
+  "1308": diphenhydramine 25
+  "1428": diphenhydramine 12.5
+  "1804": fexofenadine 180
+  "1946": fluticasone
+  "2033": loratadine 10
+  "1611": loratadine 10
+  "1881": triamcinolone
+  "1922": levmetamfetamine
+  "1091": oxymetazoline
+  "1052": sodium chloride
+  "2301": cetirizine 10
+  "2302": cetirizine 10
+  "2303": cetirizine 10
+  # Antacids
+  "1313": aspirin 325 + sodium bicarbonate ?
+  "1314": aspirin 325 + sodium bicarbonate ?
+  "1006": aluminum hydroxide + magnesium hydroxide + simethicone
+  "1346": calcium carbonate 500
+  "1949": esomeprazole 20
+  "1108": famotidine 10
+  "1970": omeprazole 20
+  "1966": omeprazole 20
+  "2053": omeprazole 20
+  "1800": simethicone 80
+  "2019": calcium carbonate 1000
+  # Yeast
+  "2428": probiotic
+  "1115": clotrimazole
+  "1117": miconazole
+  "1119": tioconazole
+  # Digestive
+  "1316": alpha-galactosidase
+  "1128": bisacodyl 5
+  "1969": polyethylene glycol 3350
+  "1126": docusate sodium 100
+  "1130": docusate sodium 50 + sennosides 8.6
+  "1733": sodium phosphates
+  "1124": sennosides 15
+  "1155": bulk-forming fiber
+  "2429": probiotic
+  "1125": glycerin
+  "2200": loperamide 2 + simethicone
+  "1067": lactase
+  "1133": loperamide 2
+  "1889": magnesium citrate
+  "1011": magnesium hydroxide
+  "2213": probiotic
+  "1317": bismuth subsalicylate
+  "1045": bismuth subsalicylate 262
+  "1318": bismuth subsalicylate
+  # Anti-fungal
+  "1135": miconazole ?
+  "1047": clotrimazole + tolnaftate + terbinafine ?
+  "1874": miconazole
+  "1046": terbinafine
+  "1064": tolnaftate
+  # Cold and flu
+  "1360": benzocaine + menthol
+  "1166": chlorpheniramine 4 + dextromethorphan 30
+  "1056": menthol
+  "1833": menthol
+  "1834": menthol
+  "1054": guaifenesin
+  "1323": dextromethorphan 20 + guaifenesin 200
+  "1180": guaifenesin 200
+  "2063": guaifenesin 600
+  "2514": guaifenesin 600 + dextromethorphan 30
+  "1178": guaifenesin 400 + dextromethorphan 20
+  "1965": guaifenesin 1200 + dextromethorphan 60
+  "1357": dextromethorphan 10 + phenylephrine 5 + acetaminophen 325
+  "1931": sodium chloride
+  "1176": benzocaine + menthol ?
+  "1904": phenol
+  "1164": camphor + eucalyptus oil + menthol
+  # Lips
+  "1152": docosanol
+  "1256": camphor + menthol + phenol + dimethicone ?
+  "1255": camphor + menthol + salicylic acid ?
+  "1153": dimethicone ?
+  "1359": benzalkonium chloride
+  # Dental
+  "2311": menthol + methyl salicylate + eucalyptus oil
+  "2313": fluoride
+  "1454": benzocaine
+  "1286": benzocaine
+  "1831": fluoride
+  "1838": fluoride
+  "1914": fluoride
+  "1414": fluoride
+  "1903": fluoride
+  "1716": fluoride
+  # Eye and ear
+  "1192": artificial tears
+  "2326": artificial tears
+  "1190": carbamide peroxide
+  "1363": carbamide peroxide
+  "1199": tetrahydrozoline ?
+  "1806": tetrahydrozoline ?
+  "1061": tetrahydrozoline
+  "1801": olopatadine
+  "1807": olopatadine
+  "2325": eye gel lubricant
+  "1906": eye ointment base
+  "1910": isopropyl alcohol + glycerin ?
+  # First aid
+  "1200": isopropyl alcohol
+  "2004": isopropyl alcohol
+  "1201": benzalkonium chloride ?
+  "1020": bacitracin
+  "1142": lidocaine + benzalkonium chloride
+  "2060": diphenhydramine + zinc acetate
+  "1926": lidocaine
+  "1144": pramoxine + zinc acetate
+  "1140": diphenhydramine + zinc acetate
+  "2055": menthol + zinc oxide
+  "1074": hydrocortisone
+  "1228": hydrogen peroxide
+  "1867": deet
+  "1796": deet
+  "1868": deet
+  "1203": povidone-iodine
+  "1713": isopropyl alcohol
+  "1229": isopropyl alcohol
+  "2393": naloxone
+  "1326": neomycin + polymyxin b + bacitracin + pramoxine
+  "2018": petrolatum
+  "1014": neomycin + polymyxin b + bacitracin
+  "2057": petrolatum
+  # Foot care
+  "1238": salicylic acid
+  "1236": salicylic acid
+  "2390": salicylic acid
+  "1240": miconazole + zinc oxide + menthol ?
+  # Hemorrhoids
+  "1066": phenylephrine + petrolatum
+  "1247": phenylephrine
+  "1364": witch hazel
+  "1248": phenylephrine + pramoxine + glycerin + petrolatum
+  "1895": witch hazel
+  "1098": witch hazel
+  # Incontinence section
+  "1300": petrolatum + lanolin
+  "1302": zinc oxide + dimethicone ?
+  "1202": petrolatum + zinc oxide ?
+  "1508": oxybutynin
+  # Motion sickness
+  "1264": meclizine 25
+  "1263": dimenhydrinate 50
+  "1366": meclizine 12.5
+  # Pain relief aids
+  "2425": menthol + lidocaine ?
+  "1809": methyl salicylate + menthol ?
+  "2229": diclofenac sodium
+  "1924": trolamine salicylate ?
+  "1944": menthol
+  "2355": diclofenac sodium
+  "1980": menthol + methyl salicylate
+  "1845": magnesium sulfate
+  "1846": menthol
+  "1871": lidocaine
+  "1923": menthol
+  "1475": menthol + methyl salicylate ?
+  "2386": lidocaine + menthol ?
+  "1739": methyl salicylate + menthol
+  "1979": camphor + menthol
+  # Pain relievers
+  "1423": acetaminophen 80
+  "1105": acetaminophen 500
+  "1001": acetaminophen 325
+  "2050": ibuprofen 200
+  "1104": naproxen sodium 220
+  "1311": acetaminophen 650
+  "1095": aspirin 325
+  "1096": aspirin 325
+  "1002": aspirin 81
+  "1802": aspirin 81
+  "2426": phenazopyridine 99.5
+  "1720": aspirin 500 + caffeine 32.5
+  "1367": capsaicin
+  "2052": acetaminophen 250 + aspirin 250 + caffeine 65
+  "1004": ibuprofen 200
+  "1097": naproxen sodium 220
+  "1365": acetaminophen 250 + aspirin 250 + caffeine 65
+  "1332": acetaminophen 500 + diphenhydramine 25
+  "2058": acetaminophen 500
+  "2051": acetaminophen 325
+  "2036": methenamine 162 + sodium salicylate ?
+  # Lice, skin
+  "1271": pyrethrins + piperonyl butoxide ?
+  "1076": benzoyl peroxide
+  "1368": ammonium lactate
+  "2225": petrolatum
+  "1821": calamine + zinc oxide
+  "2513": salicylic acid
+  "2056": salicylic acid
+  "2359": salicylic acid
+  # Sleep, smoking, warts
+  "2363": melatonin 10
+  "2224": melatonin 1.5
+  "2360": melatonin 10
+  "2361": melatonin 5
+  "2362": diphenhydramine 25 + doxylamine 25 ?
+  "1276": diphenhydramine 25 + doxylamine 25 ?
+  "1372": nicotine 4
+  "1281": nicotine 4
+  "1369": nicotine 21
+  "1370": nicotine 14
+  "1371": nicotine 7
+  "1288": salicylic acid
+  "1075": salicylic acid
+  # Supplements that share an ingredient with a medicine
+  "1879": melatonin 5
+  "1971": melatonin 2.5
+  "2232": magnesium citrate
+  "1291": calcium carbonate ?
+  "1373": calcium carbonate ?
+
+# Medicine or supplement whose active ingredients we do not know. Never reported as cleared.
+unknown: ["2427", "2305", "1077", "2312", "1817", "1818", "1841", "1196", "1803", "1808", "1872",
+  "1839", "2335", "2391", "1947", "1215", "1738", "2511", "2324", "2387", "2047", "1870", "1869",
+  "1065", "1908", "1284", "2434", "2435", "1070", "2433", "2432", "1893", "2356", "1852", "2022"]
+
+# Sections where an item that is not listed above is still a supplement to check by label.
+supplement_sections: [Vitamins & Minerals, Nutritional Supplements]
+supplements: ["1997", "2315", "2316", "2317", "2318", "2319", "2320"]
+
+# Not here on purpose: the nasal inhaler (1922) and throat spray (1904). The FAA guide allows
+# "almost all" skin products (page 7), and that must not clear a stimulant breathed through the nose.
+topical: ["1946", "1881", "1091", "1052", "1115", "1117", "1119", "1135", "1047", "1874", "1046",
+  "1064", "1931", "1164", "1152", "1256", "1255", "1153", "1359", "2311", "2313", "1454", "1286",
+  "1831", "1838", "1914", "1414", "1903", "1716", "1192", "2326", "1190", "1363", "1199", "1806", "1061",
+  "1801", "1807", "2325", "1906", "1910", "1200", "2004", "1201", "1020", "1142", "2060", "1926", "1144",
+  "1140", "2055", "1074", "1228", "1867", "1796", "1868", "1203", "1713", "1229", "1326", "2018", "1014",
+  "2057", "1238", "1236", "2390", "1240", "1066", "1247", "1364", "1248", "1895", "1098", "1300", "1302",
+  "1202", "2425", "1809", "2229", "1924", "1944", "2355", "1980", "1845", "1846", "1871", "1923", "1475",
+  "2386", "1739", "1979", "1367", "1271", "1076", "1368", "2225", "1821", "2513", "2056", "2359", "1288",
+  "1075",
+  # Formula unknown, but used on the skin, mouth or eyes (or a kit of dressings).
+  "2305", "1077", "2312", "1817", "1818", "1841", "1196", "1803", "1808", "1872", "1839", "2335", "2391",
+  "1947", "1215", "1738", "2511", "1065", "1908", "1284", "2434", "2435", "1070", "2433", "2432", "1893",
+  "2356", "1852", "2022"]
+
+# Hours between doses when this product differs from the usual interval of its ingredients.
+interval:
+  "1965": 12   # extended release
+  "2514": 12   # "12-Hr" in the name
+  "1311": 8    # 650 mg extended release
+  "1180": 4
+  "1054": 4
+
+# Most acetaminophen tablets a typical US Drug Facts label allows in 24 hours. The member's own
+# label wins. Children's items are dosed by weight, so they have no entry.
+max_acetaminophen_units: {"1001": 10, "2051": 10, "1105": 6, "2058": 6, "1311": 6, "1357": 10,
+  "2052": 2, "1365": 8, "1332": 2}

@@ -1,0 +1,5 @@
+item_number,mock,price_cents,cost_cents,fee_cents,conversion_rate,brand
+1344,true,699,180,250,0.10,Example Brand
+1004,true,899,260,270,0.12,Example Brand
+2033,true,799,240,260,0.12,Example Brand
+1095,true,749,210,260,0.10,Example Brand

@@ -1,0 +1,112 @@
+# Active ingredients the safety checks know about.
+#   fda       name in the FDA OTC list (2010); omit when that list does not have it
+#   aliases   brand names and other words members use
+#   classes   groups that share an allergy or a stacking risk
+#   counts_as another ingredient this one contains or turns into
+#   interval  hours between doses on typical US Drug Facts labels (NOT from the booklet)
+#   faa       go | no_go, from the FAA OTC guide (08/28/2024) with its page. Omit when not listed
+#   wait      hours before flying, only when the FAA guide prints a figure for this ingredient
+acetaminophen: {fda: acetaminophen, aliases: [tylenol, apap, paracetamol, panadol], interval: 6, faa: go, page: 5}
+ibuprofen: {fda: ibuprofen, aliases: [advil, motrin], classes: [nsaid], interval: 8, faa: go, page: 5}
+naproxen sodium: {aliases: [naproxen, aleve, naprosyn], classes: [nsaid], interval: 12, faa: go, page: 5}
+aspirin: {fda: aspirin, aliases: [bayer, ecotrin, acetylsalicylic acid, baby aspirin], classes: [nsaid, salicylate], interval: 6, faa: go, page: 5}
+magnesium salicylate: {fda: magnesium salicylate, aliases: ["doan's", doans], classes: [nsaid, salicylate], interval: 6}
+sodium salicylate: {fda: sodium salicylate, classes: [nsaid, salicylate], interval: 6}
+diclofenac sodium: {aliases: [diclofenac, voltaren], classes: [nsaid], interval: 6, faa: go, page: 5, note: The guide lists muscle rubs as safe to fly but does not name diclofenac.}
+caffeine: {fda: caffeine, interval: 6, faa: go, page: 5}
+capsaicin: {fda: capsaicin, interval: 8, faa: go, page: 5}
+lidocaine: {fda: lidocaine, aliases: [lidoderm], interval: 12, faa: go, page: 5, note: Keep lidocaine off your hands and open wounds. It can lower blood pressure.}
+methyl salicylate: {fda: methyl salicylate, classes: [salicylate], interval: 8, faa: go, page: 5}
+trolamine salicylate: {fda: trolamine salicylate, classes: [salicylate], interval: 8, faa: go, page: 5}
+camphor: {fda: camphor, interval: 8, faa: go, page: 5}
+menthol: {fda: menthol, interval: 8}
+phenazopyridine: {aliases: [azo standard, pyridium], interval: 8, faa: go, page: 7, note: Allowed after a ground trial with no side effects and with symptoms resolved.}
+methenamine: {fda: methenamine, interval: 6}
+
+fexofenadine: {aliases: [allegra], interval: 24, faa: go, page: 3}
+loratadine: {aliases: [claritin, alavert], interval: 24, faa: go, page: 3}
+cetirizine: {aliases: [zyrtec], classes: [sedating], interval: 24, faa: no_go, page: 3}
+levocetirizine: {aliases: [xyzal], classes: [sedating], counts_as: cetirizine, interval: 24, faa: no_go, page: 3}
+chlorpheniramine: {fda: chlorpheniramine maleate, aliases: [chlor-trimeton, chlortrimeton, coricidin], classes: [sedating], interval: 6, faa: no_go, wait: 120, page: 2}
+brompheniramine: {fda: brompheniramine maleate, aliases: [dimetapp], classes: [sedating], interval: 6, faa: no_go, page: 3}
+diphenhydramine: {fda: diphenhydramine hydrochloride, aliases: [benadryl, zzzquil], classes: [sedating], interval: 6, faa: no_go, wait: 60, page: 2}
+doxylamine: {fda: doxylamine succinate, aliases: [unisom], classes: [sedating], interval: 6, faa: no_go, wait: 60, page: 2}
+meclizine: {fda: meclizine hydrochloride, aliases: [bonine, antivert], classes: [sedating], interval: 24, faa: no_go, page: 3}
+dimenhydrinate: {fda: dimenhydrinate, aliases: [dramamine], classes: [sedating], counts_as: diphenhydramine, interval: 6, faa: no_go, page: 3}
+melatonin: {interval: 24, faa: go, page: 3, note: Taken at the wrong time it can cause daytime drowsiness.}
+
+fluticasone: {aliases: [flonase], classes: [corticosteroid], interval: 24, faa: go, page: 4}
+triamcinolone: {aliases: [nasacort], classes: [corticosteroid], interval: 24, faa: go, page: 4}
+oxymetazoline: {fda: oxymetazoline hydrochloride (aqueous), aliases: [afrin], interval: 12, faa: go, page: 4, note: Be careful if you have a heart condition and go easy on caffeine.}
+phenylephrine: {fda: phenylephrine hydrochloride, aliases: [sudafed pe], interval: 4, faa: go, page: 4, note: Be careful if you have a heart condition and go easy on caffeine.}
+pseudoephedrine: {fda: pseudoephedrine hydrochloride, aliases: [sudafed], interval: 6, faa: go, page: 4, note: Be careful if you have a heart condition and go easy on caffeine.}
+levmetamfetamine: {fda: levmetamfetamine, aliases: [], interval: 2}
+sodium chloride: {fda: sodium chloride, aliases: [saline], faa: go, page: 4}
+guaifenesin: {fda: guaifenesin, aliases: [mucinex, robitussin], interval: 12, faa: go, page: 4}
+dextromethorphan: {fda: dextromethorphan, aliases: [delsym], interval: 6, faa: no_go, page: 4}
+benzocaine: {fda: benzocaine, aliases: [orajel, cepacol], classes: [caine], interval: 6}
+phenol: {fda: phenol, interval: 2}
+eucalyptus oil: {fda: eucalyptus oil, aliases: [eucalyptus], interval: 8}
+
+bismuth subsalicylate: {fda: bismuth subsalicylate, aliases: [pepto-bismol, pepto bismol, pepto, kaopectate], classes: [salicylate], interval: 1, faa: go, page: 5}
+loperamide: {aliases: [imodium], faa: no_go, page: 5, note: It can cause dizziness. Daily use may need a special issuance.}
+magnesium citrate: {fda: magnesium citrate (oral), faa: no_go, page: 6}
+magnesium hydroxide: {fda: magnesium hydroxide, aliases: [milk of magnesia], interval: 24, faa: go, page: 6}
+magnesium sulfate: {fda: magnesium sulfate, aliases: [epsom salt]}
+aluminum hydroxide: {fda: aluminum hydroxide, aliases: [maalox], interval: 6, faa: go, page: 6}
+calcium carbonate: {fda: calcium carbonate, aliases: [tums], interval: 6, faa: go, page: 6}
+sodium bicarbonate: {fda: sodium bicarbonate, aliases: [baking soda], interval: 4}
+simethicone: {fda: simethicone, interval: 6}
+omeprazole: {aliases: [prilosec], classes: [ppi], interval: 24, faa: go, page: 6}
+esomeprazole: {aliases: [nexium], classes: [ppi], counts_as: omeprazole, interval: 24, faa: go, page: 6}
+famotidine: {aliases: [pepcid], interval: 12, faa: go, page: 6}
+polyethylene glycol 3350: {aliases: [miralax, clearlax], interval: 24, faa: go, page: 6}
+docusate sodium: {fda: docusate sodium, aliases: [docusate, colace], interval: 24, faa: go, page: 6}
+sennosides: {fda: sennosides a and b, aliases: [senna, senokot, ex-lax], interval: 12, faa: go, page: 6}
+bisacodyl: {fda: bisacodyl, aliases: [dulcolax], interval: 24, faa: go, page: 6}
+bulk-forming fiber: {aliases: [benefiber, metamucil, psyllium, methylcellulose], interval: 8, faa: go, page: 6}
+sodium phosphates: {aliases: [fleet], interval: 24}
+glycerin: {fda: glycerin}
+lactase: {}
+alpha-galactosidase: {}
+probiotic: {aliases: [probiotics]}
+
+oxybutynin: {aliases: [oxytrol], faa: no_go, page: 7, note: It can cause sedation and dizziness.}
+olopatadine: {aliases: [pataday], interval: 24, faa: go, page: 7}
+artificial tears: {faa: go, page: 7, note: Eye drops can blur your vision for a short time.}
+eye gel lubricant: {classes: [eye_gel], faa: no_go, page: 7, note: Do not use eye ointment or gel during flight. Blurry vision may last for minutes.}
+eye ointment base: {aliases: [], classes: [eye_gel], faa: no_go, page: 7, note: Do not use eye ointment or gel during flight. Blurry vision may last for minutes.}
+tetrahydrozoline: {fda: tetrahydrozoline hydrochloride, aliases: [visine]}
+naloxone: {aliases: [narcan], faa: no_go, page: 5, note: If it is given, do not fly until cleared by the FAA.}
+nicotine: {aliases: [nicoderm, nicorette]}
+carbamide peroxide: {fda: carbamide peroxide}
+
+hydrocortisone: {fda: hydrocortisone, aliases: [cortizone], classes: [corticosteroid], interval: 6, faa: go, page: 7}
+clotrimazole: {fda: clotrimazole, aliases: [lotrimin], classes: [azole], interval: 12, faa: go, page: 7}
+miconazole: {fda: miconazole nitrate, aliases: [monistat], classes: [azole], interval: 12, faa: go, page: 7}
+tioconazole: {classes: [azole], faa: go, page: 7}
+terbinafine: {aliases: [lamisil], interval: 12, faa: go, page: 7}
+tolnaftate: {fda: tolnaftate, aliases: [tinactin], interval: 12, faa: go, page: 7}
+pramoxine: {fda: pramoxine hydrochloride, interval: 6, faa: go, page: 7}
+bacitracin: {fda: bacitracin, interval: 8}
+neomycin: {fda: neomycin sulfate, aliases: [neosporin], interval: 8}
+polymyxin b: {fda: polymyxin b sulfate (combination only), aliases: [polymyxin], interval: 8}
+benzoyl peroxide: {fda: benzoyl peroxide}
+salicylic acid: {fda: salicylic acid, classes: [salicylate]}
+benzalkonium chloride: {fda: benzalkonium chloride}
+povidone-iodine: {fda: povidone-iodine, aliases: [iodine, betadine]}
+isopropyl alcohol: {fda: isopropyl alcohol, aliases: [rubbing alcohol]}
+hydrogen peroxide: {fda: hydrogen peroxide}
+zinc oxide: {fda: zinc oxide}
+zinc acetate: {fda: zinc acetate}
+calamine: {fda: calamine}
+petrolatum: {fda: petrolatum, aliases: [vaseline, petroleum jelly]}
+lanolin: {fda: lanolin}
+dimethicone: {fda: dimethicone}
+witch hazel: {fda: witch hazel}
+docosanol: {aliases: [abreva]}
+ammonium lactate: {}
+deet: {}
+pyrethrins: {aliases: [pyrethrin]}
+piperonyl butoxide: {fda: piperonyl butoxide (combination)}
+fluoride: {}

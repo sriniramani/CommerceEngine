@@ -1,0 +1,24 @@
+# Local copy with TLS:  docker compose -f deploy/docker-compose.yml up --build
+# Then open https://localhost (your browser will warn about the local certificate).
+services:
+  app:
+    build: {context: .., dockerfile: deploy/Dockerfile}
+    environment:
+      SAFEOTC_ENV: dev # local keys and simulation; never for real members
+      SAFEOTC_PUBLIC_URL: https://localhost
+      SAFEOTC_ADMIN_KEY: ${SAFEOTC_ADMIN_KEY:?set a random value}
+      SAFEOTC_REVIEWER_KEY: ${SAFEOTC_REVIEWER_KEY:-}
+      SAFEOTC_A2A_KEY: ${SAFEOTC_A2A_KEY:-}
+      FORWARDED_ALLOW_IPS: "*" # only Caddy can reach this container
+    volumes: [data:/data]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+  proxy:
+    image: caddy:2
+    environment: {SITE: localhost, UPSTREAM: "app:8000"}
+    ports: ["443:443"]
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "certs:/data"]
+    depends_on: [app]
+volumes: {data: {}, certs: {}}

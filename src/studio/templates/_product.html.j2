@@ -1,0 +1,9 @@
+{% macro marks(p) %}{% if p.part_b_d %}*{% endif %}{% if p.dual_purpose %} ‡{% endif %}{% endmacro %}
+{% macro legal_block(legal, material_line) %}
+<footer>
+{% for block in legal %}
+<p>{{ block }}</p>
+{% endfor %}
+<p>{{ material_line }}</p>
+</footer>
+{% endmacro %}

@@ -1,0 +1,51 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- HealthSpring 2026 OTC catalog (`data/catalog/`) and the ingestion that builds it from the booklet PDF (`src/catalog/`).
+- Sales Assistant tab (`src/sales/`): product search, cart, allowance tracking, benefit questions, order list PDF, and QA scoring of chats.
+- Creative Studio tab (`src/studio/`): strategist, copywriter, visual director, compliance auditor and project manager on LangGraph, human approval, and a ZIP with the web and print catalog.
+- Optional read-only MCP server for the catalog (`src/catalog/mcp_server.py`).
+- Two tables, `sales_orders` and `campaigns`, created at startup. Existing tables are unchanged.
+- SafeOTC platform (`safeotc/`, `agents/`, `frontend/`): six-question intake, 11 independent check skills with a hash lock, signed clinician approval, simulated checkout, care card, sign-in, A2A endpoint and tamper-evident decision log.
+- Allergy, ingredient, FAA, Aetna and California rules (`src/safety/`, `data/safety/`), also used by the Sales Assistant.
+- People decide, with the safest option listed first and selected: suggested products, flagged orders, clinician approvals and catalog release.
+- California catalog editions for a chosen audience, with active ingredients, alternatives, reasons and Proposition 65 warnings (`src/studio/editions.py`).
+- Commerce publisher (`src/publisher/`): drafts for a website, marketplaces, ads, creators and AI shopping feeds, a critic, human release, and an Amazon write that needs a named approver and the code of the exact drafts. See `docs/commerce-publisher.md`.
+- Simulated competitors, prices and seller facts for commerce publisher demos (`--demo`), always marked.
+- Mock barcodes, CSV input and a sample file (`data/sample_catalog.csv`) for commerce publisher demos. Mock drafts can never be sent.
+- Deployment files for AWS, Google Cloud, Azure and Docker (`deploy/`).
+- QA scoring checks calls that mention the OTC benefit against the booklet's rules and prices.
+
+- `LICENSE` file (MIT) at the repo root.
+- `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, and this `CHANGELOG.md`.
+- `docs/architecture.md` with system, sequence, state-machine, class, and ER diagrams, and a "what lives where" table mapping concepts to file paths and line ranges.
+- `docs/getting-started.md` covering the minimal setup-to-first-call path.
+- `.editorconfig` describing whitespace conventions consistent with the existing code.
+- `.github/workflows/ci.yml` running ruff (lint and format check) and pytest (unit and security suites) on every push and pull request.
+- `.github/ISSUE_TEMPLATE/bug_report.md`, `.github/ISSUE_TEMPLATE/feature_request.md`, and `.github/PULL_REQUEST_TEMPLATE.md`.
+- `Dockerfile` mirroring the HuggingFace Space configuration for local container builds.
+
+### Fixed
+
+- The decision log no longer mistakes part of a file fingerprint for a phone number.
+
+### Changed
+
+- Rewrote the top-level `README.md` to the 24-section comprehensive structure with ASCII demo, knobs table, deeper troubleshooting, and project structure tree. HF Spaces YAML frontmatter preserved.
+- Switched license from `CC BY-NC 4.0` to `MIT` for broader reuse.
+
+### Notes
+
+- For the documentation changes above only: no production source file (anything under `src/`, `tests/`, `app.py`, `pyproject.toml`, `requirements.txt`, `Makefile`, `.gitignore`, `.env.example`, `.pre-commit-config.yaml`) was modified.
+
+## [0.2.0] - prior release on `main`
+
+Reference: the README at `README.md:1-499` describes the current functionality of version 0.2.0 in detail.

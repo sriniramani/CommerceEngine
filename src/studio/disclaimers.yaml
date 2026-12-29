@@ -1,0 +1,18 @@
+# Fixed legal text. It is inserted by the renderer and never passes through a language model.
+# "ref" copies the wording from the HealthSpring booklet; "text" is written here.
+- id: part_b_d
+  ref: fact:part_b_d
+  prefix: '* '
+- id: dual_purpose
+  ref: fact:dual_purpose
+  prefix: '‡ '
+- id: price_change
+  ref: fact:price_change
+- id: benefits_vary
+  # Not in the booklet. Opening sentence comes from blueprint rule G-03.
+  # HealthSpring compliance must confirm this wording.
+  text: Benefits vary by plan. See your Evidence of Coverage (EOC) for your OTC allowance amount.
+- id: cms_note
+  ref: legal:cms_note
+- id: ownership
+  ref: legal:ownership

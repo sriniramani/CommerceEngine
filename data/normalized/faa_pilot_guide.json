@@ -1,0 +1,469 @@
+{
+ "source": "FAA OTC guide, 08/28/2024",
+ "ingredients": [
+  {
+   "name": "acetaminophen",
+   "unii": "362O9ITL9D",
+   "status": "GO",
+   "wait_hours": null,
+   "page": 5,
+   "note": ""
+  },
+  {
+   "name": "ibuprofen",
+   "unii": "WK2XYI10QM",
+   "status": "GO",
+   "wait_hours": null,
+   "page": 5,
+   "note": ""
+  },
+  {
+   "name": "naproxen sodium",
+   "unii": null,
+   "status": "GO",
+   "wait_hours": null,
+   "page": 5,
+   "note": ""
+  },
+  {
+   "name": "aspirin",
+   "unii": "R16CO5Y76E",
+   "status": "GO",
+   "wait_hours": null,
+   "page": 5,
+   "note": ""
+  },
+  {
+   "name": "diclofenac sodium",
+   "unii": null,
+   "status": "GO",
+   "wait_hours": null,
+   "page": 5,
+   "note": "The guide lists muscle rubs as safe to fly but does not name diclofenac."
+  },
+  {
+   "name": "caffeine",
+   "unii": "3G6A5W338E",
+   "status": "GO",
+   "wait_hours": null,
+   "page": 5,
+   "note": ""
+  },
+  {
+   "name": "capsaicin",
+   "unii": "S07O44R1ZM",
+   "status": "GO",
+   "wait_hours": null,
+   "page": 5,
+   "note": ""
+  },
+  {
+   "name": "lidocaine",
+   "unii": "98PI200987",
+   "status": "GO",
+   "wait_hours": null,
+   "page": 5,
+   "note": "Keep lidocaine off your hands and open wounds. It can lower blood pressure."
+  },
+  {
+   "name": "methyl salicylate",
+   "unii": "LAV5U5022Y",
+   "status": "GO",
+   "wait_hours": null,
+   "page": 5,
+   "note": ""
+  },
+  {
+   "name": "trolamine salicylate",
+   "unii": "H8O4040BHD",
+   "status": "GO",
+   "wait_hours": null,
+   "page": 5,
+   "note": ""
+  },
+  {
+   "name": "camphor",
+   "unii": "5TJD82A1ET",
+   "status": "GO",
+   "wait_hours": null,
+   "page": 5,
+   "note": ""
+  },
+  {
+   "name": "phenazopyridine",
+   "unii": null,
+   "status": "GO",
+   "wait_hours": null,
+   "page": 7,
+   "note": "Allowed after a ground trial with no side effects and with symptoms resolved."
+  },
+  {
+   "name": "fexofenadine",
+   "unii": null,
+   "status": "GO",
+   "wait_hours": null,
+   "page": 3,
+   "note": ""
+  },
+  {
+   "name": "loratadine",
+   "unii": null,
+   "status": "GO",
+   "wait_hours": null,
+   "page": 3,
+   "note": ""
+  },
+  {
+   "name": "cetirizine",
+   "unii": null,
+   "status": "NO_GO",
+   "wait_hours": null,
+   "page": 3,
+   "note": ""
+  },
+  {
+   "name": "levocetirizine",
+   "unii": null,
+   "status": "NO_GO",
+   "wait_hours": null,
+   "page": 3,
+   "note": ""
+  },
+  {
+   "name": "chlorpheniramine",
+   "unii": "V1Q0O9OJ9Z",
+   "status": "NO_GO",
+   "wait_hours": 120,
+   "page": 2,
+   "note": ""
+  },
+  {
+   "name": "brompheniramine",
+   "unii": "IXA7C9ZN03",
+   "status": "NO_GO",
+   "wait_hours": null,
+   "page": 3,
+   "note": ""
+  },
+  {
+   "name": "diphenhydramine",
+   "unii": "TC2D6JAD40",
+   "status": "NO_GO",
+   "wait_hours": 60,
+   "page": 2,
+   "note": ""
+  },
+  {
+   "name": "doxylamine",
+   "unii": "V9BI9B5YI2",
+   "status": "NO_GO",
+   "wait_hours": 60,
+   "page": 2,
+   "note": ""
+  },
+  {
+   "name": "meclizine",
+   "unii": "HDP7W44CIO",
+   "status": "NO_GO",
+   "wait_hours": null,
+   "page": 3,
+   "note": ""
+  },
+  {
+   "name": "dimenhydrinate",
+   "unii": "JB937PER5C",
+   "status": "NO_GO",
+   "wait_hours": null,
+   "page": 3,
+   "note": ""
+  },
+  {
+   "name": "melatonin",
+   "unii": null,
+   "status": "GO",
+   "wait_hours": null,
+   "page": 3,
+   "note": "Taken at the wrong time it can cause daytime drowsiness."
+  },
+  {
+   "name": "fluticasone",
+   "unii": null,
+   "status": "GO",
+   "wait_hours": null,
+   "page": 4,
+   "note": ""
+  },
+  {
+   "name": "triamcinolone",
+   "unii": null,
+   "status": "GO",
+   "wait_hours": null,
+   "page": 4,
+   "note": ""
+  },
+  {
+   "name": "oxymetazoline",
+   "unii": "K89MJ0S5VY",
+   "status": "GO",
+   "wait_hours": null,
+   "page": 4,
+   "note": "Be careful if you have a heart condition and go easy on caffeine."
+  },
+  {
+   "name": "phenylephrine",
+   "unii": "04JA59TNSJ",
+   "status": "GO",
+   "wait_hours": null,
+   "page": 4,
+   "note": "Be careful if you have a heart condition and go easy on caffeine."
+  },
+  {
+   "name": "pseudoephedrine",
+   "unii": "6V9V2RYJ8N",
+   "status": "GO",
+   "wait_hours": null,
+   "page": 4,
+   "note": "Be careful if you have a heart condition and go easy on caffeine."
+  },
+  {
+   "name": "sodium chloride",
+   "unii": "451W47IQ8X",
+   "status": "GO",
+   "wait_hours": null,
+   "page": 4,
+   "note": ""
+  },
+  {
+   "name": "guaifenesin",
+   "unii": "495W7451VQ",
+   "status": "GO",
+   "wait_hours": null,
+   "page": 4,
+   "note": ""
+  },
+  {
+   "name": "dextromethorphan",
+   "unii": "7355X3ROTS",
+   "status": "NO_GO",
+   "wait_hours": null,
+   "page": 4,
+   "note": ""
+  },
+  {
+   "name": "bismuth subsalicylate",
+   "unii": "62TEY51RR1",
+   "status": "GO",
+   "wait_hours": null,
+   "page": 5,
+   "note": ""
+  },
+  {
+   "name": "loperamide",
+   "unii": null,
+   "status": "NO_GO",
+   "wait_hours": null,
+   "page": 5,
+   "note": "It can cause dizziness. Daily use may need a special issuance."
+  },
+  {
+   "name": "magnesium citrate",
+   "unii": "RHO26O1T9V",
+   "status": "NO_GO",
+   "wait_hours": null,
+   "page": 6,
+   "note": ""
+  },
+  {
+   "name": "magnesium hydroxide",
+   "unii": "NBZ3QY004S",
+   "status": "GO",
+   "wait_hours": null,
+   "page": 6,
+   "note": ""
+  },
+  {
+   "name": "aluminum hydroxide",
+   "unii": "5QB0T2IUN0",
+   "status": "GO",
+   "wait_hours": null,
+   "page": 6,
+   "note": ""
+  },
+  {
+   "name": "calcium carbonate",
+   "unii": "H0G9379FGK",
+   "status": "GO",
+   "wait_hours": null,
+   "page": 6,
+   "note": ""
+  },
+  {
+   "name": "omeprazole",
+   "unii": null,
+   "status": "GO",
+   "wait_hours": null,
+   "page": 6,
+   "note": ""
+  },
+  {
+   "name": "esomeprazole",
+   "unii": null,
+   "status": "GO",
+   "wait_hours": null,
+   "page": 6,
+   "note": ""
+  },
+  {
+   "name": "famotidine",
+   "unii": null,
+   "status": "GO",
+   "wait_hours": null,
+   "page": 6,
+   "note": ""
+  },
+  {
+   "name": "polyethylene glycol 3350",
+   "unii": null,
+   "status": "GO",
+   "wait_hours": null,
+   "page": 6,
+   "note": ""
+  },
+  {
+   "name": "docusate sodium",
+   "unii": "F05Q2T2JA0",
+   "status": "GO",
+   "wait_hours": null,
+   "page": 6,
+   "note": ""
+  },
+  {
+   "name": "sennosides",
+   "unii": null,
+   "status": "GO",
+   "wait_hours": null,
+   "page": 6,
+   "note": ""
+  },
+  {
+   "name": "bisacodyl",
+   "unii": "10X0709Y6I",
+   "status": "GO",
+   "wait_hours": null,
+   "page": 6,
+   "note": ""
+  },
+  {
+   "name": "bulk-forming fiber",
+   "unii": null,
+   "status": "GO",
+   "wait_hours": null,
+   "page": 6,
+   "note": ""
+  },
+  {
+   "name": "oxybutynin",
+   "unii": null,
+   "status": "NO_GO",
+   "wait_hours": null,
+   "page": 7,
+   "note": "It can cause sedation and dizziness."
+  },
+  {
+   "name": "olopatadine",
+   "unii": null,
+   "status": "GO",
+   "wait_hours": null,
+   "page": 7,
+   "note": ""
+  },
+  {
+   "name": "artificial tears",
+   "unii": null,
+   "status": "GO",
+   "wait_hours": null,
+   "page": 7,
+   "note": "Eye drops can blur your vision for a short time."
+  },
+  {
+   "name": "eye gel lubricant",
+   "unii": null,
+   "status": "NO_GO",
+   "wait_hours": null,
+   "page": 7,
+   "note": "Do not use eye ointment or gel during flight. Blurry vision may last for minutes."
+  },
+  {
+   "name": "eye ointment base",
+   "unii": null,
+   "status": "NO_GO",
+   "wait_hours": null,
+   "page": 7,
+   "note": "Do not use eye ointment or gel during flight. Blurry vision may last for minutes."
+  },
+  {
+   "name": "naloxone",
+   "unii": null,
+   "status": "NO_GO",
+   "wait_hours": null,
+   "page": 5,
+   "note": "If it is given"
+  },
+  {
+   "name": "hydrocortisone",
+   "unii": "WI4X0X7BPJ",
+   "status": "GO",
+   "wait_hours": null,
+   "page": 7,
+   "note": ""
+  },
+  {
+   "name": "clotrimazole",
+   "unii": "G07GZ97H65",
+   "status": "GO",
+   "wait_hours": null,
+   "page": 7,
+   "note": ""
+  },
+  {
+   "name": "miconazole",
+   "unii": "VW4H1CYW1K",
+   "status": "GO",
+   "wait_hours": null,
+   "page": 7,
+   "note": ""
+  },
+  {
+   "name": "tioconazole",
+   "unii": null,
+   "status": "GO",
+   "wait_hours": null,
+   "page": 7,
+   "note": ""
+  },
+  {
+   "name": "terbinafine",
+   "unii": null,
+   "status": "GO",
+   "wait_hours": null,
+   "page": 7,
+   "note": ""
+  },
+  {
+   "name": "tolnaftate",
+   "unii": "06KB629TKV",
+   "status": "GO",
+   "wait_hours": null,
+   "page": 7,
+   "note": ""
+  },
+  {
+   "name": "pramoxine",
+   "unii": "88AYB867L5",
+   "status": "GO",
+   "wait_hours": null,
+   "page": 7,
+   "note": ""
+  }
+ ]
+}

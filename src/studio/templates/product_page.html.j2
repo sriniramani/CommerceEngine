@@ -1,0 +1,78 @@
+{% from "_prop65.html.j2" import prop65 %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ meta }}">
+{% if draft %}<meta name="robots" content="noindex">{% endif %}
+
+{% if url %}<link rel="canonical" href="{{ url }}">{% endif %}
+
+<script type="application/ld+json">{{ graph }}</script>
+<style>
+body{margin:0;background:{{ palette.paper }};color:{{ palette.dark }};font:17px/1.55 'Open Sans','Segoe UI',Arial,sans-serif}
+header,main,footer{padding:20px max(20px,calc(50vw - 30rem))}
+header{background:{{ palette.dark }};color:#fff}
+header p{margin:0}
+header a{color:#fff}
+a{color:{{ palette.primary }}}
+h1{margin:0 0 6px;font-size:32px;line-height:1.2}
+h2{margin:32px 0 10px;font-size:22px;color:{{ palette.primary }}}
+h3{margin:18px 0 2px;font-size:17px}
+p{margin:0 0 12px;max-width:42rem}
+.hero{display:flex;gap:32px;align-items:flex-start;padding-top:16px}
+.hero img{width:240px;height:240px;object-fit:contain;flex:none}
+.price{font-size:26px;font-weight:700;margin:0}
+.warning{display:flex;gap:10px;border:2px solid #000;border-radius:4px;color:#000;padding:10px 12px;background:#fff}
+.warning svg{flex:none;width:26px;height:24px}
+.list{list-style:none;padding:0;margin:16px 0}
+.list li{display:flex;gap:18px;align-items:center;border-top:1px solid #D9D5E4;padding:14px 0}
+.list img{width:72px;height:72px;object-fit:contain;flex:none}
+.list div{flex:1}
+footer{border-top:1px solid #D9D5E4}
+footer p{font-size:15px}
+@media(max-width:620px){.hero{display:block}.hero img{width:160px;height:160px}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<header><p>{% if copy %}<a href="../index.html">{{ d.brand }} {{ d.plan_year }} OTC catalog</a>{% else %}{{ d.brand }} {{ d.plan_year }} OTC catalog{% endif %}</p></header>
+<main>
+{% if copy %}
+<div class="hero">
+{% if image(p.item_number) %}<img src="{{ image(p.item_number) }}" alt="{{ p.name }}">{% endif %}
+<div>
+<h1>{{ copy.heading }}</h1>
+<p>Item {{ p.item_number }}, booklet page {{ p.page }}</p>
+<p class="price">{{ p.price }}</p>
+<p>Catalog price for plan members</p>
+<p>{{ copy.description }}</p>
+{% for w in warnings %}
+{% if w.startswith("WARNING: ") %}{{ prop65(w[9:]) }}{% else %}<p><strong>{{ w }}</strong></p>{% endif %}
+
+{% endfor %}
+</div>
+</div>
+<h2>Questions and answers</h2>
+{% for a in copy.answers + copy.concerns %}
+<h3>{{ a.question }}</h3>
+<p>{{ a.answer }}</p>
+{% endfor %}
+{% else %}
+<h1>{{ heading }}</h1>
+<ul class="list">
+{% for i in items %}
+<li>{% if image(i.number) %}<img src="{{ image(i.number) }}" alt="">{% endif %}<div><a href="items/{{ i.number }}.html">{{ i.product.name }}</a><br>{{ i.contents.text }}</div><strong>{{ i.product.price }}</strong></li>
+{% endfor %}
+</ul>
+{% endif %}
+<h2>How to order</h2>
+<p>{{ order }}</p>
+</main>
+<footer>
+{% for s in legal %}<p>{{ s }}</p>{% endfor %}
+<p>{{ material_line }}</p>
+</footer>
+</body>
+</html>
