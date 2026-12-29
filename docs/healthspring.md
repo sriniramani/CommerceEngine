@@ -2,7 +2,7 @@
 
 Both features read one file, `data/catalog/healthspring_2026.json`. It holds the 628 products and 24 benefit rules from the HealthSpring 2026 OTC booklet (`Y0036_26_1659429004_C`). Prices, item numbers and rules shown to members always come from that file, never from a language model.
 
-**Demo:** [safeotc-demo.mp4](safeotc-demo.mp4), 5 minutes with narration and captions, shows how the catalog becomes product pages, listings and a checked customer visit. [healthspring-demo.mp4](healthspring-demo.mp4), 2 minutes, shows the Sales Assistant and Creative Studio tabs. `scripts/record_demo.py` remakes the second one.
+**Demo:** [safeotc-demo.mp4](safeotc-demo.mp4), 7 minutes with narration and captions, covers the system design with block diagrams, eight agent patterns, security, a full demo, production readiness, and a short look at the roadmap and target numbers. [healthspring-demo.mp4](healthspring-demo.mp4), 2 minutes, shows the Sales Assistant and Creative Studio tabs. `scripts/record_demo.py` remakes the second one.
 
 ## Sales Assistant
 
