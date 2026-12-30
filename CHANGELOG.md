@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Brand guidelines from a website as JSON (`python -m src.publisher.brand`), with an image prompt template and `compile_image_prompt`. The publisher now uses the colors and fonts of healthspring.com on its product pages.
 - Simulated competitors, prices and seller facts for commerce publisher demos (`--demo`), always marked.
 - Video of the customer service agent answering in the SafeOTC shop (`docs/customer-service-demo.mp4`).
+- Technical video on the agentic AI design, its trade-offs and possible improvements (`docs/agentic-ai-deep-dive.mp4`).
 - Content demo (`python -m src.publisher.gallery`): drafts for every catalog item, with a page to browse and present them, and a short video (`docs/content-demo.mp4`).
 - Mock barcodes, CSV input and a sample file (`data/sample_catalog.csv`) for commerce publisher demos. Mock drafts can never be sent.
 - Deployment files for AWS, Google Cloud, Azure and Docker (`deploy/`).
