@@ -57,6 +57,14 @@ python -m src.publisher.pipeline --demo --output output
 
 Everything made up is marked `simulated` or `mock_values`. Those drafts can never be marked ready or sent to Amazon, their values stay off the web pages, and `--demo` can't be combined with `--live`. The code is in `src/publisher/demo.py`.
 
+### Every item in the catalog
+
+```bash
+python -m src.publisher.gallery
+```
+
+This creates the drafts for all 628 items with simulated facts, in under a minute, and writes `output/content-demo/index.html`. Open it in a browser to search the items and see the product page, listings, answers, ad plan, creator brief and AI shopping feed for each. **Play tour** steps through them for a presentation. The folder also holds the channel files and the sealed log. Use `--items 1344,1004` for a few items. [content-demo.mp4](content-demo.mp4) shows it in under 2 minutes.
+
 ### Mock barcodes only
 
 ```bash

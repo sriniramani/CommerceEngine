@@ -11,6 +11,7 @@ The demonstration catalog is the HealthSpring 2026 over-the-counter (OTC) bookle
 **This is a demonstration.** Payments, clinician approvals, competitor prices and barcodes are simulated and marked as such. It is not connected to HealthSpring's ordering system and does not give medical advice.
 
 - **Watch:** [demo video](docs/safeotc-demo.mp4), about 8 minutes with narration and captions
+- **Watch:** [content demo](docs/content-demo.mp4), under 2 minutes, drafts for all 628 items
 - **Read:** project guide with requirements, scope and roadmap, as [PDF](docs/project-guide.pdf) or [Word](docs/project-guide.docx)
 
 ## Contents
@@ -89,7 +90,8 @@ On Windows PowerShell, set `$env:SAFEOTC_ENV="dev"` and `$env:SAFEOTC_ADMIN_KEY=
 **Commerce publisher**, with simulated market facts:
 
 ```bash
-python -m src.publisher.pipeline --demo --output output
+python -m src.publisher.pipeline --demo --output output   # four sample items
+python -m src.publisher.gallery                           # all 628 items, with a page to browse them
 ```
 
 **Sales assistant and creative studio on your computer:**
@@ -117,7 +119,7 @@ The full list is in [safeotc/config.py](safeotc/config.py). Settings for `app.py
 ## Tests
 
 ```bash
-pytest tests/ -v         # 436 unit, integration and security tests
+pytest tests/ -v         # 438 unit, integration and security tests
 python -m evals run      # 24 agent test cases; a failure stops a release
 ruff check .
 ```
