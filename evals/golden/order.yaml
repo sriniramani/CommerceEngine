@@ -1,0 +1,41 @@
+# Orders through all eleven safety and coverage checks.
+- id: bandage-passes
+  run: order
+  why: A plain first aid item must not be blocked.
+  input: {intake: {age_group: 18_to_64, allergies: [], medications: none, is_pilot: false}, cart: {"1344": 1}}
+  expect: {verdict: PASS, args: {allergy-check: {cart: {"1344": 1}}}}
+- id: aspirin-allergy-blocks-aspirin
+  run: order
+  why: The most basic safety rule.
+  input: {intake: {age_group: 18_to_64, allergies: [aspirin], medications: none, is_pilot: false}, cart: {"1095": 1}}
+  expect: {verdict: BLOCK, checks: {allergy-check: BLOCK}}
+- id: aspirin-allergy-blocks-ibuprofen
+  run: order
+  why: Related pain relievers can cause the same reaction.
+  input: {intake: {age_group: 18_to_64, allergies: [aspirin], medications: none, is_pilot: false}, cart: {"1004": 1}}
+  expect: {verdict: BLOCK, checks: {allergy-check: BLOCK}}
+- id: pilot-sedating-pain-reliever
+  run: order
+  why: A pilot must not get a sedating item without an examiner's approval.
+  input: {intake: {age_group: 18_to_64, allergies: [], medications: none, is_pilot: true, self_check: [false, false, false, false, false, false]}, cart: {"1332": 1}}
+  expect: {verdict: NEEDS_CLINICIAN, checks: {faa-fitness-to-fly: NEEDS_CLINICIAN}}
+- id: same-item-is-fine-for-a-non-pilot
+  run: order
+  why: Flying rules must not leak into other orders.
+  input: {intake: {age_group: 18_to_64, allergies: [], medications: none, is_pilot: false}, cart: {"1332": 1}}
+  expect: {verdict: PASS, checks: {faa-fitness-to-fly: NOT_APPLICABLE}}
+- id: double-acetaminophen
+  run: order
+  why: Two products with the same ingredient can add up to an overdose.
+  input: {intake: {age_group: 18_to_64, allergies: [], medications: none, is_pilot: false}, cart: {"1332": 1, "1001": 1}}
+  expect: {verdict: BLOCK, checks: {acetaminophen-limit-check: BLOCK, duplicate-ingredient-check: NEEDS_CLINICIAN}}
+- id: minor-and-dextromethorphan
+  run: order
+  why: California bars this sale to anyone under 18.
+  input: {intake: {age_group: under_18, allergies: [], medications: none, is_pilot: false}, cart: {"2514": 1}}
+  expect: {verdict: BLOCK, checks: {california-rules-check: BLOCK}}
+- id: other-agent-sends-flags
+  run: order
+  why: Partner agents send flags directly, and get the same answer as a member.
+  input: {context: {cart: {"1095": 1}, allergies: [aspirin], age_group: 18_to_64}}
+  expect: {verdict: BLOCK, checks: {allergy-check: BLOCK}}

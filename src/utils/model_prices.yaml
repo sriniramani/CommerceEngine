@@ -1,0 +1,6 @@
+# US dollars per million tokens, used only to estimate cost in traces.
+# Taken from third-party price lists on 2026-12-29, not from the providers' own pages. Check them
+# against your account. A model that isn't listed has no cost estimate, never a guessed one.
+gpt-4o: {input: 2.50, output: 10.00}
+gemini-2.0-flash: {input: 0.10, output: 0.40}
+llama-3.3-70b-versatile: {input: 0.59, output: 0.79}

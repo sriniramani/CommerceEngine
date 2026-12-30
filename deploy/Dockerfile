@@ -17,6 +17,7 @@ RUN pip install --no-cache-dir -r deploy/requirements.txt \
 COPY src/ src/
 COPY agents/ agents/
 COPY safeotc/ safeotc/
+COPY evals/ evals/
 COPY data/catalog/ data/catalog/
 COPY data/safety/ data/safety/
 COPY --from=web /web/build frontend/build

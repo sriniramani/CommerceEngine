@@ -25,6 +25,7 @@ import yaml
 
 from agents.checks.skills import ENTRYPOINTS
 from agents.contracts import CheckContext, CheckReport, SkillResult, SkillRun
+from src import tracing
 
 logger = logging.getLogger(__name__)
 SKILLS_DIR = Path(__file__).with_name("skills")
@@ -117,14 +118,16 @@ def run_skill(name: str, context: CheckContext, emit: Emit | None = None) -> Ski
         raise ValueError(f"{name} is guidance for a writer or reviewer, not a runnable check")
     given = context.model_dump(include=set(skill.inputs))
     started = time.perf_counter()
-    try:
-        result = ENTRYPOINTS[skill.entrypoint](**given)
-    except Exception as e:
-        logger.exception(f"Skill {name} failed")
-        result = SkillResult(
-            verdict="ERROR", findings=[f"The {name} could not run, so checkout is blocked."],
-            data={"error": type(e).__name__},
-        )  # fmt: skip
+    with tracing.span(name, "tool", given, version=skill.version, gate=skill.gate) as step:
+        try:
+            result = ENTRYPOINTS[skill.entrypoint](**given)
+        except Exception as e:
+            logger.exception(f"Skill {name} failed")
+            result = SkillResult(
+                verdict="ERROR", findings=[f"The {name} could not run, so checkout is blocked."],
+                data={"error": type(e).__name__},
+            )  # fmt: skip
+        step.output = result
     run = SkillRun(
         skill=name,
         version=skill.version,
@@ -155,15 +158,17 @@ def run_checks(
     context: CheckContext, emit: Emit | None = None, trace_id: str | None = None
 ) -> CheckReport:
     """Run every check, even after one fails, so the member sees everything at once."""
-    runs = [run_skill(name, context, emit) for name in CHECKS]
-    verdicts = {r.result.verdict for r in runs}
-    overall = (
-        "BLOCK"
-        if verdicts & {"BLOCK", "ERROR"}
-        else "NEEDS_CLINICIAN"
-        if "NEEDS_CLINICIAN" in verdicts
-        else "PASS"
-    )
+    with tracing.span("check_order", "agent", context) as step:
+        runs = [run_skill(name, context, emit) for name in CHECKS]
+        verdicts = {r.result.verdict for r in runs}
+        overall = (
+            "BLOCK"
+            if verdicts & {"BLOCK", "ERROR"}
+            else "NEEDS_CLINICIAN"
+            if "NEEDS_CLINICIAN" in verdicts
+            else "PASS"
+        )
+        step.output = {"verdict": overall}
     # Hash everything a clinician's decision relies on, so any change makes it invalid.
     basis = context.model_dump(exclude={"shown_text", "allowance_cents"})
     return CheckReport(

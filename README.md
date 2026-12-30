@@ -89,6 +89,7 @@ User-facing:
 - 5-tab Gradio UI: Analyze Call, Sales Assistant, Creative Studio, All MP3 History, Observability.
 - HealthSpring 2026 OTC catalog (628 items) with a sales assistant and a creative studio that publishes it. See [docs/healthspring.md](docs/healthspring.md).
 - Commerce publisher: checked drafts for a website, marketplaces and AI shopping feeds. See [docs/commerce-publisher.md](docs/commerce-publisher.md).
+- Agent evaluation: every agent run is traced and checked, before release and in production. See [docs/evaluation.md](docs/evaluation.md).
 - Project guide with requirements, current scope, roadmap and estimated value: [PDF](docs/project-guide.pdf), [Word](docs/project-guide.docx). Demo video: [docs/safeotc-demo.mp4](docs/safeotc-demo.mp4).
 - Upload or microphone-record audio, get a transcript with timestamps, an LLM-generated summary, weighted QA scores, and downloadable PDF and JSON reports.
 - Browse every past analysis on the History tab; click a row to load the full transcript and analysis.
@@ -321,18 +322,19 @@ The Gradio UI is at <http://127.0.0.1:7860>. On HuggingFace Spaces it binds to 0
 
 ## Code Walkthrough
 
-The entrypoint is 36 lines:
+The entrypoint is 42 lines:
 
 ```python
-# app.py:1-36
-config = load_config()                                       # 19
-_engine = get_engine(str(config.db_path), config.db_encryption_key)  # 21
-init_db(_engine)                                             # 22
-_get_whisper_model(config.whisper_model_size)                # 25
-_workflow = compile_workflow(config, db_engine=_engine)      # 28
-_audit = AuditLogger(engine=_engine)                         # 29
-demo = build_app(config, _workflow, _engine, _audit)         # 32
-demo.launch(server_name=host, server_port=7860, ssr_mode=False)  # 36
+# app.py
+config = load_config()                                       # 20
+_engine = get_engine(str(config.db_path), config.db_encryption_key)  # 22
+init_db(_engine)                                             # 23
+_get_whisper_model(config.whisper_model_size)                # 26
+_workflow = compile_workflow(config, db_engine=_engine)      # 29
+_audit = AuditLogger(engine=_engine)                         # 30
+evaluator_for(_engine).start()                               # 31
+demo = build_app(config, _workflow, _engine, _audit)         # 34
+demo.launch(server_name=host, server_port=7860, ssr_mode=False)  # 38
 ```
 
 The workflow definition:

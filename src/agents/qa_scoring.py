@@ -5,6 +5,7 @@ import time
 
 from langchain_core.messages import HumanMessage, SystemMessage
 
+from src import tracing
 from src.catalog.store import get_catalog
 from src.graph.state import (
     QAScoreResult,
@@ -13,7 +14,7 @@ from src.graph.state import (
 )
 from src.sales.grounding import benefit_context
 from src.utils.formatters import secs_to_mmss
-from src.utils.llm_factory import get_llm
+from src.utils.llm_factory import get_llm, pick_model
 
 logger = logging.getLogger(__name__)
 
@@ -174,7 +175,7 @@ def run_qa_scoring(
     last_error: Exception | None = None
     for attempt in range(max_retries):
         try:
-            result = structured_llm.invoke(messages)
+            result = tracing.ask("score", structured_llm, messages, pick_model(provider, model))
             result.call_id = transcript.call_id
             result.overall_score = _recompute_overall_score(result)
             return result

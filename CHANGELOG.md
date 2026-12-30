@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Mock barcodes, CSV input and a sample file (`data/sample_catalog.csv`) for commerce publisher demos. Mock drafts can never be sent.
 - Deployment files for AWS, Google Cloud, Azure and Docker (`deploy/`).
 - Project guide (`docs/project-guide.pdf`, `.docx`): requirements, current scope, a 34-capability roadmap with dollar targets, production readiness for agents, and review criteria. The demo video covers the design, security and roadmap parts.
+- Agent evaluation (`src/tracing.py`, `evals/`): traces of every agent run, ten exact checks, four model judges, a release gate in CI and packaging, background checks in production, alerts, and a staff review queue that turns failures into tests. See `docs/evaluation.md`.
+- Chat answers with a wrong item number or price are held back before the shopper sees them.
 - QA scoring checks calls that mention the OTC benefit against the booklet's rules and prices.
 
 - `LICENSE` file (MIT) at the repo root.

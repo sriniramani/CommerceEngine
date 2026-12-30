@@ -10,11 +10,13 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
+from src import tracing
 from src.agents.report import generate_report_json, generate_report_pdf, persist_report
 from src.database.connection import session_scope
 from src.database.models import CallRecord
 from src.graph.state import AudioInput, CallReport
 from src.security.audit import AuditLogger
+from src.services.evaluation import evaluator_for
 from src.utils.formatters import format_qa, format_summary
 
 logger = logging.getLogger(__name__)
@@ -64,6 +66,17 @@ class PipelineResult:
     json_path: str | None = None
     pdf_path: str | None = None
     error: str | None = None
+
+
+def _outcome(result: dict) -> dict:
+    """What the trace keeps. The summary and scores were written from the redacted transcript."""
+    out = {"status": result.get("status", "unknown")}
+    if out["status"] == "failed":
+        out["error"] = result.get("error") or "Unknown error"
+    for key in ("summary", "qa_scores"):
+        if value := result.get(key):
+            out[key] = value.model_dump(mode="json", exclude={"call_id"})
+    return out
 
 
 def process_call(
@@ -128,7 +141,14 @@ def process_call(
     audit.log(call_id=str(call_id), action="started", user="app")
 
     try:
-        result = workflow.invoke({"audio_input": audio_input})
+        with tracing.run(
+            "analyze_call",
+            session_id=str(call_id),
+            input={"size": len(audio_data), "format": audio_path.suffix.lower()},
+            sink=evaluator_for(engine).record,
+        ) as root:
+            result = workflow.invoke({"audio_input": audio_input})
+            root.output = _outcome(result)
     except Exception as e:
         logger.exception("process_call: workflow.invoke raised an exception")
         _record_failure(str(call_id), audio_path.name, str(e), engine, audit)

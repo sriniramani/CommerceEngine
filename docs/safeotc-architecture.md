@@ -21,6 +21,8 @@ flowchart LR
   O --> W[Creative studio<br/>writer, designer, critic]
   W --> D
   O --> DB[(SQLite<br/>encrypted fields, audit chain)]
+  O -.->|trace, after the answer| E[Evaluator<br/>evals/]
+  E --> Q[Staff review queue]
   MCP[MCP server<br/>5 read-only tools] --> D
 ```
 
@@ -35,6 +37,7 @@ flowchart LR
 | Studio writer | Writes a headline and opening | Write a price, dose or safety claim |
 | Studio critic | Compares the finished page with the source data | Pass a page after three failed rounds |
 | Quality | Scores each session by fixed rules | Change the session |
+| Evaluator | Checks every trace and asks a person about failures. See [evaluation.md](evaluation.md) | Change an answer or an order |
 
 ## Decisions people make
 

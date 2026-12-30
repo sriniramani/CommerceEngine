@@ -7,6 +7,7 @@ import os
 
 from src.database.connection import session_scope
 from src.database.models import AuditLogEntry, CallRecord
+from src.services.evaluation import evaluation_markdown
 
 
 def get_observability_dashboard(engine, langchain_project: str) -> tuple[str, str, list[list[str]]]:
@@ -62,7 +63,7 @@ def get_observability_dashboard(engine, langchain_project: str) -> tuple[str, st
         lines.append(f"| Total Compliance Flags | **{compliance_flag_count}** |")
         lines.append(f"| Total Audit Events | **{total_events}** |")
 
-        dashboard_md = "\n".join(lines)
+        dashboard_md = "\n".join(lines) + "\n\n" + evaluation_markdown(engine)
 
         langsmith_url = "https://smith.langchain.com/o/default/projects"
         tracing_enabled = os.environ.get("LANGCHAIN_TRACING_V2", "false").lower() == "true"

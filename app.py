@@ -12,6 +12,7 @@ from src.agents.transcription import _get_whisper_model
 from src.database.connection import get_engine, init_db
 from src.graph.workflow import compile_workflow
 from src.security.audit import AuditLogger
+from src.services.evaluation import evaluator_for
 from src.ui.app_builder import build_app
 from src.utils.config import load_config
 
@@ -27,6 +28,7 @@ print("Whisper model loaded.")
 
 _workflow = compile_workflow(config, db_engine=_engine)
 _audit = AuditLogger(engine=_engine)
+evaluator_for(_engine).start()
 print("Pipeline ready.")
 
 demo = build_app(config, _workflow, _engine, _audit)

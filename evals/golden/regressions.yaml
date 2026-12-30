@@ -1,0 +1,3 @@
+# Failures found in live use. Each one was confirmed by a person in Staff tools, then added with
+#   python -m evals add tests.json
+# Never delete a case to make a release pass.

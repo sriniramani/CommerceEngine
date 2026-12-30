@@ -21,21 +21,25 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from agents.contracts import AgeGroup, CheckContext, CheckReport, PlanName, SkillRun
 from agents.runner import digest, run_checks, run_skill
+from evals.online import Evaluator
+from evals.store import EvalStore
 from safeotc.approvals import build_bundle, reasons
 from safeotc.card_image import draw_card
 from safeotc.config import Settings
 from safeotc.crypto import Crypto
 from safeotc.objects import open_store
 from safeotc.store import Store, now
+from src import tracing
 from src.catalog.models import Product, format_cents
 from src.catalog.store import MAX_QUANTITY, SearchFilters, get_catalog, quarter_end
 from src.publisher import pipeline as publisher
 from src.publisher.items import UnknownItemError
 from src.safety import california, faa, guard, qa
 from src.safety.insurance import aetna_rules
-from src.safety.intake import ALLERGENS
+from src.safety.intake import ALLERGENS, read_profile
 from src.safety.registry import get_registry
 from src.sales.agent import PILOT_OFF, Message, SalesAgent, SalesSession
+from src.sales.grounding import price_errors
 from src.sales.understanding import understand
 from src.security.pii_redactor import redact_pii
 from src.studio import editions
@@ -44,6 +48,10 @@ from src.studio.renderer import data_uri, relative_path
 
 CONSENT_VERSION = "2026-01"
 CONFIRM = "COMPLETE TRANSACTION"
+HELD_REPLY = (
+    "I found a mistake in my answer, so I held it back. Please use the product list, where every "
+    "price comes straight from the booklet."
+)
 CONDITIONS = ("kidney disease", "liver disease", "high blood pressure", "bleeding disorder")
 PILOT_STAYS_ON = (
     "You answered that you fly, so the pilot checks stay on. To change that, edit your answers."
@@ -56,6 +64,8 @@ CALIFORNIA_ADDRESS = re.compile(
 
 class RefusedError(Exception):
     """A request the rules don't allow. The message is shown to the member."""
+
+    refusal = True  # tracing records it as the rules working, not as a fault
 
     def __init__(self, message: str, status: int = 409) -> None:
         super().__init__(message)
@@ -149,8 +159,34 @@ class Service:
         self.catalog = get_catalog()
         self.registry = get_registry(self.catalog)
         self.chat_agent = SalesAgent(self.catalog)
+        self.evals = Evaluator(
+            EvalStore(settings.data_dir / "evals.db", self.crypto.seal, self.crypto.open),
+            clean=self._clean_trace,
+            on_alert=lambda a: self.store.audit(
+                session_id="site", trace_id=uuid.uuid4().hex, actor="agent:evaluator",
+                event="evaluation_alert", detail=a,
+            ),
+        )  # fmt: skip
         self._locks = [threading.Lock() for _ in range(64)]
         self._catalog_words = " ".join(p.name.lower() for p in self.catalog.products)
+
+    # --- tracing ----------------------------------------------------------------------
+
+    def run(self, name: str, session: Session | None, given: Any = None):
+        """Record this request as a trace, or as a step of the one already running."""
+        owner = session.id if session else "studio"
+        return tracing.run(name, session_id=owner, input=given, sink=self.evals.record)
+
+    def _clean_trace(self, trace: tracing.Trace) -> tracing.Trace:
+        """Names, addresses and unknown medicines become tokens, as they do in the log."""
+        parts = [
+            {"input": s.input, "output": s.output, "error": s.error, "attributes": s.attributes}
+            for s in trace.spans
+        ]
+        for s, part in zip(trace.spans, self.store.scrub(trace.session_id, parts), strict=True):
+            s.input, s.output = part["input"], part["output"]
+            s.error, s.attributes = part["error"], part["attributes"]
+        return trace
 
     # --- sessions ---------------------------------------------------------------------
 
@@ -426,6 +462,12 @@ class Service:
 
     def starter(self, session: Session) -> list[dict[str, Any]]:
         """The safest match for each problem the member described. Nothing is added to the cart."""
+        with self.run("suggest_items", session, {"problem": session.intake.problem}) as root:
+            made = self._starter(session)
+            root.output = {"items": [v["item_number"] for v in made]}
+        return made
+
+    def _starter(self, session: Session) -> list[dict[str, Any]]:
         picks: dict[str, dict[str, Any]] = {}
         for part in re.split(r"[,;.]|\b(?:and|plus|also|with)\b", session.intake.problem):
             if len(part := part.strip()) < 3:
@@ -506,6 +548,12 @@ class Service:
 
     def choose(self, session: Session, kind: str) -> CheckReport:
         """Apply the option a person picked, and record whether it was the safest one."""
+        with self.run("choose_option", session, {"kind": kind}) as root:
+            made = self._choose(session, kind)
+            root.output = {"verdict": made.verdict}
+        return made
+
+    def _choose(self, session: Session, kind: str) -> CheckReport:
         self._open(session)
         options = self.options(session, self.check(session))
         chosen = next((o for o in options if o["kind"] == kind), None)
@@ -521,6 +569,12 @@ class Service:
         return self.set_cart(session, chosen["cart"])
 
     def recommend(self, session: Session, query: str, max_price: float | None) -> list[dict]:
+        with self.run("search_items", session, {"query": redact_pii(query).redacted_text}) as root:
+            made = self._recommend(session, query, max_price)
+            root.output = {"items": [v["item_number"] for v in made]}
+        return made
+
+    def _recommend(self, session: Session, query: str, max_price: float | None) -> list[dict]:
         query = redact_pii(query).redacted_text
         cents = None if max_price is None else round(max_price * 100)
         found = self.catalog.search(query, SearchFilters(max_price_cents=cents), limit=24)
@@ -565,7 +619,8 @@ class Service:
         context.shown_text = "\n".join(
             f"#{q.split(' ', 1)[0]} {q.rsplit(' ', 1)[1]}" for q in lines
         )
-        with self.store.write():  # one round of checks is logged completely or not at all
+        # One round of checks is logged completely or not at all.
+        with self.run("review_order", session) as root, self.store.write():
             report = run_checks(context, self._emit(session), session.trace_id)
             text = "\n".join(x for r in report.runs for x in (*r.result.findings, *r.result.advice))
             if text and text not in session.shown:
@@ -580,6 +635,7 @@ class Service:
                     "verdicts": {r.skill: r.result.verdict for r in report.runs},
                 },
             )
+            root.output = {"verdict": report.verdict}
         return report
 
     # --- clinician approval -----------------------------------------------------------
@@ -753,6 +809,15 @@ class Service:
         return digest([report.cart_sha256, self.quote(session)])
 
     def checkout(self, session: Session, request: Checkout) -> dict[str, Any]:
+        with self.run("checkout", session, {"cart": session.sales.cart}) as root:
+            made = self._checkout(session, request)
+            root.output = {"status": "completed", "approval": self._ruling(made)}
+        return made
+
+    def _ruling(self, order: dict[str, Any]) -> str:
+        return self._approval(order["approval_id"])["status"] if order["approval_id"] else ""
+
+    def _checkout(self, session: Session, request: Checkout) -> dict[str, Any]:
         self._open(session)
         if request.confirmation.strip().upper() != CONFIRM:
             raise RefusedError(f"Type {CONFIRM} to finish.", 400)
@@ -940,6 +1005,12 @@ class Service:
 
     def make_edition(self, audience: editions.Audience) -> dict[str, Any]:
         """A catalog edition for a group of people. It never reads member records."""
+        with self.run("make_edition", None, audience) as root:
+            made = self._make_edition(audience)
+            root.output = {"status": made["status"]}
+        return made
+
+    def _make_edition(self, audience: editions.Audience) -> dict[str, Any]:
         trace_id = uuid.uuid4().hex
 
         def log(actor: str, event: str, verdict: str = "", **detail: Any) -> None:
@@ -1007,6 +1078,12 @@ class Service:
 
     def make_kit(self, numbers: list[str], demo_data: bool = False) -> dict[str, Any]:
         """Drafts of chosen items for every sales channel. Nothing is published."""
+        with self.run("make_kit", None, {"items": numbers, "demo_data": demo_data}) as root:
+            made = self._make_kit(numbers, demo_data)
+            root.output = {"status": made["status"], "problems": made["problems"]}
+        return made
+
+    def _make_kit(self, numbers: list[str], demo_data: bool = False) -> dict[str, Any]:
         trace_id = uuid.uuid4().hex
 
         def log(actor: str, event: str, verdict: str = "", **detail: Any) -> None:
@@ -1048,7 +1125,33 @@ class Service:
     # --- chat, feedback and quality ---------------------------------------------------
 
     def chat(self, session: Session, text: str) -> str:
+        """Answer one message. The trace keeps the state before it, so a test can replay it."""
         self._open(session)
+        given = {
+            "intake": session.intake.model_dump(mode="json"),
+            "sales": session.sales.model_dump(mode="json", exclude={"messages", "session_id"}),
+            "messages": [redact_pii(text).redacted_text],
+        }
+        with self.run("chat", session, given) as root:
+            root.output = answer = self._chat(session, text)
+            root.attributes["cart"] = session.sales.cart
+            if self._holds_health_details(session, text):
+                tracing.mark_private()
+        return answer
+
+    def _holds_health_details(self, session: Session, text: str) -> bool:
+        """True if the member has told us anything about their health, now or before."""
+        i, p = session.intake, session.sales.profile
+        return bool(
+            redact_pii(text).pii_found
+            or read_profile(text, self.registry)[0].found
+            or understand(text, self.catalog).intent in ("medical_question", "emergency")
+            or i.allergies or i.medications or i.conditions or i.problem or i.pregnant
+            or p.allergies or p.allergy_classes or p.medications or p.unrecognized_medications
+            or p.conditions
+        )  # fmt: skip
+
+    def _chat(self, session: Session, text: str) -> str:
         before, flies = dict(session.sales.cart), session.intake.is_pilot
         intent = understand(redact_pii(text).redacted_text, self.catalog).intent
         if intent in ("checkout", "complete", "cancel"):
@@ -1067,6 +1170,12 @@ class Service:
                 session.sales.profile.is_pilot = True
                 answer = answer.replace(PILOT_OFF, PILOT_STAYS_ON)
                 session.sales.messages[-1].text = answer
+        with tracing.span("reply_guard", "guardrail") as step:
+            # Runs before the member sees the answer. Evaluation happens after, which is too late.
+            step.output = {"wrong": (wrong := price_errors(answer.replace("*", ""), self.catalog))}
+        if wrong:
+            answer = session.sales.messages[-1].text = HELD_REPLY
+            self.log(session, "agent:service", "reply_held", "BLOCK", {"wrong": wrong})
         self._sync_intake(session)
         self.log(
             session, "agent:service", "chat_reply",
@@ -1108,6 +1217,8 @@ class Service:
             session, "agent:quality", "session_scored",
             detail={**metrics.model_dump(), "member_rating": rating},
         )  # fmt: skip
+        if rating and rating <= 2:
+            self.evals.bad_feedback(session.id)
         return metrics.model_dump()
 
     def dashboard(self) -> dict[str, Any]:

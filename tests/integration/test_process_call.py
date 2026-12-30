@@ -98,3 +98,21 @@ def test_model_name_comes_from_environment(monkeypatch):
     monkeypatch.setenv("OPENAI_API_KEY", "test")
     monkeypatch.setenv("LLM_MODEL", "custom-model")
     assert llm_factory.get_llm("openai").model_name == "custom-model"
+
+
+def test_calls_are_traced_and_shown_on_the_dashboard(audio, db_engine):
+    from src.services.evaluation import evaluator_for
+
+    report = compile_report(
+        make_intake_result(audio_path=""), make_transcription(), make_summary(), make_qa_scores(),
+        "",
+    )  # fmt: skip
+    _run(audio, db_engine, return_value={"report": report, "status": "completed"})
+    _run(audio, db_engine, side_effect=RuntimeError("boom"))
+    evaluator = evaluator_for(db_engine)
+    evaluator.drain()
+    # The stand-in workflow ran none of the steps, so the checks must notice that.
+    reasons = str(evaluator.summary()["queue"])
+    assert "never called: intake" in reasons and "boom" in reasons
+    metrics, _, _ = get_observability_dashboard(db_engine, "p")
+    assert "Calls to review: 2" in metrics

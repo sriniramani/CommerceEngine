@@ -31,6 +31,7 @@ from reportlab.platypus import (
     TableStyle,
 )
 
+from src import tracing
 from src.catalog.models import Product, format_cents
 from src.catalog.store import Catalog
 from src.safety import california, faa, guard
@@ -573,10 +574,13 @@ def create_edition(
     notes: str | None = None
     history: list[CriticVerdict] = []
     for _ in range(MAX_ROUNDS):
-        copy_text = writer(audience, notes)
+        with tracing.span("writer", "agent", {"notes": notes}):
+            copy_text = writer(audience, notes)
         edition = build_edition(audience, registry, copy_text)
         page = render_html(edition, registry)
-        history.append(review(page, audience, registry, copy_text))
+        with tracing.span("critic", "agent") as step:
+            step.output = verdict = review(page, audience, registry, copy_text)
+        history.append(verdict)
         if history[-1].status == "APPROVED":
             break
         notes = history[-1].revision_notes

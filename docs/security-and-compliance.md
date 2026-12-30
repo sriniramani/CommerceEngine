@@ -8,6 +8,8 @@ This is a demonstration. It is **not** certified for HIPAA, PCI DSS or any other
 |---|---|---|
 | Someone reads the database | Each sealed field has its own AES-256-GCM key, wrapped by a cloud key service or, in development, a local key | `safeotc/crypto.py` |
 | Personal data reaches a check, a model or the log | Checks accept a fixed list of anonymous flags. Names, IDs and unknown medicines become tokens | `agents/contracts.py`, `safeotc/store.py` |
+| Traces of agent runs hold health details | The SafeOTC server encrypts each trace and deletes its content after 30 days. Opening one is logged. The model judges are off by default and skip runs with health details | `evals/store.py`, `safeotc/api.py` |
+| An answer leaks personal data or gives a wrong price | A wrong price is held back before the shopper sees it. A leak is found just after, and goes to a person | `safeotc/service.py`, `evals/checks.py` |
 | Someone edits the log | Rows are append-only, and each hash covers the row before it | `safeotc/store.py` |
 | A cart changes after approval | Approval is tied to a hash of the cart and all clinical flags | `agents/runner.py` |
 | The order changes after the member reviews it | Checkout needs the fingerprint of the reviewed order and price | `safeotc/service.py` |
@@ -25,6 +27,7 @@ This is a demonstration. It is **not** certified for HIPAA, PCI DSS or any other
 - The one-change-at-a-time rule works inside one server process. Use a shared lock before running more than one.
 - The site has one shared sign-in and shared staff keys. Use an identity provider for real staff.
 - The AWS demo server keeps its encryption key on its own disk, not in KMS, and has no backups.
+- The call center app stores its traces unencrypted, like its calls database.
 - The rate limiter lives in memory and covers one server.
 - A member's birth date is typed in, not verified.
 

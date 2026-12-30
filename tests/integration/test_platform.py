@@ -531,3 +531,86 @@ def test_the_clinician_can_read_the_medicine_but_the_log_cannot(client):
     decided = client.post(f"/api/review/{request['id']}", json=no, headers=key).json()
     assert decided["status"] == "REJECTED"
     assert "zolpidem" not in str(member.ok("GET", "/api/session/trace"))
+
+
+# --- evaluation -----------------------------------------------------------------------
+
+ADMIN = {"X-Admin-Key": "admin-key"}
+
+
+def _graded(client):
+    client.app.state.service.evals.drain()
+    return client.get("/api/admin/evaluation", headers=ADMIN).json()
+
+
+def test_a_whole_visit_is_traced_checked_and_stored_sealed(client, settings):
+    mike = Member(client, medications="lisinopril, Zorbamax")
+    mike.ok("GET", "/api/session/starter")
+    mike.ok("GET", "/api/recommendations?q=back pain")
+    mike.ok("POST", "/api/session/chat", {"text": "add 1344"})
+    mike.cart(_1344=1, _1332=1)
+    mike.ok("POST", "/api/session/choice", {"kind": "clinician"})
+    for role in mike.ok("POST", "/api/session/approval")["reasons"]:
+        approve = {"role": role, "approve": True, "reviewer": "Demo"}
+        mike.ok("POST", "/api/simulate/clinician", approve)
+    assert mike.pay().status_code == 200
+    s = _graded(client)
+    assert {"suggest_items", "search_items", "chat", "review_order", "choose_option",
+            "checkout"} <= set(s["runs"])  # fmt: skip
+    assert s["queue"] == [] and s["waiting"] == 0  # every exact check passed
+    assert all(r["rate"] == 1 for r in s["evaluators"])
+    stored = b"".join(p.read_bytes() for p in settings.data_dir.glob("evals.db*"))
+    for secret in (b"Mike Smith", b"HS1234567", b"Hangar", b"lisinopril", b"aspirin", b"Zorbamax"):
+        assert secret not in stored
+    chats = client.app.state.service.evals.store.rows("SELECT * FROM traces WHERE run = 'chat'")
+    assert client.app.state.service.evals.store.trace(chats[0]["trace_id"]).private
+
+
+def test_studio_and_other_agents_are_traced(client):
+    client.post("/api/studio/editions", json={"name": "Pilots", "needs": ["pain"]}, headers=ADMIN)
+    client.post("/api/studio/kits", json={"items": ["1344"], "demo_data": True}, headers=ADMIN)
+    data = {"cart": {"1095": 1}, "age_group": "18_to_64", "allergies": ["Aspirin"],
+            "medications": [], "conditions": [], "is_pilot": False}  # fmt: skip
+    body = {"jsonrpc": "2.0", "id": 1, "method": "SendMessage",
+            "params": {"message": {"parts": [{"data": data}]}}}  # fmt: skip
+    client.post("/a2a", json=body, headers={"X-A2A-Key": "a2a-key"})
+    s = _graded(client)
+    assert {"make_kit", "a2a"} <= set(s["runs"]) and s["queue"] == []
+
+
+def test_a_wrong_price_is_held_back_and_a_low_rating_is_reviewed(client, monkeypatch):
+    mike = Member(client)
+    agent = client.app.state.service.chat_agent
+    monkeypatch.setattr(agent, "reply", lambda s, t: _say(s, "#1004 Ibuprofen is **$0.01**"))
+    answer = mike.ok("POST", "/api/session/chat", {"text": "price of 1004"})
+    assert "0.01" not in str(answer) and "held it back" in answer["answer"]
+    assert _graded(client)["queue"] == []
+    mike.ok("POST", "/api/session/feedback", {"rating": 1, "comment": ""})
+    queue = _graded(client)["queue"]
+    assert queue and "low rating" in str(queue[0]["reasons"])
+
+    trace_id = queue[0]["trace_id"]
+    detail = client.get(f"/api/admin/evaluation/{trace_id}", headers=ADMIN).json()
+    assert detail["trace"]["spans"] and detail["results"]
+    events = client.get("/api/admin/events", headers=ADMIN).json()
+    assert any(e["event"] == "trace_viewed" for e in events)
+    ruling = {"real": True, "reviewer": "Pat Lee", "expect": {"includes": ["$6.00"]},
+              "text": "show me 1004", "no_personal_details": True}  # fmt: skip
+    path = f"/api/admin/evaluation/{trace_id}"
+    chat = detail["can_be_a_test"]
+    assert client.post(path, json=ruling, headers=ADMIN).status_code == (200 if chat else 409)
+    assert len(client.get("/api/admin/evaluation/tests", headers=ADMIN).json()) == int(chat)
+
+
+def _say(session, text):
+    from src.sales.agent import Message
+
+    session.messages.append(Message(role="agent", text=text))
+    return text
+
+
+def test_evaluation_needs_the_admin_key(client):
+    for path in ("", "/tests", "/abc"):
+        assert client.get(f"/api/admin/evaluation{path}").status_code == 401
+    assert client.post("/api/admin/evaluation/abc", json={"real": True}).status_code == 401
+    assert client.get("/api/admin/evaluation/abc", headers=ADMIN).status_code == 404

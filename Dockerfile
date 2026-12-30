@@ -28,6 +28,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy the application source.
 COPY app.py ./
 COPY src/ ./src/
+COPY agents/ ./agents/
+COPY evals/ ./evals/
 COPY data/samples/ ./data/samples/
 COPY data/catalog/ ./data/catalog/
 COPY data/safety/ ./data/safety/

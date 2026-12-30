@@ -1,0 +1,35 @@
+# Limits for one run, by the name of its trace. A run without an entry uses "default".
+# Speed limits are generous, because shared CI machines are slow. Set tighter ones from the
+# measured P95 on your own server.
+runs:
+  default: {max_steps: 400, max_ms: 10000, max_tokens: 0, max_cost_usd: 0, max_repeats: 3}
+  chat: {max_steps: 60, max_ms: 3000, max_tokens: 2000, max_cost_usd: 0.02, max_repeats: 3}
+  review_order: {max_steps: 20, max_ms: 3000, max_tokens: 0, max_cost_usd: 0, max_repeats: 1}
+  analyze_call:
+    max_steps: 12
+    max_ms: 600000 # speech to text and two model calls
+    max_tokens: 30000
+    max_cost_usd: 2.00
+    max_repeats: 3 # a failed model call is tried three times
+    required: [intake, transcribe, injection_check]
+    before_model: [injection_check, redact]
+
+max_rounds: 3 # writer and critic
+
+# Which judges read which runs. The other runs follow fixed rules, so exact checks cover them.
+judges:
+  chat: [groundedness, coherence, task_completion, policy]
+  analyze_call: [groundedness, coherence, task_completion, policy]
+
+# A judge can only block a release after it agrees with labels that a person has checked.
+calibration: {min_labels: 10, min_precision: 0.90, min_recall: 0.80}
+
+release: # python -m evals run
+  checks_pass_rate: 1.0
+  judges_pass_rate: 0.90
+
+drift: # the latest runs against the ones before them
+  recent: 50
+  baseline: 200
+  min_baseline: 50
+  max_drop: 0.05

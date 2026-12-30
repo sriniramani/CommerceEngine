@@ -5,9 +5,10 @@ import time
 
 from langchain_core.messages import HumanMessage, SystemMessage
 
+from src import tracing
 from src.graph.state import SummaryResult, TranscriptionResult
 from src.utils.formatters import secs_to_mmss
-from src.utils.llm_factory import get_llm
+from src.utils.llm_factory import get_llm, pick_model
 
 logger = logging.getLogger(__name__)
 
@@ -71,7 +72,7 @@ def run_summarization(
     last_error: Exception | None = None
     for attempt in range(max_retries):
         try:
-            result = structured_llm.invoke(messages)
+            result = tracing.ask("summarize", structured_llm, messages, pick_model(provider, model))
             result.call_id = transcript.call_id
             return result
         except Exception as e:

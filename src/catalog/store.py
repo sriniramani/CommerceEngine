@@ -13,6 +13,7 @@ from datetime import date
 from functools import lru_cache
 from pathlib import Path
 
+from src import tracing
 from src.catalog.models import CatalogData, Fact, Product
 
 DEFAULT_CATALOG_PATH = (
@@ -147,7 +148,10 @@ class Catalog:
         return self._facts[ref_id]
 
     def facts_for(self, topic: str) -> list[Fact]:
-        return [f for f in self.data.facts if f.topic == topic]
+        with tracing.span("catalog.facts", "retrieval", {"topic": topic}) as step:
+            found = [f for f in self.data.facts if f.topic == topic]
+            step.output = [f.quote for f in found]
+        return found
 
     def resolve(self, ref_id: str) -> str | None:
         """Return the source text behind a citation, or None if the reference is unknown."""
@@ -162,6 +166,14 @@ class Catalog:
     ) -> list[Product]:
         """Rank products for an everyday-language query, best match first."""
         filters = filters or SearchFilters()
+        given = {"query": query, "max_price_cents": filters.max_price_cents, "limit": limit}
+        with tracing.span("catalog.search", "retrieval", given) as step:
+            found = self._rank(query, filters, limit)
+            step.output = [p.quote for p in found[:25]]
+            step.attributes["found"] = len(found)
+        return found
+
+    def _rank(self, query: str, filters: SearchFilters, limit: int | None) -> list[Product]:
         text = query.lower().replace("’", "'")
         terms: list[str] = []
         for pattern, targets in CONCEPTS.items():

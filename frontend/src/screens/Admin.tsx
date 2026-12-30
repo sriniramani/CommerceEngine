@@ -4,6 +4,7 @@ import { Badge, Button, Field, Notice, card, input } from "../ui";
 import { VERDICTS } from "./Review";
 import Approvals from "./Approvals";
 import Channels from "./Channels";
+import Evaluation from "./Evaluation";
 import Studio from "./Studio";
 
 interface Dashboard {
@@ -34,7 +35,7 @@ export default function Admin() {
   const [key, setKey] = useState("");
   const [data, setData] = useState<Dashboard>();
   const [error, setError] = useState("");
-  const [tab, setTab] = useState<"quality" | "studio" | "channels" | "approvals">("quality");
+  const [tab, setTab] = useState<"quality" | "evaluation" | "studio" | "channels" | "approvals">("quality");
 
   async function load(e?: FormEvent) {
     e?.preventDefault();
@@ -68,7 +69,7 @@ export default function Admin() {
 
   const tabs = (
     <div role="tablist" aria-label="Staff tools" className="flex flex-wrap gap-2 pt-6">
-      {(["quality", "studio", "channels", "approvals"] as const).map((name) => (
+      {(["quality", "evaluation", "studio", "channels", "approvals"] as const).map((name) => (
         <button
           key={name}
           type="button"
@@ -79,7 +80,7 @@ export default function Admin() {
             tab === name ? "bg-slate-800 text-white" : "text-slate-700 hover:bg-slate-200"
           }`}
         >
-          {{ quality: "Quality", studio: "Creative studio", channels: "Sales channels", approvals: "Approvals" }[name]}
+          {{ quality: "Quality", evaluation: "Evaluation", studio: "Creative studio", channels: "Sales channels", approvals: "Approvals" }[name]}
         </button>
       ))}
     </div>
@@ -89,6 +90,14 @@ export default function Admin() {
       <>
         {tabs}
         <Studio adminKey={key} />
+      </>
+    );
+
+  if (tab === "evaluation")
+    return (
+      <>
+        {tabs}
+        <Evaluation adminKey={key} />
       </>
     );
 

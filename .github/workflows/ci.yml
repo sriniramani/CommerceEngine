@@ -5,6 +5,8 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  schedule:
+    - cron: "0 14 * * 1" # Mondays: a hosted judge model can change without a code change
 
 permissions:
   contents: read
@@ -51,7 +53,7 @@ jobs:
         # does not modify production source files, so the rule is ignored in CI
         # rather than rewritten in code. Drop this flag if you bump ruff or
         # remove the UP038 rule from pyproject.toml's [tool.ruff.lint] select.
-        run: ruff check --extend-ignore UP038 src/ tests/ agents/ safeotc/ mcp_server/ deploy/ app.py
+        run: ruff check --extend-ignore UP038 src/ tests/ agents/ safeotc/ evals/ mcp_server/ deploy/ app.py
 
       # Ruff format check intentionally omitted: three pre-existing source files
       # have format-diffs against the pinned ruff version, and this audit does
@@ -59,10 +61,45 @@ jobs:
       # formatted (via `make format`) or when the format diffs are resolved.
 
       - name: Compile-check
-        run: python -m compileall -q app.py src/ agents/ safeotc/ mcp_server/
+        run: python -m compileall -q app.py src/ agents/ safeotc/ evals/ mcp_server/
 
       - name: Run unit and security tests
         run: python -m pytest tests/unit/ tests/security/ tests/integration/test_platform.py -v --tb=short
+
+  evaluation:
+    name: Agent evaluation (release gate)
+    runs-on: ubuntu-latest
+    env:
+      # Judges run only if the repository has this secret. Forks never receive it.
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install project
+        run: pip install -e ".[platform]"
+
+      - name: Run the test cases
+        # Exact checks must all pass. A judge blocks only after a person has checked its labels.
+        run: |
+          python -m evals run --judges "$([ -n "$OPENAI_API_KEY" ] && echo on || echo off)" \
+            --report evaluation.json --summary "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evaluation
+          path: evaluation.json
+          if-no-files-found: ignore
 
   security-audit:
     name: Dependency security audit

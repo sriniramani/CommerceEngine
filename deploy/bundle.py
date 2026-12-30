@@ -1,20 +1,29 @@
 """Pack the platform into one zip for a server without Docker. Prints the zip's SHA-256.
 
+The agent test cases run first. If any fails, no zip is made.
+
 python deploy/bundle.py safeotc.zip
 """
 
 import hashlib
+import subprocess
 import sys
 import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 # Named folders only, so a database, key file or .env can never end up in the zip.
-FOLDERS = ("agents", "safeotc", "src", "data/catalog", "data/safety", "frontend/build", "deploy")
+FOLDERS = (
+    "agents", "evals", "safeotc", "src", "data/catalog", "data/safety", "frontend/build",
+    "deploy",
+)  # fmt: skip
 SKIP = {"__pycache__"}
 
 
 def main(target: Path) -> None:
+    gate = [sys.executable, "-m", "evals", "run"]
+    if subprocess.run(gate, cwd=ROOT, stdout=subprocess.DEVNULL).returncode:
+        sys.exit("Not packed: the agent evaluation failed. Run python -m evals run to see why.")
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as z:
         for folder in FOLDERS:
             for path in sorted((ROOT / folder).rglob("*")):

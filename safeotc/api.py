@@ -8,6 +8,8 @@ import logging
 import os
 import time
 from collections import defaultdict, deque
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated, Any, Literal
 from urllib.parse import parse_qs
@@ -19,6 +21,8 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from agents.runner import digest, load_skills
+from evals.online import ReviewError
+from evals.schema import Expect
 from safeotc import a2a, login
 from safeotc.config import ROOT, Settings
 from safeotc.service import (
@@ -29,6 +33,7 @@ from safeotc.service import (
     Service,
     Session,
 )
+from src import tracing
 from src.catalog.store import DEFAULT_CATALOG_PATH
 from src.studio.editions import Audience
 
@@ -85,13 +90,32 @@ class EditionDecision(BaseModel):
     note: str = Field(default="", max_length=200)
 
 
+class Ruling(BaseModel):
+    """A person's ruling on a run that an evaluator failed."""
+
+    real: bool
+    reviewer: str = Field(min_length=2, max_length=60)
+    note: str = Field(default="", max_length=300)
+    expect: Expect | None = None  # with a real failure, this makes a test case
+    text: str = Field(default="", max_length=1000)
+    no_personal_details: bool = False
+
+
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or Settings()
     service = Service(settings)
     load_skills()  # refuse to start if a skill file changed since it was reviewed
     docs = "/api/docs" if settings.dev else None
+
+    @asynccontextmanager
+    async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+        service.evals.start()
+        yield
+        service.evals.stop()
+
     app = FastAPI(
         title="SafeOTC",
+        lifespan=lifespan,
         docs_url=docs,
         redoc_url=None,
         openapi_url="/api/openapi.json" if docs else None,
@@ -380,6 +404,39 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def dashboard() -> dict[str, Any]:
         return service.dashboard()
 
+    @app.get("/api/admin/evaluation", dependencies=[Depends(admin)])
+    def evaluation() -> dict[str, Any]:
+        return service.evals.summary()
+
+    @app.get("/api/admin/evaluation/tests", dependencies=[Depends(admin)])
+    def evaluation_tests() -> list[dict[str, Any]]:
+        return service.evals.test_cases()
+
+    @app.get("/api/admin/evaluation/{trace_id}", dependencies=[Depends(admin)])
+    def evaluation_detail(trace_id: str) -> dict[str, Any]:
+        found = service.evals.detail(trace_id)
+        if found is None:
+            raise HTTPException(404, "That run was not found, or its content was deleted.")
+        # A trace can hold health details, so each look at one is on the record.
+        service.store.audit(
+            session_id=found["trace"]["session_id"], trace_id=trace_id, actor="human:staff",
+            event="trace_viewed",
+        )  # fmt: skip
+        return found
+
+    @app.post("/api/admin/evaluation/{trace_id}", dependencies=[Depends(admin)])
+    def evaluation_ruling(trace_id: str, body: Ruling) -> dict[str, Any]:
+        try:
+            case = service.evals.decide(trace_id, **dict(body))
+        except ReviewError as e:
+            raise HTTPException(409, str(e)) from None
+        service.store.audit(
+            session_id="site", trace_id=trace_id, actor="human:staff", event="run_reviewed",
+            verdict="REAL" if body.real else "NOT_A_PROBLEM",
+            detail={"reviewer": body.reviewer, "test_case": case.id if case else ""},
+        )  # fmt: skip
+        return {"test_case": case.model_dump(exclude_unset=True) if case else None}
+
     @app.get("/api/studio", dependencies=[Depends(admin)])
     def studio() -> dict[str, Any]:
         return service.studio_options()
@@ -423,7 +480,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         def emit(**event: Any) -> None:
             service.store.audit(session_id="a2a", trace_id=trace_id, **event)
 
-        return a2a.handle(body, emit)
+        with tracing.run("a2a", session_id="a2a", sink=service.evals.record) as root:
+            answer = a2a.handle(body, emit)
+            root.output = {"answered": "result" in answer}
+        return answer
 
     app.mount(
         "/product-images", StaticFiles(directory=DEFAULT_CATALOG_PATH.parent / "images"), "images"

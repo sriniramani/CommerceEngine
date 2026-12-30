@@ -1,4 +1,4 @@
-.PHONY: install test test-integration test-security test-all lint format typecheck run clean
+.PHONY: install evals test test-integration test-security test-all lint format typecheck run clean
 
 install:
 	pip install -e ".[dev]"
@@ -26,6 +26,9 @@ format:
 
 typecheck:
 	mypy src/
+
+evals:
+	python -m evals run
 
 secret-scan:
 	detect-secrets scan --all-files --exclude-files '\.env\.example'

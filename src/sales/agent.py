@@ -16,6 +16,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+from src import tracing
 from src.catalog.models import Product, format_cents
 from src.catalog.store import MAX_QUANTITY, CartTotal, Catalog, SearchFilters, quarter_end
 from src.safety import faa, guard, insurance
@@ -186,7 +187,10 @@ class SalesAgent:
 
     def safety(self, session: SalesSession, extra: dict[str, int] | None = None):
         """Safety check of the cart, optionally with items about to be added."""
-        return guard.check_cart({**session.cart, **(extra or {})}, session.profile, self.registry)
+        cart = {**session.cart, **(extra or {})}
+        with tracing.span("cart_safety", "tool", {"cart": cart}) as step:
+            step.output = result = guard.check_cart(cart, session.profile, self.registry)
+        return result
 
     def _learn(self, session: SalesSession, update: ProfileUpdate) -> str:
         """Store what the member said, re-check the cart and confirm it back to them."""

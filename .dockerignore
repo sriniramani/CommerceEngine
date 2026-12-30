@@ -5,6 +5,7 @@
 frontend/build
 data/safeotc
 data/*.db
+data/*.db-*
 docs
 tests
 .env

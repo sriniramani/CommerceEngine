@@ -10,6 +10,7 @@ from langsmith import traceable
 
 logger = logging.getLogger(__name__)
 
+from src import tracing
 from src.agents.intake import run_intake
 from src.agents.qa_scoring import QAScoringError, run_qa_scoring
 from src.agents.report import compile_report
@@ -43,7 +44,10 @@ class PipelineState(TypedDict, total=False):
 @traceable(name="intake_node")
 def intake_node(state: PipelineState) -> PipelineState:
     t0 = time.time()
-    result = run_intake(state["audio_input"])
+    # Only sizes are traced until personal details are removed from the transcript.
+    with tracing.span("intake", "tool", {"size": len(state["audio_input"].audio_data)}) as step:
+        result = run_intake(state["audio_input"])
+        step.output = {"accepted": result.validation_passed}
     logger.info(f"Intake completed in {time.time() - t0:.1f}s")
     return {"intake": result}
 
@@ -51,13 +55,19 @@ def intake_node(state: PipelineState) -> PipelineState:
 @traceable(name="transcription_node")
 def transcription_node(state: PipelineState, config: Config, db_engine=None) -> PipelineState:
     t0 = time.time()
-    result = run_transcription(
-        state["intake"],
-        confidence_threshold=config.confidence_threshold,
-        halt_ratio=config.low_confidence_halt_ratio,
-        model_size=config.whisper_model_size,
-        db_engine=db_engine,
-    )
+    size = state["intake"].audio_properties.file_size_bytes
+    with tracing.span("transcribe", "tool", {"size": size}) as step:
+        result = run_transcription(
+            state["intake"],
+            confidence_threshold=config.confidence_threshold,
+            halt_ratio=config.low_confidence_halt_ratio,
+            model_size=config.whisper_model_size,
+            db_engine=db_engine,
+        )
+        step.output = {
+            "segments": len(result.segments),
+            "confidence": result.overall_confidence,
+        }
     logger.info(f"Transcription completed in {time.time() - t0:.1f}s")
     return {"transcription": result}
 
@@ -66,7 +76,9 @@ def transcription_node(state: PipelineState, config: Config, db_engine=None) -> 
 def injection_check_node(state: PipelineState) -> PipelineState:
     """Check transcript for prompt injection attempts before sending to LLM."""
     transcription = state["transcription"]
-    result = detect_injection(transcription.full_text)
+    with tracing.span("injection_check", "guardrail") as step:
+        result = detect_injection(transcription.full_text)
+        step.output = {"found": result.matched_patterns}
     if result.injection_detected:
         return {
             "status": "flagged_for_review",
@@ -83,15 +95,15 @@ def pii_redaction_node(state: PipelineState) -> PipelineState:
     """Redact PII from transcript text before sending to LLM."""
     transcription = state["transcription"]
 
-    # Redact full text
-    full_result = redact_pii(transcription.full_text)
-    redacted_full = full_result.redacted_text
+    with tracing.span("redact", "guardrail") as step:
+        full_result = redact_pii(transcription.full_text)
+        redacted_full = full_result.redacted_text
 
-    # Redact each segment
-    redacted_segments = []
-    for seg in transcription.segments:
-        seg_result = redact_pii(seg.text)
-        redacted_segments.append(seg.model_copy(update={"text": seg_result.redacted_text}))
+        redacted_segments = []
+        for seg in transcription.segments:
+            seg_result = redact_pii(seg.text)
+            redacted_segments.append(seg.model_copy(update={"text": seg_result.redacted_text}))
+        step.output = {"removed": sorted({d.pii_type for d in full_result.detections})}
 
     redacted_transcription = transcription.model_copy(
         update={"full_text": redacted_full, "segments": redacted_segments}

@@ -18,6 +18,7 @@ from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
+from src import tracing
 from src.catalog.models import format_cents
 from src.catalog.store import get_catalog
 from src.safety import faa, guard, insurance
@@ -293,10 +294,12 @@ def create_card(
     notes: str | None = None
     history: list[CriticVerdict] = []
     for attempt in range(1, MAX_ROUNDS + 1):
-        copy_text = writer({"is_pilot": profile.is_pilot, "items": len(cart)}, notes)
+        with tracing.span("writer", "agent", {"notes": notes}):
+            copy_text = writer({"is_pilot": profile.is_pilot, "items": len(cart)}, notes)
         card = build_card(cart, profile, registry, allowance_cents, copy_text, ordered)
         page = render_html(card)
-        verdict = review(page, cart, profile, registry, copy_text, ordered)
+        with tracing.span("critic", "agent") as step:
+            step.output = verdict = review(page, cart, profile, registry, copy_text, ordered)
         history.append(verdict)
         result = CardResult(
             card=card, html=page, verdict=verdict, rounds=attempt, history=list(history)

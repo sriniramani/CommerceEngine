@@ -22,6 +22,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 from pydantic import BaseModel, Field, TypeAdapter, ValidationError
 
+from src import tracing
 from src.catalog.store import get_catalog
 from src.publisher import amazon, audit, content, demo, zones
 from src.publisher.items import Item, MarketIntel, SellerInfo, UnknownItemError, config, load_items
@@ -131,13 +132,15 @@ def run(
             if number in numbers and info.asin:
                 market[number] = api.intel(info.asin)
     items = load_items(numbers, registry, seller, market, mock_barcodes)
-    report = zones.market_report(items)
+    with tracing.span("market_facts", "agent", {"items": numbers}) as step:
+        step.output = report = zones.market_report(items)
     log(
         "agent:amazon-intel", "market_read",
         sources={n: r.get("source", "UNAVAILABLE") for n, r in report.items()},
         mock_values=[i.number for i in items if i.seller.mock],
     )  # fmt: skip
-    copies = {i.number: write(i, registry.catalog) for i in items}
+    with tracing.span("writer", "agent", {"items": numbers}):
+        copies = {i.number: write(i, registry.catalog) for i in items}
     log(
         "agent:search-architect", "search_content_written",
         questions={n: len(c.answers) for n, c in copies.items()},
@@ -146,13 +149,17 @@ def run(
         "agent:conversion-copy", "sales_copy_written",
         bullets={n: len(c.bullets) for n, c in copies.items()},
     )  # fmt: skip
-    files = zones.build(items, copies, registry.catalog, site, brand)
+    with tracing.span("channel_builder", "agent", {"items": numbers}) as step:
+        files = zones.build(items, copies, registry.catalog, site, brand)
+        step.output = sorted(files)
     log(
         "agent:zone-orchestrator", "channels_drafted",
         sha256={p: hashlib.sha256(t.encode()).hexdigest() for p, t in files.items()},
     )  # fmt: skip
-    problems = audit.review(files, items, registry.catalog, brand)
-    status = "FAILED" if problems else "HELD"
+    with tracing.span("critic", "agent", {"files": len(files)}) as step:
+        problems = audit.review(files, items, registry.catalog, brand)
+        status = "FAILED" if problems else "HELD"
+        step.output = {"status": status, "problems": problems}
     log("agent:compliance-audit", "kit_reviewed", status, problems=problems)
     rows = json.loads(files["channels/amazon.json"])["items"]
     ready = {r["item"]: r["draft"]["listing"] for r in rows if r["ready"] and not problems}
