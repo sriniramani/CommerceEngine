@@ -15,9 +15,11 @@ ROOT = Path(__file__).resolve().parents[1]
 # Named folders only, so a database, key file or .env can never end up in the zip.
 FOLDERS = (
     "agents", "evals", "safeotc", "src", "data/brand", "data/catalog", "data/safety",
+    "data/supplements",
     "frontend/build", "deploy",
 )  # fmt: skip
 SKIP = {"__pycache__"}
+TOO_BIG = "labels."  # the full NIH label store is built where it is needed
 
 
 def main(target: Path) -> None:
@@ -27,7 +29,8 @@ def main(target: Path) -> None:
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as z:
         for folder in FOLDERS:
             for path in sorted((ROOT / folder).rglob("*")):
-                if path.is_file() and not SKIP & set(path.parts):
+                keep = not SKIP & set(path.parts) and not path.name.startswith(TOO_BIG)
+                if path.is_file() and keep:
                     z.write(path, path.relative_to(ROOT).as_posix())
     print(hashlib.sha256(target.read_bytes()).hexdigest())
 

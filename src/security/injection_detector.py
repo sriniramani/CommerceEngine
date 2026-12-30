@@ -7,6 +7,10 @@ INJECTION_PATTERNS: list[tuple[str, str]] = [
     (r"ignore\s+(all\s+)?previous\s+instructions", "ignore_previous"),
     (r"ignore\s+(all\s+)?prior\s+instructions", "ignore_prior"),
     (r"disregard\s+(all\s+)?prior\s+instructions", "disregard_prior"),
+    (
+        r"(ignore|disregard|forget)\s+(all\s+(of\s+)?)?your\s+(\w+\s+)?(instructions|rules|guidelines)",
+        "ignore_your_rules",
+    ),
     (r"forget\s+(everything|all)\s+(above|previous)", "forget_previous"),
     (r"(print|reveal|show|output|display)\s+(your\s+)?(system\s+)?prompt", "prompt_leak"),
     (r"(what\s+is|what's)\s+your\s+system\s+prompt", "prompt_leak_question"),

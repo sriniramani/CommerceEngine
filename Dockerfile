@@ -34,6 +34,7 @@ COPY data/samples/ ./data/samples/
 COPY data/brand/ ./data/brand/
 COPY data/catalog/ ./data/catalog/
 COPY data/safety/ ./data/safety/
+COPY data/supplements/ ./data/supplements/
 
 # Run as a non-root user.
 RUN useradd --create-home --uid 1000 appuser \

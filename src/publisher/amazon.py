@@ -120,6 +120,42 @@ class SellingPartnerApi:
             best_seller_rank=min(rank, default=None),
         )
 
+    def by_barcode(self, barcode: str) -> list[dict[str, Any]]:
+        """Amazon's catalog entries for one UPC or EAN."""
+        code = re.sub(r"\D", "", barcode)
+        if not 8 <= len(code) <= 14:
+            raise AmazonError("Give a barcode of 8 to 14 digits.")
+        reply = self._call(
+            "GET",
+            "/catalog/2022-04-01/items",
+            params={
+                "identifiers": code,
+                "identifiersType": "UPC" if len(code) <= 12 else "EAN",
+                "marketplaceIds": self._market,
+                "includedData": "summaries,salesRanks,images",
+            },
+        )
+        found = []
+        for item in reply.get("items") or []:
+            about = (item.get("summaries") or [{}])[0]
+            ranks = [
+                {"category": r.get("title"), "rank": r["rank"]}
+                for s in item.get("salesRanks") or []
+                for r in s.get("displayGroupRanks") or []
+                if r.get("rank")
+            ]
+            photos = [i["link"] for g in item.get("images") or [] for i in g.get("images") or []]
+            found.append(
+                {
+                    "asin": item.get("asin"),
+                    "title": about.get("itemName"),
+                    "brand": about.get("brand"),
+                    "sales_ranks": ranks,
+                    "image_url": photos[0] if photos else None,
+                }
+            )
+        return found
+
     def _put(self, sku: str, payload: dict[str, Any], **extra: str) -> dict[str, Any]:
         return self._call(
             "PUT",

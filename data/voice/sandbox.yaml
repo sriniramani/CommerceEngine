@@ -1,0 +1,14 @@
+# SIMULATED. No member, order, code, fee or policy here is real. Product names, prices and labels
+# are real and come from data/catalog and data/supplements.
+today: 2026-12-30
+members: 60            # usr_0001 to usr_0060, made in src/voice/shop.py from a fixed seed
+seed: 2026
+shipping: {fee_cents: 599, free_from_cents: 5000, days: "3 to 5 business days"}
+returns: {days: 30}
+identity: {tries: 3, minutes: 15}
+promos:
+  WELLNESS10: {percent: 10, ends: 2027-03-31, about: "10% off supplements", kind: supplement}
+  SAVE5: {cents: 500, min_cents: 3000, ends: 2027-01-31, about: "$5 off orders of $30 or more"}
+  PLUS15: {percent: 15, ends: 2027-06-30, about: "15% off for Plus members", tier: plus}
+  FREESHIP: {free_shipping: true, min_cents: 2500, ends: 2027-02-28, about: "free shipping on orders of $25 or more"}
+  SUMMER25: {percent: 25, ends: 2026-08-31, about: "summer sale"}   # expired on purpose

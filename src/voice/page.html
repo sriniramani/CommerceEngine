@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Voice shop assistant (simulation)</title>
+<style>
+  :root { --ink:#17202a; --soft:#5b6673; --line:#d8dee5; --bg:#f7f8fa; --card:#fff; --go:#0b5c4a; --stop:#a3262a; }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.5 system-ui, sans-serif }
+  main { max-width:760px; margin:0 auto; padding:24px 16px 48px }
+  h1 { font-size:1.5rem; margin:0 0 4px }
+  .note { color:var(--soft); margin:0 0 16px }
+  .demo { background:#fff7e0; border:1px solid #e6cf8a; border-radius:8px; padding:10px 14px; margin-bottom:16px }
+  .bar { display:flex; gap:12px; align-items:center; flex-wrap:wrap }
+  button { font:inherit; font-weight:600; color:#fff; background:var(--go); border:0; border-radius:8px; padding:12px 20px; cursor:pointer }
+  button.on { background:var(--stop) }
+  button:focus-visible, input:focus-visible { outline:3px solid #6aa9ff; outline-offset:2px }
+  #log { list-style:none; margin:20px 0; padding:0; display:grid; gap:10px }
+  #log li { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 14px; overflow-wrap:anywhere }
+  #log li.you { background:#eaf3ef; margin-left:12% }
+  #log li.agent { margin-right:12% }
+  #log b { display:block; font-size:.85rem; color:var(--soft); font-weight:600 }
+  #log small { color:var(--soft); display:block }
+  form { display:flex; gap:8px }
+  input { flex:1; min-width:0; font:inherit; padding:12px; border:1px solid #8a96a3; border-radius:8px }
+</style>
+</head>
+<body>
+<main>
+  <h1>Voice shop assistant</h1>
+  <p class="note">Ask about a product, place an order, use a code, or start a return.</p>
+  <p class="demo"><strong>Simulation.</strong> No real members, orders or payments. To sign in, use
+    member <strong>{{USER}}</strong> and PIN <strong>{{PIN}}</strong>. Don't share real health details.</p>
+  <div class="bar">
+    <button id="mic" type="button" aria-pressed="false">Start call</button>
+    <span id="state" role="status">Not in a call</span>
+  </div>
+  <ol id="log" aria-live="polite"></ol>
+  <form id="type">
+    <input id="text" aria-label="Type instead of speaking" placeholder="Or type here" maxlength="1000" autocomplete="off">
+    <button>Send</button>
+  </form>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const mic = $("mic"), state = $("state"), log = $("log");
+let ws, ctx, stream, speaking = false, sentAt = 0;
+
+function line(who, text, detail) {
+  const li = document.createElement("li"), b = document.createElement("b");
+  li.className = who === "You" ? "you" : "agent"; b.textContent = who;
+  li.append(b, text);
+  if (detail) { const s = document.createElement("small"); s.textContent = detail; li.append(s); }
+  log.append(li); li.scrollIntoView({ block: "nearest" });
+}
+// Only voices installed on this computer. Others would send the text to a company's server.
+const voice = () => speechSynthesis.getVoices().find(v => v.localService && v.lang.startsWith("en"));
+function hush() { speechSynthesis.cancel(); speaking = false; }
+function say(parts, tries = 5) {
+  hush();
+  const v = voice();
+  if (!v) { if (tries) setTimeout(() => say(parts, tries - 1), 200); return; }  // voices load late
+  parts.forEach((p, i) => {
+    const u = new SpeechSynthesisUtterance(p);
+    u.voice = v; u.lang = v.lang; u.rate = 1.05;
+    u.onstart = () => {
+      speaking = true;
+      if (i === 0 && sentAt) { document.body.dataset.firstAudioMs = Math.round(performance.now() - sentAt); sentAt = 0; }
+    };
+    if (i === parts.length - 1) u.onend = () => { speaking = false; };
+    speechSynthesis.speak(u);
+  });
+}
+function connect() {
+  return new Promise((ok, no) => {
+    ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/call`);
+    ws.onopen = ok; ws.onerror = no;
+    ws.onclose = () => { state.textContent = "The call ended"; ws = null; };
+    ws.onmessage = e => {
+      const m = JSON.parse(e.data);
+      if (m.error) { state.textContent = m.error; return; }
+      if (m.heard) line("You", m.heard);
+      if (stream) state.textContent = "Listening";
+      if (!m.say.length) return;
+      const facts = [];
+      if (m.flag && m.flag !== "none") facts.push(`Rule: ${m.flag.replaceAll("_", " ")}`);
+      if (m.tools?.length) facts.push(`Tools: ${m.tools.join(", ").replaceAll("_", " ")}`);
+      line("Assistant", m.say.join(" "), facts.join(". "));
+      say(m.say);
+    };
+  });
+}
+function wav(chunks, rate) {
+  const all = new Float32Array(chunks.reduce((n, c) => n + c.length, 0));
+  let at = 0; for (const c of chunks) { all.set(c, at); at += c.length; }
+  const step = rate / 16000, n = Math.floor(all.length / step), out = new DataView(new ArrayBuffer(44 + n * 2));
+  const word = (o, s) => [...s].forEach((c, i) => out.setUint8(o + i, c.charCodeAt(0)));
+  word(0, "RIFF"); out.setUint32(4, 36 + n * 2, true); word(8, "WAVEfmt "); out.setUint32(16, 16, true);
+  out.setUint16(20, 1, true); out.setUint16(22, 1, true); out.setUint32(24, 16000, true);
+  out.setUint32(28, 32000, true); out.setUint16(32, 2, true); out.setUint16(34, 16, true);
+  word(36, "data"); out.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) {  // average the samples in each step, which also removes hiss
+    const from = Math.floor(i * step), to = Math.max(from + 1, Math.floor((i + 1) * step));
+    let sum = 0; for (let j = from; j < to; j++) sum += all[j];
+    out.setInt16(44 + i * 2, Math.max(-1, Math.min(1, sum / (to - from))) * 32767, true);
+  }
+  return out.buffer;
+}
+const WORKLET = `registerProcessor("tap", class extends AudioWorkletProcessor {
+  process([input]) { if (input[0]) this.port.postMessage(input[0].slice()); return true; } })`;
+
+async function startMic() {
+  stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+  ctx = new AudioContext();
+  const url = URL.createObjectURL(new Blob([WORKLET], { type: "text/javascript" }));
+  await ctx.audioWorklet.addModule(url); URL.revokeObjectURL(url);
+  const tap = new AudioWorkletNode(ctx, "tap");
+  ctx.createMediaStreamSource(stream).connect(tap);
+  let noise = 0.005, voiced = 0, quiet = 0, talking = false, kept = [], before = [];
+  tap.port.onmessage = ({ data }) => {
+    const ms = data.length / ctx.sampleRate * 1000;
+    let sum = 0; for (const x of data) sum += x * x;
+    const level = Math.sqrt(sum / data.length);
+    // While the agent speaks, ask for a louder voice, so its own echo doesn't interrupt it.
+    const loud = level > Math.max(noise * 3, 0.012) * (speaking ? 2 : 1);
+    if (!talking) {
+      if (!loud) noise = noise * 0.98 + level * 0.02;
+      before.push(data); if (before.length * ms > 300) before.shift();
+      voiced = loud ? voiced + ms : Math.max(0, voiced - ms);
+      if (voiced > 90) {
+        talking = true; quiet = 0; kept = before; before = []; hush(); state.textContent = "Hearing you";
+      }
+      return;
+    }
+    kept.push(data); quiet = loud ? 0 : quiet + ms;
+    if (quiet > 600 || kept.length * ms > 28000) {
+      talking = false; voiced = 0;
+      if (ws?.readyState === 1) { sentAt = performance.now(); ws.send(wav(kept, ctx.sampleRate)); state.textContent = "Thinking"; }
+      kept = [];
+    }
+  };
+}
+function stop() {
+  hush(); stream?.getTracks().forEach(t => t.stop()); ctx?.close(); ws?.close();
+  stream = ctx = null; mic.textContent = "Start call"; mic.className = ""; mic.setAttribute("aria-pressed", "false");
+}
+mic.onclick = async () => {
+  if (stream) return stop();
+  try {
+    if (!ws) await connect();
+    await startMic();
+    mic.textContent = "End call"; mic.className = "on"; mic.setAttribute("aria-pressed", "true"); state.textContent = "Listening";
+  } catch (e) {
+    state.textContent = e.name === "NotAllowedError" ? "The microphone is blocked. You can type instead." : "The call could not start. You can type instead.";
+  }
+};
+$("type").onsubmit = async e => {
+  e.preventDefault();
+  const text = $("text").value.trim(); if (!text) return;
+  $("text").value = ""; hush();
+  if (!ws) await connect();
+  sentAt = performance.now(); ws.send(JSON.stringify({ text }));
+};
+</script>
+</body>
+</html>

@@ -21,6 +21,7 @@ COPY evals/ evals/
 COPY data/brand/ data/brand/
 COPY data/catalog/ data/catalog/
 COPY data/safety/ data/safety/
+COPY data/supplements/ data/supplements/
 COPY --from=web /web/build frontend/build
 RUN useradd --uid 1000 app && mkdir /data && chown app /data
 USER app

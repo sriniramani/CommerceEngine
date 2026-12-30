@@ -39,6 +39,8 @@ The demonstration catalog is the HealthSpring 2026 over-the-counter (OTC) bookle
 | **Creative studio** | Makes a catalog for a chosen audience, with ingredients, alternatives and California warnings | [HealthSpring tools](docs/healthspring.md) |
 | **Commerce publisher** | Drafts product pages, marketplace listings, ad plans, creator briefs and feeds for AI shopping agents | [Publisher](docs/commerce-publisher.md) |
 | **Sales assistant** | Finds products, answers benefit questions with page numbers, keeps a cart and makes an order list | [HealthSpring tools](docs/healthspring.md) |
+| **Supplement finder** | Matches 1,000 supplements to a need, quotes NIH for uses and risks, and holds back items that conflict with a medicine. Includes an MCP data store of 121,959 labels | [Supplements](docs/supplements.md) |
+| **Voice agent** | Answers spoken questions, takes simulated orders and returns, and hands medical questions to a person | [Voice agent](docs/voice-agent.md) |
 | **Agent evaluation** | Traces every agent run, applies ten exact checks, and stops a release when a test case fails | [Evaluation](docs/evaluation.md) |
 
 Four rules hold it together:
@@ -97,7 +99,13 @@ python -m src.publisher.brand https://www.healthspring.com --output brand.json  
 python -m src.publisher.gallery                           # all 628 items, with a page to browse them
 ```
 
-**Sales assistant and creative studio on your computer:**
+**Voice customer service agent**, with simulated members and orders:
+
+```bash
+python -m src.voice.server      # http://127.0.0.1:8090
+```
+
+**Sales assistant, supplement finder and creative studio on your computer:**
 
 ```bash
 cp .env.example .env    # add a language model key
@@ -122,7 +130,7 @@ The full list is in [safeotc/config.py](safeotc/config.py). Settings for `app.py
 ## Tests
 
 ```bash
-pytest tests/ -v         # 483 unit, integration and security tests
+pytest tests/ -v         # 574 unit, integration and security tests
 python -m evals run      # 26 agent test cases; a failure stops a release
 ruff check .
 ```
@@ -146,8 +154,11 @@ CommerceEngine/
 │   ├── studio/     creative studio
 │   ├── publisher/  commerce publisher
 │   ├── sales/      sales assistant
+│   ├── supplements/ supplement finder and MCP data store
+│   ├── voice/      voice customer service agent
 │   └── ...         call analysis, shared security code and the app.py screens
 ├── evals/          agent evaluation: checks, judges, test cases
+├── prompts/        prompts for the voice agent and its test calls
 ├── mcp_server/     read-only tools for other agents
 ├── data/           catalog, safety rules and samples
 ├── deploy/         AWS, Google Cloud, Azure and Docker files
@@ -163,6 +174,8 @@ CommerceEngine/
 | [SafeOTC architecture](docs/safeotc-architecture.md) | Parts, agents and their limits, decisions people make |
 | [HealthSpring tools](docs/healthspring.md) | Sales assistant, creative studio, loading another catalog |
 | [Commerce publisher](docs/commerce-publisher.md) | Steps, output, mock barcodes, sending to Amazon |
+| [Supplements](docs/supplements.md) | Inventory, finder, MCP data store, sources and gaps |
+| [Voice agent](docs/voice-agent.md) | How it works, test results, work needed before real use |
 | [Agent evaluation](docs/evaluation.md) | Traces, checks, judges and the release gate |
 | [Security and compliance](docs/security-and-compliance.md) | Controls, known limits, work needed before real use |
 | [API and MCP contracts](docs/api-and-mcp-contracts.md) | Endpoints and agent tools |

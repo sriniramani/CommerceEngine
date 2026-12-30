@@ -1,0 +1,625 @@
+# What common supplements are used for, and their risks. Every quote is copied word for word from
+# the NIH page in `url`. `python -m src.supplements.build` refuses to run if one is not on the page.
+#
+# evidence:  nutrient    the body needs it for this. Extra helps mainly if you get too little
+#            some        NIH describes a benefit in studies, often small or limited ones
+#            unclear     NIH says the evidence is mixed or too thin
+#            not_shown   NIH says it did not help, or that a guideline advises against it
+# match:     words looked for in the ingredient names on the product's label
+# caution:   who should ask a pharmacist or clinician first. The finder holds the item for them
+purposes:
+  sleep: {name: Sleep, words: "sleep, falling asleep, insomnia, jet lag, awake at night, restless nights"}
+  stress: {name: Stress and calm, words: "stress, anxiety, nervous, worry, calm, relax, tension"}
+  colds: {name: Colds and immune health, words: "cold, flu, immune system, immunity, getting sick, sore throat, winter"}
+  bones: {name: Bones and teeth, words: "bones, bone density, osteoporosis, teeth, fractures"}
+  joints: {name: Joints, words: "joints, joint pain, stiff knees, arthritis, cartilage, mobility"}
+  heart: {name: Heart health, words: "heart health, triglycerides, circulation, cardiovascular"}
+  cholesterol: {name: Cholesterol, words: "cholesterol, LDL, statin alternative, lipids"}
+  digestion: {name: Digestion and regularity, words: "digestion, constipation, regular, bowel, stomach, gut health, bloating, irritable bowel, IBS"}
+  nausea: {name: Nausea, words: "nausea, queasy, upset stomach, vomiting, motion sickness"}
+  energy: {name: Energy, words: "energy, tired, tiredness, fatigue, run down, low iron, no energy"}
+  muscles: {name: Muscles and nerves, words: "muscles, muscle function, cramps, exercise, workout recovery, nerves"}
+  skin: {name: "Skin, hair and nails", words: "skin, hair, nails, hair loss, brittle nails, collagen, wound healing"}
+  eyes: {name: Eyes, words: "eyes, eyesight, vision, night vision"}
+  memory: {name: Memory and focus, words: "memory, focus, concentration, brain, forgetful, thinking"}
+  menopause: {name: Menopause, words: "menopause, hot flashes, night sweats"}
+  period: {name: Periods and PMS, words: "PMS, period, menstrual cramps, premenstrual, breast tenderness"}
+  prostate: {name: Prostate, words: "prostate, frequent urination at night, enlarged prostate, BPH"}
+  bladder: {name: Bladder infections, words: "urinary tract infection, UTI, bladder infection prevention"}
+  blood: {name: Healthy blood cells, words: "red blood cells, anemia, low iron, B12 deficiency"}
+  weight: {name: Weight, words: "weight loss, lose weight, diet, appetite, metabolism"}
+  sugar: {name: Blood sugar, words: "blood sugar, glucose, insulin"}
+  antioxidant: {name: Antioxidants, words: "antioxidant, free radicals, ageing, cell damage"}
+  pregnancy: {name: Planning a pregnancy, words: "planning a pregnancy, trying to conceive, prenatal, folate before pregnancy"}
+  thyroid: {name: Thyroid function, words: "thyroid function, iodine, thyroid hormones"}
+
+ingredients:
+  ashwagandha:
+    name: Ashwagandha
+    match: [ashwagandha, withania]
+    url: https://www.nccih.nih.gov/health/ashwagandha
+    uses:
+      - {purpose: sleep, evidence: some, quote: "Research shows that some ashwagandha preparations may be effective for insomnia and stress."}
+      - {purpose: stress, evidence: some, quote: "Research shows that some ashwagandha preparations may be effective for insomnia and stress. However, evidence is unclear about its effects on anxiety."}
+    risks:
+      - In some individuals, ashwagandha preparations may cause drowsiness, stomach upset, diarrhea, and vomiting.
+      - Although it is rare, there have been a number of cases that link liver injury to ashwagandha supplements.
+      - Ashwagandha should be avoided during pregnancy and should not be used while breastfeeding.
+      - Ashwagandha is not recommended for people who are about to have surgery, or for those who have autoimmune or thyroid disorders.
+      - There is evidence that ashwagandha might interact with some medications, including those for diabetes and high blood pressure, medicines that decrease the immune system response (immunosuppressants), sedatives, anti-seizure medications (anticonvulsants), and thyroid hormone medications.
+    caution: [liver, surgery, autoimmune, thyroid, diabetes, blood_pressure, immune_medicine, sedative, seizure, hormone_cancer]
+  melatonin:
+    name: Melatonin
+    match: [melatonin]
+    url: https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know
+    uses:
+      - {purpose: sleep, evidence: some, quote: "Melatonin supplements may help with certain conditions, such as jet lag, delayed sleep-wake phase disorder, some sleep disorders in children, and anxiety before and after surgery."}
+    risks:
+      - Short-term use of melatonin supplements appears to be safe for most people, but information on the long-term safety of supplementing with melatonin is lacking.
+      - In particular, people with epilepsy and those taking blood thinner medications need to be under medical supervision when taking melatonin supplements.
+      - There’s been a lack of research on the safety of melatonin use in pregnant or breastfeeding women.
+    caution: [seizure, blood_thinner]
+  valerian:
+    name: Valerian
+    match: [valerian, valeriana]
+    url: https://www.nccih.nih.gov/health/valerian
+    uses:
+      - {purpose: sleep, evidence: not_shown, quote: "In its 2017 clinical practice guidelines, the American Academy of Sleep Medicine recommended against using valerian for chronic insomnia in adults."}
+    risks:
+      - Side effects of valerian include headache, stomach upset, mental dullness, excitability, uneasiness, and vivid dreams.
+      - Because it is possible (though not proven) that valerian might have a sleep-inducing effect, it should not be taken along with alcohol or sedatives.
+    caution: [sedative, liver]
+  passionflower:
+    name: Passionflower
+    match: [passionflower, passion flower, passiflora]
+    url: https://www.nccih.nih.gov/health/passionflower
+    uses:
+      - {purpose: sleep, evidence: unclear, quote: "A small amount of research suggests that oral passionflower might improve total sleep time in adults with insomnia, but its effects on the time it takes to fall asleep and stay asleep are mixed."}
+      - {purpose: stress, evidence: unclear, quote: "A small amount of research suggests that oral passionflower might help to reduce symptoms of anxiety and anxiety before a surgical or dental procedure, but conclusions are not definite."}
+    risks:
+      - Possible side effects include drowsiness, dizziness, and confusion.
+      - Passionflower should not be used during pregnancy as it may induce uterine contractions and possibly lead to other problems.
+    caution: [surgery, sedative]
+  lavender:
+    name: Lavender
+    match: [lavender, lavandula]
+    url: https://www.nccih.nih.gov/health/lavender
+    uses:
+      - {purpose: stress, evidence: some, quote: "Studies have suggested that a lavender oil product, taken orally, might be beneficial for anxiety, including anxiety with co-occurring symptoms of depression. However, the research has several limitations"}
+    risks:
+      - However, some people may experience adverse effects such as diarrhea, headache, nausea, or burping.
+      - There are theoretical reasons to suspect that lavender might interact with some sedative drugs or herbs
+    caution: [sedative, surgery]
+  chamomile:
+    name: Chamomile
+    match: [chamomile, matricaria]
+    url: https://www.nccih.nih.gov/health/chamomile
+    uses:
+      - {purpose: stress, evidence: unclear, quote: "Some preliminary studies suggest that a chamomile dietary supplement might be helpful for generalized anxiety disorder and associated depression."}
+      - {purpose: sleep, evidence: not_shown, quote: "A 2019 review of chamomile use found one study on insomnia, which found no benefit from its use for this sleep disorder."}
+    risks:
+      - People are more likely to experience allergic reactions to chamomile if they’re allergic to related plants such as ragweed, chrysanthemums, marigolds, or daisies.
+      - Interactions between chamomile and some drugs metabolized by the liver and warfarin (a blood thinner) have been reported
+      - Preliminary studies suggest that taking chamomile along with birth control pills might decrease the effects of birth control pills.
+    caution: [ragweed, blood_thinner, birth_control, hormone_cancer, sedative]
+  rhodiola:
+    name: Rhodiola
+    match: [rhodiola]
+    url: https://www.nccih.nih.gov/health/rhodiola
+    uses:
+      - {purpose: stress, evidence: unclear, quote: "We haven’t learned enough to say whether rhodiola is useful for any health-related purpose."}
+      - {purpose: energy, evidence: unclear, quote: "We haven’t learned enough to say whether rhodiola is useful for any health-related purpose."}
+    risks:
+      - Side effects may include dizziness, headache, insomnia, and either dry mouth or excessive saliva production.
+      - Interactions between rhodiola and losartan (a drug used for high blood pressure) have been reported.
+    caution: [blood_pressure]
+  echinacea:
+    name: Echinacea
+    match: [echinacea]
+    url: https://www.nccih.nih.gov/health/echinacea
+    uses:
+      - {purpose: colds, evidence: some, quote: "Taking echinacea may slightly reduce your chances of catching a cold. It’s still unclear whether echinacea can shorten the length of a cold."}
+    risks:
+      - However, some people have allergic reactions to echinacea, which may be severe.
+      - The most common side effects of echinacea are digestive tract symptoms, such as abdominal pain, nausea, or stomach pain.
+      - there are theoretical reasons to suspect that echinacea might interact with immunosuppressants or caffeine
+    caution: [immune_medicine, autoimmune, ragweed]
+  elderberry:
+    name: Elderberry
+    match: [elderberry, elder berry, sambucus]
+    url: https://www.nccih.nih.gov/health/elderberry
+    uses:
+      - {purpose: colds, evidence: unclear, quote: "Some preliminary research suggests that elderberry may relieve symptoms of flu, colds, or other upper respiratory infections."}
+    risks:
+      - Raw or unripe elderberries and other parts of the elder tree, such as the leaves and stem, contain poisonous cyanide-producing substances that can cause nausea, vomiting, and severe diarrhea
+      - Little is known about whether it’s safe to use elderberry for health purposes during pregnancy or while breastfeeding.
+    caution: [immune_medicine]
+  zinc:
+    name: Zinc
+    match: [zinc]
+    url: https://medlineplus.gov/ency/article/002416.htm
+    uses:
+      - {purpose: colds, evidence: some, quote: "Starting to take zinc supplements within 24 hours after cold symptoms begin may reduce how long the symptoms last and make the symptoms less severe."}
+      - {purpose: skin, evidence: nutrient, quote: "It plays a role in cell division, cell growth, wound healing, and the breakdown of carbohydrates."}
+    risks:
+      - Zinc supplements taken in large amounts may cause diarrhea, abdominal cramps, and vomiting.
+      - A long-term excess intake of zinc can lead to copper, iron, or magnesium deficiency.
+    caution: []
+  vitamin_c:
+    name: Vitamin C
+    match: [vitamin c, ascorbic acid, ascorbate]
+    url: https://medlineplus.gov/ency/article/002404.htm
+    uses:
+      - {purpose: skin, evidence: nutrient, quote: "Form an important protein called collagen, used to make skin, tendons, ligaments, and blood vessels"}
+      - {purpose: antioxidant, evidence: nutrient, quote: "Vitamin C is one of many antioxidants. Antioxidants are nutrients that block some of the damage caused by free radicals."}
+      - {purpose: colds, evidence: nutrient, quote: "Decreased ability to fight infection"}
+    risks:
+      - However, amounts greater than 2,000 mg/day are not recommended. Doses this high can lead to stomach upset and diarrhea, and, although rarely, kidney stones.
+      - Large doses of vitamin C supplementation are not recommended during pregnancy.
+    caution: [kidney]
+  vitamin_d:
+    name: Vitamin D
+    match: [vitamin d, vitamin d3, cholecalciferol, ergocalciferol]
+    url: https://medlineplus.gov/ency/article/002405.htm
+    uses:
+      - {purpose: bones, evidence: nutrient, quote: "Vitamin D helps the body absorb calcium. Calcium is a mineral that you must have for normal bone formation."}
+    risks:
+      - Too much vitamin D can make the intestines absorb too much calcium. This may cause high levels of calcium in the blood.
+      - Damage to the kidneys
+    caution: [kidney]
+  calcium:
+    name: Calcium
+    match: [calcium]
+    url: https://medlineplus.gov/ency/article/002412.htm
+    uses:
+      - {purpose: bones, evidence: nutrient, quote: "It helps form and maintain healthy teeth and bones. A proper level of calcium in the body over a lifetime can help prevent osteoporosis."}
+      - {purpose: muscles, evidence: nutrient, quote: "Squeezing and relaxing muscles"}
+    risks:
+      - However, receiving higher amounts of calcium over a long period of time raises the risk for kidney stones in some people.
+      - In addition, some medicines might interfere with how your body absorbs calcium.
+    caution: [kidney, thyroid]
+  vitamin_k:
+    name: Vitamin K
+    match: [vitamin k, vitamin k2, menaquinone, phylloquinone, phytonadione]
+    url: https://medlineplus.gov/ency/article/002407.htm
+    uses:
+      - {purpose: bones, evidence: some, quote: "Some studies suggest that vitamin K helps maintain strong bones in older adults."}
+    risks:
+      - You should know that vitamin K or foods containing vitamin K can affect how warfarin works.
+    caution: [blood_thinner]
+  magnesium:
+    name: Magnesium
+    match: [magnesium]
+    url: https://medlineplus.gov/ency/article/002423.htm
+    uses:
+      - {purpose: muscles, evidence: nutrient, quote: "It helps to maintain normal nerve and muscle function, supports a healthy immune system, keeps the heartbeat steady, and helps bones remain strong."}
+      - {purpose: bones, evidence: nutrient, quote: "It helps to maintain normal nerve and muscle function, supports a healthy immune system, keeps the heartbeat steady, and helps bones remain strong."}
+      - {purpose: energy, evidence: nutrient, quote: "It aids in the production of energy and protein."}
+    risks:
+      - Side effects from high magnesium intake are not common, except in people with significantly reduced kidney function.
+    caution: [kidney]
+  potassium:
+    name: Potassium
+    match: [potassium]
+    url: https://medlineplus.gov/ency/article/002413.htm
+    uses:
+      - {purpose: muscles, evidence: nutrient, quote: "Ensure proper muscle function"}
+    risks:
+      - Having too much or too little potassium in your body can cause serious health problems.
+      - Too much potassium in the blood is known as hyperkalemia. It may cause abnormal and dangerous heart rhythms.
+    caution: [kidney, blood_pressure, heart]
+  iron:
+    name: Iron
+    match: [iron, ferrous]
+    url: https://medlineplus.gov/ency/article/002422.htm
+    uses:
+      - {purpose: energy, evidence: nutrient, quote: "However, a low iron level over a long period of time can lead to iron deficiency anemia. Symptoms include lack of energy, shortness of breath, headache, irritability, dizziness, or weight loss."}
+      - {purpose: blood, evidence: nutrient, quote: "The human body needs iron to make the oxygen-carrying proteins hemoglobin and myoglobin. Hemoglobin is found in red blood cells."}
+    risks:
+      - However, children can sometimes develop iron poisoning by swallowing too many iron supplement pills or liquid.
+    caution: [liver]
+  vitamin_b12:
+    name: Vitamin B12
+    match: [vitamin b12, vitamin b-12, cobalamin, methylcobalamin, cyanocobalamin]
+    url: https://medlineplus.gov/ency/article/002403.htm
+    uses:
+      - {purpose: blood, evidence: nutrient, quote: "It helps in the formation of red blood cells and in the maintenance of the nervous system."}
+      - {purpose: energy, evidence: nutrient, quote: "Vitamin B12, like the other B vitamins, is important for protein metabolism."}
+    risks:
+      - Talk to your health care provider about taking vitamin B12 supplements.
+    caution: []
+  thiamin:
+    name: Thiamin (vitamin B1)
+    match: [thiamin, thiamine, vitamin b1]
+    url: https://medlineplus.gov/ency/article/002401.htm
+    uses:
+      - {purpose: energy, evidence: nutrient, quote: "Thiamin (vitamin B1) helps the body's cells change carbohydrates into energy."}
+    risks:
+      - There is no known poisoning linked to excessive intake of thiamin.
+    caution: []
+  riboflavin:
+    name: Riboflavin (vitamin B2)
+    match: [riboflavin, vitamin b2]
+    url: https://medlineplus.gov/ency/article/002411.htm
+    uses:
+      - {purpose: energy, evidence: nutrient, quote: "It also aids in the release of energy from carbohydrates, proteins, and fats."}
+    risks:
+      - There is no known poisoning from riboflavin.
+    caution: []
+  niacin:
+    name: Niacin (vitamin B3)
+    match: [niacin, niacinamide, nicotinamide, vitamin b3]
+    url: https://medlineplus.gov/ency/article/002409.htm
+    uses:
+      - {purpose: energy, evidence: nutrient, quote: "Niacin helps the digestive system, skin, and nerves to function. It is also important for changing food to energy."}
+    risks:
+      - Increased blood sugar (glucose) level
+      - Liver damage
+      - When given as a treatment for people with high cholesterol, niacin supplements can cause flushing, which is a feeling of warmth, redness, itching or tingling of the face, neck, arms or upper chest.
+    caution: [liver, diabetes, statin]
+  vitamin_b6:
+    name: Vitamin B6
+    match: [vitamin b6, vitamin b-6, pyridoxine, pyridoxal]
+    url: https://medlineplus.gov/ency/article/002402.htm
+    uses:
+      - {purpose: muscles, evidence: nutrient, quote: "Maintain normal nerve function."}
+      - {purpose: blood, evidence: nutrient, quote: "Make hemoglobin. Hemoglobin carries oxygen in the red blood cells to the tissues."}
+    risks:
+      - Difficulty coordinating movement
+      - Numbness
+    caution: []
+  folate:
+    name: Folic acid (folate)
+    match: [folate, folic acid, methylfolate, folinic]
+    url: https://medlineplus.gov/ency/article/002408.htm
+    uses:
+      - {purpose: pregnancy, evidence: some, quote: "Taking the right amount of folic acid before and during pregnancy helps prevent a type of birth defect called neural tube defects, including spina bifida."}
+      - {purpose: blood, evidence: nutrient, quote: "Helps form red blood cells (helps prevent anemia)"}
+    risks:
+      - Although the risk is low, using higher levels of folic acid can mask vitamin B12 deficiency.
+    caution: [seizure]
+  biotin:
+    name: Biotin
+    match: [biotin]
+    url: https://medlineplus.gov/ency/article/002410.htm
+    uses:
+      - {purpose: skin, evidence: nutrient, quote: "Signs of biotin deficiency include skin rashes, hair loss, and brittle nails."}
+    risks:
+      - There are no known toxic symptoms from biotin.
+    caution: []
+  vitamin_a:
+    name: Vitamin A
+    match: [vitamin a, retinol, retinyl, beta-carotene, beta carotene]
+    url: https://medlineplus.gov/ency/article/002400.htm
+    uses:
+      - {purpose: eyes, evidence: nutrient, quote: "Vitamin A promotes good eyesight, especially in low light."}
+      - {purpose: skin, evidence: nutrient, quote: "Vitamin A helps form and maintain healthy teeth, skeletal and soft tissue, mucus membranes, and skin."}
+    risks:
+      - If you get more vitamin A than you need, it can build up in the body and cause serious health problems.
+      - Large doses of vitamin A in pregnant women can also cause birth defects.
+    caution: [liver]
+  vitamin_e:
+    name: Vitamin E
+    match: [vitamin e, tocopherol, tocopherols]
+    url: https://medlineplus.gov/ency/article/002406.htm
+    uses:
+      - {purpose: antioxidant, evidence: nutrient, quote: "It is an antioxidant. This means it protects body tissue from damage caused by substances called free radicals."}
+    risks:
+      - However, high doses of vitamin E supplements (alpha-tocopherol supplements) might increase the risk of bleeding in the brain (hemorrhagic stroke).
+    caution: [blood_thinner, surgery]
+  selenium:
+    name: Selenium
+    match: [selenium, selenomethionine]
+    url: https://medlineplus.gov/ency/article/002414.htm
+    uses:
+      - {purpose: antioxidant, evidence: nutrient, quote: "Selenium helps your body make special proteins, called antioxidant enzymes. These play a role in preventing cell damage."}
+    risks:
+      - Too much selenium in the blood can cause a condition called selenosis.
+    caution: []
+  chromium:
+    name: Chromium
+    match: [chromium]
+    url: https://medlineplus.gov/ency/article/002418.htm
+    uses:
+      - {purpose: sugar, evidence: unclear, quote: "Taking a chromium supplement may help reduce insulin resistance but is not recommended as the sole treatment for people with diabetes."}
+    risks:
+      - Because of the low absorption and high excretion rates of chromium, toxicity is not common.
+    caution: [diabetes]
+  iodine:
+    name: Iodine
+    match: [iodine, kelp]
+    url: https://medlineplus.gov/ency/article/002421.htm
+    uses:
+      - {purpose: thyroid, evidence: nutrient, quote: "Humans need iodine for normal thyroid function, and for the production of thyroid hormones."}
+    risks:
+      - Very high intake of iodine can reduce the function of the thyroid gland.
+    caution: [thyroid]
+  copper:
+    name: Copper
+    match: [copper]
+    url: https://medlineplus.gov/ency/article/002419.htm
+    uses:
+      - {purpose: blood, evidence: nutrient, quote: "Copper works with iron to help the body form red blood cells."}
+    risks:
+      - In large amounts, copper is poisonous.
+    caution: [liver]
+  omega3:
+    name: Omega-3 (fish oil)
+    match: [omega-3, omega 3, fish oil, epa, dha, eicosapentaenoic, docosahexaenoic, krill oil, cod liver oil]
+    url: https://www.nccih.nih.gov/health/omega3-supplements-what-you-need-to-know
+    uses:
+      - {purpose: heart, evidence: some, quote: "There is some evidence that people with heart disease or high triglycerides may benefit from taking omega-3 supplements."}
+    risks:
+      - Side effects of omega-3 supplements are usually mild. They include unpleasant taste, bad breath, bad-smelling sweat, headache, and gastrointestinal symptoms such as heartburn, nausea, and diarrhea.
+    caution: [blood_thinner, fish_allergy, heart, surgery]
+  coq10:
+    name: Coenzyme Q10
+    match: [coenzyme q10, coq10, coenzyme q-10, co-q10, ubiquinol, ubiquinone]
+    url: https://www.nccih.nih.gov/health/coenzyme-q10
+    uses:
+      - {purpose: heart, evidence: unclear, quote: "Only a few studies have looked at whether CoQ10 might help prevent heart disease, and their results are inconclusive."}
+      - {purpose: muscles, evidence: not_shown, quote: "Although results of individual studies have varied, the overall scientific evidence does not support the idea that CoQ10 can reduce muscle pain caused by the cholesterol-lowering drugs known as statins."}
+    risks:
+      - Mild side effects such as insomnia or digestive upsets may occur.
+      - CoQ10 may interact with the anticoagulant (blood thinner) warfarin and the diabetes drug insulin, and it may not be compatible with some types of cancer treatment.
+    caution: [blood_thinner, diabetes, cancer]
+  garlic:
+    name: Garlic
+    match: [garlic, allium sativum]
+    url: https://www.nccih.nih.gov/health/garlic
+    uses:
+      - {purpose: cholesterol, evidence: some, quote: "Garlic supplements may reduce levels of total cholesterol and low-density lipoprotein (LDL) cholesterol to a small extent in people who have high blood cholesterol levels."}
+      - {purpose: colds, evidence: unclear, quote: "Dietary supplements that contain garlic have been promoted as boosters for the immune system, particularly during cold and flu season. However, very little research has been done on this topic."}
+    risks:
+      - Side effects of garlic consumed orally include breath and body odor, abdominal pain, flatulence, and nausea.
+      - Taking garlic supplements may increase the risk of bleeding.
+    caution: [blood_thinner, surgery, aspirin]
+  red_yeast_rice:
+    name: Red yeast rice
+    match: [red yeast rice, monascus]
+    url: https://www.nccih.nih.gov/health/red-yeast-rice
+    uses:
+      - {purpose: cholesterol, evidence: unclear, quote: "It’s impossible for consumers to know the amount of monacolin K in red yeast rice products."}
+    risks:
+      - Red yeast rice products that contain significant amounts of monacolin K can have the same potential side effects as statin drugs, including muscle, kidney, and liver damage.
+      - Red yeast rice products are not recommended for those who are pregnant or lactating.
+    caution: [statin, liver, kidney, any_medicine]
+  fiber:
+    name: Fiber
+    match: [psyllium, dietary fiber, fiber, inulin, methylcellulose, glucomannan]
+    url: https://medlineplus.gov/ency/article/002470.htm
+    uses:
+      - {purpose: digestion, evidence: some, quote: "Fiber aids digestion and helps prevent constipation."}
+      - {purpose: weight, evidence: some, quote: "Because it makes you feel full faster, it can help with weight control."}
+    risks:
+      - Eating a large amount of fiber in a short period of time can cause intestinal gas (flatulence), bloating, and abdominal cramps.
+    caution: []
+  probiotics:
+    name: Probiotics
+    match: [lactobacillus, bifidobacterium, probiotic, saccharomyces boulardii, lacticaseibacillus, lactiplantibacillus, bacillus coagulans]
+    url: https://www.nccih.nih.gov/health/probiotics-usefulness-and-safety
+    uses:
+      - {purpose: digestion, evidence: some, quote: "A 2014 review of 14 studies (1,182 participants) of probiotics for constipation in adults showed some evidence of benefit, especially for Bifidobacterium lactis."}
+    risks:
+      - The risk of harmful effects from probiotics is greater in people with severe illnesses or compromised immune systems.
+    caution: [immune_medicine, cancer]
+  peppermint:
+    name: Peppermint oil
+    match: [peppermint oil, peppermint]
+    url: https://www.nccih.nih.gov/health/peppermint-oil
+    uses:
+      - {purpose: digestion, evidence: some, quote: "A small amount of research suggests that peppermint oil in enteric-coated capsules may improve IBS symptoms in adults."}
+    risks:
+      - Possible side effects of peppermint oil taken orally include heartburn, nausea, abdominal pain, and dry mouth.
+    caution: []
+  ginger:
+    name: Ginger
+    match: [ginger, zingiber]
+    url: https://www.nccih.nih.gov/health/ginger
+    uses:
+      - {purpose: nausea, evidence: some, quote: "Research shows that ginger may be helpful for nausea and vomiting associated with pregnancy."}
+      - {purpose: period, evidence: some, quote: "Research suggests that ginger dietary supplements might be helpful for reducing the severity of menstrual cramps."}
+      - {purpose: joints, evidence: unclear, quote: "Ginger dietary supplements might be helpful for symptoms of knee osteoarthritis, but much of the research has been of poor quality."}
+    risks:
+      - Ginger can have side effects such as abdominal discomfort, heartburn, diarrhea, and mouth and throat irritation when taken orally.
+    caution: [blood_thinner]
+  glucosamine:
+    name: Glucosamine and chondroitin
+    match: [glucosamine, chondroitin]
+    url: https://www.nccih.nih.gov/health/glucosamine-and-chondroitin-for-osteoarthritis-what-you-need-to-know
+    uses:
+      - {purpose: joints, evidence: unclear, quote: "It’s still uncertain whether glucosamine and chondroitin are helpful for knee osteoarthritis symptoms."}
+    risks:
+      - However, glucosamine may cause increases in blood glucose (sugar) levels in some people, and glucosamine and chondroitin have been associated with an increased risk of bleeding in people who are taking the anticoagulant warfarin.
+    caution: [blood_thinner, diabetes, fish_allergy]
+  turmeric:
+    name: Turmeric (curcumin)
+    match: [turmeric, curcumin, curcuma, curcuminoids]
+    url: https://www.nccih.nih.gov/health/turmeric
+    uses:
+      - {purpose: joints, evidence: some, quote: "The initial evidence is positive; higher-quality evidence is needed to reach definitive conclusions"}
+    risks:
+      - Oral turmeric can cause adverse effects such as nausea and vomiting, acid reflux, stomach upset, diarrhea, or constipation.
+      - Many curcumin products with increased bioavailability are on the market, and liver damage has been reported in some people who have consumed these bioavailable formulations.
+      - The use of turmeric supplements during pregnancy may be unsafe.
+    caution: [liver, blood_thinner]
+  boswellia:
+    name: Boswellia
+    match: [boswellia]
+    url: https://www.nccih.nih.gov/health/boswellia
+    uses:
+      - {purpose: joints, evidence: some, quote: "Several studies have shown taking boswellia orally may help reduce inflammation and pain associated with osteoarthritis, but larger, higher quality studies are needed."}
+    risks:
+      - Some dietary supplements and medicines can interact in harmful ways.
+    caution: [asthma, any_medicine]
+  ginkgo:
+    name: Ginkgo
+    match: [ginkgo]
+    url: https://www.nccih.nih.gov/health/ginkgo
+    uses:
+      - {purpose: memory, evidence: not_shown, quote: "Ginkgo has not been shown to be beneficial for preventing or slowing the progression of dementia."}
+    risks:
+      - Ginkgo leaf extract is generally well tolerated; the most common side effects are dizziness, gastrointestinal symptoms, and headache.
+      - Ginkgo may increase the risk of bleeding in people who are taking anticoagulant drugs, such as warfarin.
+    caution: [blood_thinner, seizure, surgery, aspirin]
+  asian_ginseng:
+    name: Asian ginseng
+    match: [panax ginseng, asian ginseng, korean ginseng]
+    url: https://www.nccih.nih.gov/health/asian-ginseng
+    uses:
+      - {purpose: energy, evidence: unclear, quote: "However, not all research agrees on Asian ginseng’s possible benefits for fatigue."}
+      - {purpose: memory, evidence: unclear, quote: "A small amount of research has suggested that Asian ginseng may improve cognitive function, including abstract thinking, attention, arithmetic skills, and reaction time, in middle-aged adults but not in young adults."}
+    risks:
+      - Insomnia (trouble sleeping) is the herb’s most common side effect.
+      - Asian ginseng may worsen autoimmune disorders and interfere with blood clotting.
+    caution: [diabetes, blood_thinner, autoimmune, any_medicine]
+  black_cohosh:
+    name: Black cohosh
+    match: [black cohosh, actaea racemosa, cimicifuga]
+    url: https://www.nccih.nih.gov/health/black-cohosh
+    uses:
+      - {purpose: menopause, evidence: some, quote: "Data on specific symptoms showed improvements in hot flashes but not anxiety or depressive symptoms."}
+    risks:
+      - Cases of liver damage—some very serious—have been reported in people taking products labeled as black cohosh.
+      - It’s uncertain whether black cohosh is safe for women who have had hormone-sensitive conditions such as breast or uterine cancer.
+    caution: [liver, hormone_cancer]
+  chasteberry:
+    name: Chasteberry
+    match: [chasteberry, vitex, chaste tree]
+    url: https://www.nccih.nih.gov/health/chasteberry
+    uses:
+      - {purpose: period, evidence: some, quote: "Some research has suggested that chasteberry might reduce PMS symptoms such as breast pain or tenderness, but higher-quality evidence is needed to reach any definitive conclusions."}
+    risks:
+      - Side effects are generally mild and may include nausea, stomach pain, diarrhea, headache, or itching.
+      - Chasteberry supplementation may not be safe for women with hormone-sensitive conditions, such as breast, uterine, or ovarian cancer.
+      - The use of chasteberry during pregnancy or while breastfeeding may be unsafe.
+    caution: [hormone_cancer, birth_control]
+  evening_primrose:
+    name: Evening primrose oil
+    match: [evening primrose]
+    url: https://www.nccih.nih.gov/health/evening-primrose-oil
+    uses:
+      - {purpose: period, evidence: not_shown, quote: "Evening primrose oil is probably not more effective than a placebo (an inactive substance) for breast pain."}
+      - {purpose: menopause, evidence: unclear, quote: "There’s insufficient evidence to show whether evening primrose oil is helpful for other conditions, such as rheumatoid arthritis, PMS, and menopause symptoms."}
+    risks:
+      - The most common side effects are gastrointestinal symptoms such as abdominal pain, nausea, or diarrhea.
+    caution: []
+  saw_palmetto:
+    name: Saw palmetto
+    match: [saw palmetto, serenoa]
+    url: https://www.nccih.nih.gov/health/saw-palmetto
+    uses:
+      - {purpose: prostate, evidence: not_shown, quote: "A 2023 review of 27 studies on saw palmetto in men with BPH found that this herb, when administered alone, provides little or no benefit for BPH symptoms."}
+    risks:
+      - Adverse effects are mild and infrequent; they may include digestive symptoms, dizziness, and headache.
+    caution: []
+  cranberry:
+    name: Cranberry
+    match: [cranberry, vaccinium macrocarpon]
+    url: https://www.nccih.nih.gov/health/cranberry
+    uses:
+      - {purpose: bladder, evidence: some, quote: "While cranberry may assist in preventing symptomatic UTIs in some women, it isn’t recommended as a treatment for existing UTIs in any population."}
+    risks:
+      - Don’t use cranberry products instead of a proven treatment for a UTI.
+      - There is conflicting evidence about whether cranberry interacts with the anticoagulant (blood thinner) warfarin.
+    caution: [blood_thinner]
+  berberine:
+    name: Berberine
+    match: [berberine]
+    url: https://www.nccih.nih.gov/health/berberine-and-weight-loss-what-you-need-to-know
+    uses:
+      - {purpose: weight, evidence: unclear, quote: "Some studies suggest that it might, but the evidence is not conclusive."}
+    risks:
+      - Some side effects of berberine have been reported in research studies, primarily gastrointestinal symptoms such as nausea, abdominal pain, bloating, constipation, or diarrhea.
+      - Berberine may interact with medicines.
+    caution: [any_medicine, diabetes, immune_medicine]
+  green_tea:
+    name: Green tea extract
+    match: [green tea, camellia sinensis, egcg]
+    url: https://www.nccih.nih.gov/health/green-tea
+    uses:
+      - {purpose: weight, evidence: unclear, quote: "The catechins and caffeine in green tea and its extracts may have a modest effect on body weight."}
+    risks:
+      - Side effects of green tea extract supplements include nausea, constipation, abdominal discomfort, and increased blood pressure.
+      - Although uncommon, liver injury has been reported in some people who used green tea products, primarily green tea extracts in tablet or capsule form.
+    caution: [liver, blood_pressure, statin]
+  cinnamon:
+    name: Cinnamon
+    match: [cinnamon, cinnamomum]
+    url: https://www.nccih.nih.gov/health/cinnamon
+    uses:
+      - {purpose: sugar, evidence: unclear, quote: "It’s unclear whether cinnamon supplementation is helpful for diabetes or weight loss."}
+    risks:
+      - When used in larger amounts or for long periods of time, cinnamon is sometimes associated with side effects, most commonly gastrointestinal problems or allergic reactions.
+      - Prolonged use of cassia cinnamon could be an issue for sensitive people, such as those with liver disease.
+    caution: [liver, diabetes, cancer]
+  milk_thistle:
+    name: Milk thistle
+    match: [milk thistle, silymarin, silybum]
+    url: https://www.nccih.nih.gov/health/milk-thistle
+    uses:
+      - {purpose: digestion, evidence: unclear, quote: "It’s not known whether milk thistle is helpful for other conditions."}
+    risks:
+      - The most common side effects are digestive symptoms such as bloating, nausea, and gas.
+      - Milk thistle may cause allergic reactions, particularly among people who are allergic to related plants (for example, ragweed, chrysanthemum, marigold, and daisy).
+    caution: [ragweed, diabetes, liver]
+  st_johns_wort:
+    name: St. John’s wort
+    match: [st. john, st john, hypericum, "st. john's wort"]
+    url: https://www.nccih.nih.gov/health/st-johns-wort
+    uses: []
+    risks:
+      - For example, St. John’s wort can weaken the effects of many medicines, including crucially important medicines such as
+      - Other side effects can include diarrhea, dizziness, trouble sleeping, restlessness, and skin tingling.
+    caution: [any_medicine]
+
+# Who should ask first. `words` finds the condition or medicine in what a person writes.
+# `about` finds the NIH sentence to show them.
+people:
+  blood_thinner: {name: takes a blood thinner, words: 'blood[- ]?thinner|anti-?coagulant|warfarin|coumadin|jantoven|eliquis|apixaban|xarelto|rivaroxaban|pradaxa|dabigatran|savaysa|edoxaban|plavix|clopidogrel|brilinta|ticagrelor|prasugrel|heparin|enoxaparin|bleeding (?:disorder|problem)|h[ae]+mophilia', about: 'blood[- ]thin|bleed|warfarin|anticoagul|clot'}
+  aspirin: {name: takes aspirin or an anti-inflammatory every day, words: '\baspirin\b|ibuprofen|naproxen|\bnsaids?\b|meloxicam|celecoxib', about: 'aspirin|NSAID|bleed'}
+  surgery: {name: has surgery planned, words: 'surgery|operation\b|anesthe', about: 'surgery|surgical|bleed'}
+  diabetes: {name: has diabetes or takes a medicine for it, words: 'diabet|metformin|insulin|glipizide|glyburide|glimepiride|ozempic|semaglutide|rybelsus|mounjaro|tirzepatide|trulicity|dulaglutide|jardiance|empagliflozin|farxiga|dapagliflozin|januvia|sitagliptin|victoza|liraglutide', about: 'diabet|blood sugar|glucose|insulin'}
+  blood_pressure: {name: has a blood pressure problem or takes a medicine for it, words: 'blood pressure|hypertension|lisinopril|losartan|valsartan|amlodipine|metoprolol|atenolol|carvedilol|propranolol|hydrochlorothiazide|chlorthalidone|benazepril|enalapril|ramipril|olmesartan|spironolactone|furosemide|clonidine|diltiazem|nadolol', about: 'blood pressure|nadolol|potassium'}
+  heart: {name: has a heart condition, words: 'heart (?:disease|failure|condition|problem|rhythm)|atrial fib|\ba-?fib\b|arrhythmia|pacemaker|digoxin|amiodarone|\bstents?\b', about: 'heart|atrial|rhythm'}
+  statin: {name: takes a cholesterol medicine, words: 'statins?\b|atorvastatin|lipitor|rosuvastatin|crestor|simvastatin|zocor|pravastatin|lovastatin|ezetimibe|zetia', about: 'statin|cholesterol'}
+  liver: {name: has a liver problem, words: 'liver|cirrhosis|hepatitis', about: 'liver'}
+  kidney: {name: has a kidney problem, words: 'kidney|dialysis|renal', about: 'kidney'}
+  thyroid: {name: has a thyroid condition or takes a medicine for it, words: 'thyroid|levothyroxine|synthroid|graves|hashimoto|methimazole', about: 'thyroid'}
+  autoimmune: {name: has an autoimmune disease, words: 'autoimmune|lupus|rheumatoid|multiple sclerosis|crohn|ulcerative colitis|hashimoto|graves', about: 'autoimmune|immune'}
+  immune_medicine: {name: takes a medicine that weakens the immune system or had a transplant, words: 'transplant|immunosuppress|tacrolimus|prograf|cyclosporine|mycophenolate|prednisone|methotrexate|azathioprine|humira|adalimumab|enbrel|weak(?:ened)? immune|\bhiv\b', about: 'immun|cyclosporine|infection'}
+  sedative: {name: takes a medicine for sleep or nerves, words: 'sedative|sleeping pills?|zolpidem|ambien|lunesta|eszopiclone|trazodone|benzodiazepine|xanax|alprazolam|lorazepam|ativan|clonazepam|klonopin|diazepam|valium|gabapentin|pregabalin|opioid|oxycodone|hydrocodone|tramadol|alcohol', about: 'sedat|drows|sleep|alcohol'}
+  seizure: {name: has seizures or takes a medicine for them, words: 'seizure|epilep|phenytoin|dilantin|levetiracetam|keppra|lamotrigine|lamictal|valpro|depakote|carbamazepine|topiramate', about: 'seizure|epilep|convuls'}
+  hormone_cancer: {name: has or had a hormone-sensitive condition, words: '(?:breast|uterine|ovarian|prostate|endometrial) cancer|endometriosis|fibroids?|tamoxifen|anastrozole|letrozole', about: 'hormone|estrogen|cancer'}
+  cancer: {name: is being treated for cancer, words: 'cancer|chemo|radiation therapy|tumou?r|leuk[ae]*mia|lymphoma', about: 'cancer|chemo|radiation'}
+  birth_control: {name: takes birth control or hormone therapy, words: 'birth control|contraceptive|the pill\b|hormone (?:replacement|therapy)|estradiol|\bhrt\b', about: 'birth control|contracept|hormone'}
+  ragweed: {name: is allergic to ragweed or daisies, words: 'ragweed|daisy|daisies|chrysanthemum|marigold', about: 'ragweed|dais|allerg'}
+  fish_allergy: {name: is allergic to fish or shellfish, words: '(?:fish|shellfish|shrimp|crab|seafood)\W+(?:\w+\W+){0,2}allerg|allerg\w*\W+(?:\w+\W+){0,3}(?:fish|shellfish|shrimp|crab|seafood)', about: 'shellfish|seafood|fish'}
+  asthma: {name: has asthma, words: 'asthma', about: 'asthma'}
+  any_medicine: {name: takes any other medicine every day, words: 'antidepressant|\bssris?\b|sertraline|zoloft|fluoxetine|prozac|escitalopram|lexapro|citalopram|celexa|paroxetine|paxil|duloxetine|cymbalta|venlafaxine|effexor|bupropion|wellbutrin|lithium|omeprazole|prilosec|pantoprazole|antibiotics?|doxycycline|ciprofloxacin|prescription|my (?:medicines?|medications?|meds)\b', about: 'medicine|medication|drug|interact'}
+
+# The most an adult should take in a day, in mg. The lowest adult value is used (calcium is 2,000
+# mg from age 51). Read on 2026-12-30 from Health Canada's copy of the National Academies table:
+# https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html
+# https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html
+# Only these label names count: the folate limit is for folic acid, not for food folate.
+limits:
+  Vitamin A: 3
+  Vitamin C: 2000
+  Vitamin D: 0.1
+  Vitamin E: 1000
+  Vitamin B6: 100
+  Niacin: 35
+  Folic Acid: 1
+  Choline: 3500
+  Calcium: 2000
+  Copper: 10
+  Iodine: 1.1
+  Iron: 45
+  Magnesium: 350
+  Manganese: 11
+  Molybdenum: 2
+  Selenium: 0.4
+  Zinc: 40
+  Boron: 20
+  Phosphorus: 3000

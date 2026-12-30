@@ -29,6 +29,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Project guide (`docs/project-guide.pdf`, `.docx`): requirements, current scope, a 34-capability roadmap with dollar targets, production readiness for agents, and review criteria. The demo video covers the design, software components, security, evaluation, deployment and roadmap parts.
 - Agent evaluation (`src/tracing.py`, `evals/`): traces of every agent run, ten exact checks, four model judges, a release gate in CI and packaging, background checks in production, alerts, and a staff review queue that turns failures into tests. See `docs/evaluation.md`.
 - Chat answers with a wrong item number or price are held back before the shopper sees them.
+- Supplement inventory of 1,000 items, a finder that matches them to a need using NIH quotes, and a read-only MCP data store of 121,959 labels (`src/supplements/`). See `docs/supplements.md`.
+- Voice customer service agent with seven rule-checked tools and an audit log, all simulated (`src/voice/`), 1,000 test calls and the prompts behind them (`prompts/`). See `docs/voice-agent.md`.
+- One more pattern for messages that try to change an agent's rules.
 - QA scoring checks calls that mention the OTC benefit against the booklet's rules and prices.
 
 - `LICENSE` file (MIT) at the repo root.

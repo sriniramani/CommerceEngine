@@ -20,6 +20,8 @@ build/
 data/*.db
 data/*.db-*
 data/*.sqlite
+data/supplements/labels.*
+data/voice/audit*
 data/safeotc/
 /output/
 data/audio/

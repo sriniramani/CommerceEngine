@@ -17,6 +17,7 @@ Send `Authorization: Bearer <token>` from `POST /api/session` unless noted. Erro
 | `POST`, `GET /api/session/approval` | Ask for or read an approval |
 | `POST /api/payment-token/{flex or card}` | Simulated payment token |
 | `POST /api/session/checkout` | Needs `COMPLETE TRANSACTION`, and `reviewed` from the last check. 409 if the order changed since |
+| `POST /api/supplements/find` | `question`, `about_me`. Supplements for a need, checked against the medicines, conditions and allergies already given |
 | `POST /api/session/chat`, `/feedback` | Question, rating |
 | `GET /api/session/trace` | Every decision, and exactly what the checks were given |
 | `GET /api/review`, `POST /api/review/{id}` | Clinicians. `X-Reviewer-Key` |
@@ -54,3 +55,5 @@ python -m mcp_server.mcp_otc_server --stdio
 | `calculate_cart_total` | `items`, `flex_balance_usd` |
 
 All are read-only. The server has no login, so keep it on a private network or behind your cloud's authentication.
+
+A second read-only server, `python -m src.supplements.mcp_server`, holds supplement labels. Its tools are listed in [Supplements](supplements.md#mcp-data-store).

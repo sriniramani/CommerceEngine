@@ -126,3 +126,10 @@ def db_session(db_engine):
     session = get_session(db_engine)
     yield session
     session.close()
+
+
+@pytest.fixture(autouse=True)
+def no_paid_calls(monkeypatch):
+    """No test may use the real key. An empty value also stops .env from setting it later."""
+    monkeypatch.setenv("SUPPLEMENT_OPENAI_API_KEY", "")
+    monkeypatch.setenv("VOICE_MODEL", "")

@@ -14,6 +14,7 @@ from src.ui.tabs.observability import (
     wire_observability_autoload,
 )
 from src.ui.tabs.sales_assistant import build_sales_assistant_tab
+from src.ui.tabs.supplement_finder import build_supplement_finder_tab
 
 
 def build_app(config, workflow, engine, audit) -> gr.Blocks:
@@ -36,6 +37,9 @@ def build_app(config, workflow, engine, audit) -> gr.Blocks:
 
         with gr.Tab("Sales Assistant"):
             build_sales_assistant_tab(catalog, config, engine, audit)
+
+        with gr.Tab("Supplement Finder"):
+            build_supplement_finder_tab()
 
         with gr.Tab("Creative Studio") as studio_tab:
             build_creative_studio_tab(studio_tab, catalog, config, engine, audit)

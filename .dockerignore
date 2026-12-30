@@ -9,3 +9,5 @@ data/*.db-*
 docs
 tests
 .env
+data/supplements/labels.*
+data/voice/audit*

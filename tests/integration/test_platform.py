@@ -630,3 +630,11 @@ def test_evaluation_needs_the_admin_key(client):
         assert client.get(f"/api/admin/evaluation{path}").status_code == 401
     assert client.post("/api/admin/evaluation/abc", json={"real": True}).status_code == 401
     assert client.get("/api/admin/evaluation/abc", headers=ADMIN).status_code == 404
+
+
+def test_supplements_use_the_medicines_already_given(client):
+    member = Member(client, medications="warfarin")
+    found = member.ok("POST", "/api/supplements/find", {"question": "melatonin for sleep"})
+    assert any(h["name"] == "Melatonin" for h in found["held"])
+    assert not any("melatonin" in o["title"].lower() for o in found["offers"])
+    assert client.post("/api/supplements/find", json={"question": "sleep"}).status_code == 401

@@ -36,6 +36,7 @@ from safeotc.service import (
 from src import tracing
 from src.catalog.store import DEFAULT_CATALOG_PATH
 from src.studio.editions import Audience
+from src.supplements import finder
 
 logger = logging.getLogger("safeotc")
 # Reachable without signing in. The A2A route checks its own key.
@@ -61,6 +62,11 @@ class Cart(BaseModel):
 
 class ChatMessage(BaseModel):
     text: str = Field(min_length=1, max_length=1000)
+
+
+class SupplementQuestion(BaseModel):
+    question: str = Field(min_length=2, max_length=300)
+    about_me: str = Field(default="", max_length=500)
 
 
 class Feedback(BaseModel):
@@ -316,6 +322,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         max_price: float | None = None,
     ) -> list[dict[str, Any]]:
         return service.recommend(session, q or session.intake.problem, max_price)
+
+    @app.post("/api/supplements/find")
+    def supplements(body: SupplementQuestion, session: Member) -> finder.Finding:
+        """Supplements for a need. The medicines and allergies already given are checked too."""
+        profile = session.sales.profile
+        known = [*(profile.medications or []), *profile.unrecognized_medications]
+        parts = [body.about_me, f"I take {', '.join(known)}" if known else ""]
+        if allergies := [*(profile.allergies or []), *profile.allergy_classes]:
+            parts.append(f"I am allergic to {', '.join(allergies)}")
+        parts += [f"I have {c}" for c in profile.conditions]
+        return finder.find(body.question, ". ".join(p for p in parts if p))
 
     @app.put("/api/session/cart")
     def cart(body: Cart, token: Token) -> dict[str, Any]:
