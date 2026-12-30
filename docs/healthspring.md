@@ -6,6 +6,8 @@ Both features read one file, `data/catalog/healthspring_2026.json`. It holds the
 
 ## Sales Assistant
 
+The same agent answers in the SafeOTC shop, under **Ask**. [customer-service-demo.mp4](customer-service-demo.mp4) shows it there in under 2 minutes.
+
 Open the **Sales Assistant** tab and type a need, an item number or a question.
 
 - It finds items from everyday words, keeps a cart, and tracks the allowance the member states.

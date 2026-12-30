@@ -11,6 +11,7 @@ The demonstration catalog is the HealthSpring 2026 over-the-counter (OTC) bookle
 **This is a demonstration.** Payments, clinician approvals, competitor prices and barcodes are simulated and marked as such. It is not connected to HealthSpring's ordering system and does not give medical advice.
 
 - **Watch:** [demo video](docs/safeotc-demo.mp4), about 8 minutes with narration and captions
+- **Watch:** [customer service agent demo](docs/customer-service-demo.mp4), under 2 minutes, real answers in the SafeOTC shop
 - **Watch:** [content demo](docs/content-demo.mp4), under 2 minutes, drafts for all 628 items
 - **Read:** project guide with requirements, scope and roadmap, as [PDF](docs/project-guide.pdf) or [Word](docs/project-guide.docx)
 

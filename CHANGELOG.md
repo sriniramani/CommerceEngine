@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - California catalog editions for a chosen audience, with active ingredients, alternatives, reasons and Proposition 65 warnings (`src/studio/editions.py`).
 - Commerce publisher (`src/publisher/`): drafts for a website, marketplaces, ads, creators and AI shopping feeds, a critic, human release, and an Amazon write that needs a named approver and the code of the exact drafts. See `docs/commerce-publisher.md`.
 - Simulated competitors, prices and seller facts for commerce publisher demos (`--demo`), always marked.
+- Video of the customer service agent answering in the SafeOTC shop (`docs/customer-service-demo.mp4`).
 - Content demo (`python -m src.publisher.gallery`): drafts for every catalog item, with a page to browse and present them, and a short video (`docs/content-demo.mp4`).
 - Mock barcodes, CSV input and a sample file (`data/sample_catalog.csv`) for commerce publisher demos. Mock drafts can never be sent.
 - Deployment files for AWS, Google Cloud, Azure and Docker (`deploy/`).
