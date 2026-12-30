@@ -7,8 +7,8 @@ Thanks for your interest in improving the Call Center Intelligence System. This 
 ### Native (recommended for development)
 
 ```bash
-git clone https://github.com/ANI-IN/Call-Center-Intelligence-System.git
-cd Call-Center-Intelligence-System
+git clone https://github.com/sriniramani/CommerceEngine.git
+cd CommerceEngine
 
 python -m venv venv
 source venv/bin/activate            # Windows: venv\Scripts\activate

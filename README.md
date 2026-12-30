@@ -13,11 +13,11 @@ pinned: false
 
 > Turn raw call center audio into structured transcripts, summaries, weighted quality scores, and downloadable PDF / JSON reports in minutes.
 
-[![GitHub](https://img.shields.io/badge/GitHub-Repository-blue)](https://github.com/ANI-IN/Call-Center-Intelligence-System)
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-blue)](https://github.com/sriniramani/CommerceEngine)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![Tests](https://img.shields.io/badge/tests-109%20unit%20%2B%20security-green.svg)](#tests)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
-[![Last Commit](https://img.shields.io/github/last-commit/ANI-IN/Call-Center-Intelligence-System)](https://github.com/ANI-IN/Call-Center-Intelligence-System/commits/main)
+[![Last Commit](https://img.shields.io/github/last-commit/sriniramani/CommerceEngine)](https://github.com/sriniramani/CommerceEngine/commits/main)
 
 Built on **LangGraph**, **faster-whisper**, **LangChain structured output**, and **Gradio**. Ships with a 5-tab UI, an audit log, transcription caching, a PII redaction and prompt-injection defense layer, and a deterministic weighted QA rubric.
 
@@ -242,8 +242,8 @@ sequenceDiagram
 ### Native (development)
 
 ```bash
-git clone https://github.com/ANI-IN/Call-Center-Intelligence-System.git
-cd Call-Center-Intelligence-System
+git clone https://github.com/sriniramani/CommerceEngine.git
+cd CommerceEngine
 python -m venv venv && source venv/bin/activate
 pip install -e ".[dev]"
 pre-commit install

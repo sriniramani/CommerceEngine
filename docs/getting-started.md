@@ -11,8 +11,8 @@ The shortest path from a fresh checkout to an analyzed call. If anything below d
 ## Clone and Install
 
 ```bash
-git clone https://github.com/ANI-IN/Call-Center-Intelligence-System.git
-cd Call-Center-Intelligence-System
+git clone https://github.com/sriniramani/CommerceEngine.git
+cd CommerceEngine
 
 python -m venv venv
 source venv/bin/activate            # Windows: venv\Scripts\activate
