@@ -13,7 +13,6 @@ pinned: false
 
 > Turn raw call center audio into structured transcripts, summaries, weighted quality scores, and downloadable PDF / JSON reports in minutes.
 
-[![Live Demo](https://img.shields.io/badge/HuggingFace-Live%20Demo-yellow)](https://huggingface.co/spaces/animeshkcm/call-center-intelligence)
 [![GitHub](https://img.shields.io/badge/GitHub-Repository-blue)](https://github.com/ANI-IN/Call-Center-Intelligence-System)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![Tests](https://img.shields.io/badge/tests-109%20unit%20%2B%20security-green.svg)](#tests)
@@ -124,9 +123,7 @@ Intentionally not included:
 
 ## Demo
 
-Live: <https://huggingface.co/spaces/animeshkcm/call-center-intelligence>
-
-If a screenshot is not available, the layout looks like this:
+The layout looks like this:
 
 ```
 +-------------------------------------------------------------------------+
@@ -460,5 +457,4 @@ MIT. See `LICENSE` for the full notice. The work is provided "AS IS", without wa
 - [faster-whisper](https://github.com/SYSTRAN/faster-whisper) and the CTranslate2 backend for the fast on-CPU transcription path.
 - [OpenAI](https://openai.com/), [Google AI Studio](https://ai.google.dev/), and [Groq](https://groq.com/) for the language model APIs.
 - [Gradio](https://www.gradio.app/) for the UI framework.
-- [Hugging Face Spaces](https://huggingface.co/spaces) for free hosting of the live demo.
 - The maintainers of `mutagen`, `pydantic`, `sqlalchemy`, `reportlab`, and every other dependency listed in `requirements.txt`.

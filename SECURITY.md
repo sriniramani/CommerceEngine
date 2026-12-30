@@ -2,7 +2,7 @@
 
 ## Supported Versions
 
-This project is currently distributed as a single rolling release on the `main` branch. Security fixes are applied to `main` and, where applicable, picked into the version pinned by the HuggingFace Space.
+This project is currently distributed as a single rolling release on the `main` branch. Security fixes are applied to `main`.
 
 | Version | Supported |
 |---|---|
