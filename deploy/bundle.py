@@ -14,8 +14,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 # Named folders only, so a database, key file or .env can never end up in the zip.
 FOLDERS = (
-    "agents", "evals", "safeotc", "src", "data/catalog", "data/safety", "frontend/build",
-    "deploy",
+    "agents", "evals", "safeotc", "src", "data/brand", "data/catalog", "data/safety",
+    "frontend/build", "deploy",
 )  # fmt: skip
 SKIP = {"__pycache__"}
 

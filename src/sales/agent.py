@@ -18,7 +18,13 @@ from pydantic import BaseModel, Field
 
 from src import tracing
 from src.catalog.models import Product, format_cents
-from src.catalog.store import MAX_QUANTITY, CartTotal, Catalog, SearchFilters, quarter_end
+from src.catalog.store import (
+    MAX_QUANTITY,
+    CartTotal,
+    Catalog,
+    SearchFilters,
+    quarter_end,
+)
 from src.safety import faa, guard, insurance
 from src.safety.intake import ProfileUpdate, apply, read_profile
 from src.safety.registry import get_registry
@@ -59,6 +65,7 @@ class SalesSession(BaseModel):
     allowance_cents: int | None = None
     exclude_part_b_d: bool = False
     exclude_dual_purpose: bool = False
+    for_child: bool = False  # the order is for someone under 18
     last_query: str = ""
     last_filters: dict = Field(default_factory=dict)
     last_results: list[str] = Field(default_factory=list)  # items on screen, in order
@@ -417,6 +424,11 @@ class SalesAgent:
             exclude_dual_purpose=session.exclude_dual_purpose,
         )
         found = self.catalog.search(session.last_query, filters, limit=None)
+        # A children's strength is only offered when the shopper says it is for a child.
+        childrens = 0
+        if not session.for_child and "child" not in filters.name_contains:
+            everyone = [p for p in found if not p.for_children]
+            childrens, found = len(found) - len(everyone), everyone
         safe = [
             p
             for p in found
@@ -452,6 +464,8 @@ class SalesAgent:
         if hidden and session.shown == len(page):
             count = f"{hidden} item{'s' if hidden > 1 else ''}"
             notes += f"\n\nI left out {count} because of your allergies."
+        if childrens and session.shown == len(page):
+            notes += "\n\nI left out children's items. Shopping for a child? Say *for a child*."
         if session.profile.is_pilot:
             block = faa.do_not_fly_block(
                 session.last_results,
@@ -603,7 +617,9 @@ class SalesAgent:
             return ""
         filters = SearchFilters(remaining, exclude_part_b_d=True, exclude_dual_purpose=True)
         options = [
-            p for p in self.catalog.search(related, filters) if p.item_number not in session.cart
+            p
+            for p in self.catalog.search(related, filters)
+            if p.item_number not in session.cart and not p.for_children
         ]
         if not options:
             return ""

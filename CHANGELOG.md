@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - People decide, with the safest option listed first and selected: suggested products, flagged orders, clinician approvals and catalog release.
 - California catalog editions for a chosen audience, with active ingredients, alternatives, reasons and Proposition 65 warnings (`src/studio/editions.py`).
 - Commerce publisher (`src/publisher/`): drafts for a website, marketplaces, ads, creators and AI shopping feeds, a critic, human release, and an Amazon write that needs a named approver and the code of the exact drafts. See `docs/commerce-publisher.md`.
+- Brand guidelines from a website as JSON (`python -m src.publisher.brand`), with an image prompt template and `compile_image_prompt`. The publisher now uses the colors and fonts of healthspring.com on its product pages.
 - Simulated competitors, prices and seller facts for commerce publisher demos (`--demo`), always marked.
 - Video of the customer service agent answering in the SafeOTC shop (`docs/customer-service-demo.mp4`).
 - Content demo (`python -m src.publisher.gallery`): drafts for every catalog item, with a page to browse and present them, and a short video (`docs/content-demo.mp4`).
@@ -40,6 +41,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The customer service agent no longer offers a cold sore treatment for a cold, or children's items unless the shopper mentions a child. When they do, it shows only items labeled for children.
 - The decision log no longer mistakes part of a file fingerprint for a phone number.
 
 ### Changed

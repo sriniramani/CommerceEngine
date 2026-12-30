@@ -31,7 +31,7 @@ from safeotc.objects import open_store
 from safeotc.store import Store, now
 from src import tracing
 from src.catalog.models import Product, format_cents
-from src.catalog.store import MAX_QUANTITY, SearchFilters, get_catalog, quarter_end
+from src.catalog.store import MAX_QUANTITY, SearchFilters, get_catalog, mentions_child, quarter_end
 from src.publisher import pipeline as publisher
 from src.publisher.items import UnknownItemError
 from src.safety import california, faa, guard, qa
@@ -429,7 +429,7 @@ class Service:
                 or q.item_number in session.sales.cart
                 or not theirs
                 or theirs & in_cart
-                or "children" in q.name.lower()
+                or q.for_children
             ):
                 continue
             if _trouble(view := self.product_view(session, q)):
@@ -467,12 +467,18 @@ class Service:
             root.output = {"items": [v["item_number"] for v in made]}
         return made
 
+    @staticmethod
+    def _for_child(session: Session, text: str) -> bool:
+        return session.intake.age_group == "under_18" or mentions_child(text)
+
     def _starter(self, session: Session) -> list[dict[str, Any]]:
         picks: dict[str, dict[str, Any]] = {}
         for part in re.split(r"[,;.]|\b(?:and|plus|also|with)\b", session.intake.problem):
             if len(part := part.strip()) < 3:
                 continue
             found = self.catalog.search(part, SearchFilters(), limit=24)
+            if not self._for_child(session, part):
+                found = [p for p in found if not p.for_children]
             views = [self.product_view(session, p) for p in found]
             views = [v for v in views if not any(self.risk(session, v))]
             for v in views[:5]:
@@ -578,6 +584,8 @@ class Service:
         query = redact_pii(query).redacted_text
         cents = None if max_price is None else round(max_price * 100)
         found = self.catalog.search(query, SearchFilters(max_price_cents=cents), limit=24)
+        if not self._for_child(session, query):  # listed last, so never marked as the safest
+            found.sort(key=lambda p: p.for_children)
         views = [self.product_view(session, p) for p in found]
         views.sort(key=lambda v: self.risk(session, v))  # stable: equally safe keep search order
         for n, v in enumerate(views):
@@ -1094,9 +1102,7 @@ class Service:
 
         try:
             with self.store.write() as db:
-                kit = publisher.run(
-                    numbers, self.registry, log=log, demo_data=demo_data
-                )
+                kit = publisher.run(numbers, self.registry, log=log, demo_data=demo_data)
                 if kit.status == "HELD":
                     name = self.objects.put(kit.zip(), "zip", "application/zip")
                     db.execute(
@@ -1127,6 +1133,7 @@ class Service:
     def chat(self, session: Session, text: str) -> str:
         """Answer one message. The trace keeps the state before it, so a test can replay it."""
         self._open(session)
+        session.sales.for_child = session.intake.age_group == "under_18"
         given = {
             "intake": session.intake.model_dump(mode="json"),
             "sales": session.sales.model_dump(mode="json", exclude={"messages", "session_id"}),

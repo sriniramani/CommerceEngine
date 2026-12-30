@@ -19,6 +19,7 @@ from typing import Any
 from pydantic import BaseModel
 
 from src.catalog.store import get_catalog
+from src.publisher.brand import BrandProfile, load
 from src.publisher.items import config
 from src.publisher.pipeline import Trail, run
 from src.safety.registry import Registry, get_registry
@@ -66,13 +67,18 @@ def build(
     registry: Registry,
     numbers: list[str] | None = None,
     progress: Callable[[int, int], None] = lambda done, total: None,
+    profile: BrandProfile | None = None,
 ) -> Result:
     numbers = numbers or [p.item_number for p in registry.catalog.data.products]
     size, trail = config()["max_items"], Trail()
     merged: dict[str, list[dict[str, Any]]] = {name: [] for name in CHANNELS}
+    images: list[dict[str, Any]] = []
+    profile = profile or load()
     entries, problems = [], []
     for start in range(0, len(numbers), size):
-        kit = run(numbers[start : start + size], registry, demo_data=True, log=trail)
+        kit = run(
+            numbers[start : start + size], registry, demo_data=True, profile=profile, log=trail
+        )
         problems += kit.problems
         rows = {n: json.loads(kit.files[f"channels/{n}.json"])["items"] for n in CHANNELS}
         products = json.loads(kit.files["catalog_manifest.json"])["products"]
@@ -81,6 +87,8 @@ def build(
             entries.append(_entry(number, products[at], mine, kit.market[number]))
         for name in CHANNELS:
             merged[name] += rows[name]
+        if profile:
+            images += json.loads(kit.files["image_prompts.json"])["items"]
         # The page shows these in a frame, so their link back must leave the frame.
         home = 'href="../index.html"'
         pages = {
@@ -99,6 +107,13 @@ def build(
     for name, found in merged.items():
         body = {"channel": name, "status": "DRAFT", "items": found}
         write(f"channels/{name}.json", json.dumps(body, indent=2, ensure_ascii=False) + "\n")
+    if profile:
+        body = {
+            "status": "DRAFT",
+            "template": profile.image_generation_template.model_dump(),
+            "items": images,
+        }
+        write("image_prompts.json", json.dumps(body, indent=2, ensure_ascii=False) + "\n")
     write("decision_log.json", json.dumps(trail.events, indent=2) + "\n")
     facts = {"problems": len(problems), "channels": len(CHANNELS), "items": entries}
     data = json.dumps(facts, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
@@ -112,7 +127,13 @@ def main(argv: list[str] | None = None) -> int:
     cli = argparse.ArgumentParser(prog="python -m src.publisher.gallery", description=__doc__)
     cli.add_argument("--output", type=Path, default=Path("output/content-demo"))
     cli.add_argument("--items", help="item numbers, such as 1344,1004. Default: the whole catalog")
+    cli.add_argument("--brand-profile", type=Path, help="JSON from src.publisher.brand")
     args = cli.parse_args(argv)
+    try:
+        profile = load(args.brand_profile)
+    except (OSError, ValueError) as e:
+        print(f"Stopped: {e}", file=sys.stderr)
+        return 2
     chosen = [n.strip() for n in args.items.split(",") if n.strip()] if args.items else None
     began = time.perf_counter()
     result = build(
@@ -120,6 +141,7 @@ def main(argv: list[str] | None = None) -> int:
         get_registry(get_catalog()),
         chosen,
         lambda done, total: print(f"\r{done} of {total} items", end="", flush=True),
+        profile,
     )
     print(f"\n{sum(result.channels.values())} channel drafts and {result.items} product pages in "
           f"{time.perf_counter() - began:.0f} seconds. Nothing was published.")  # fmt: skip

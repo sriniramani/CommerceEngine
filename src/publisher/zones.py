@@ -15,7 +15,9 @@ from markupsafe import Markup
 
 from src.catalog.store import Catalog
 from src.publisher import amazon
+from src.publisher.brand import BrandProfile, look
 from src.publisher.content import Copy
+from src.publisher.image_prompts import for_product
 from src.publisher.items import MOCK_NEED, Item, SellerInfo, config, dollars
 from src.studio.agents import PALETTE
 from src.studio.auditor import load_rules
@@ -103,12 +105,18 @@ def graph_for(item: Item, copy: Copy, catalog: Catalog, site: str) -> list[dict[
 
 
 def _site(
-    items: list[Item], copies: dict[str, Copy], catalog: Catalog, site: str
+    items: list[Item],
+    copies: dict[str, Copy],
+    catalog: Catalog,
+    site: str,
+    profile: BrandProfile | None = None,
 ) -> dict[str, str]:
     page = _env.get_template("product_page.html.j2")
+    palette, fonts = look(profile, PALETTE) if profile else (PALETTE, {})
     shared = {
         "d": catalog.data,
-        "palette": PALETTE,
+        "palette": palette,
+        "fonts": fonts,
         "legal": disclaimers(catalog),
         "material_line": MATERIAL_ID_PENDING,
         "order": catalog.fact("fact:order_online").quote,
@@ -299,7 +307,12 @@ def market_report(items: list[Item]) -> dict[str, Any]:
 
 
 def build(
-    items: list[Item], copies: dict[str, Copy], catalog: Catalog, site: str = "", brand: str = ""
+    items: list[Item],
+    copies: dict[str, Copy],
+    catalog: Catalog,
+    site: str = "",
+    brand: str = "",
+    profile: BrandProfile | None = None,
 ) -> dict[str, str]:
     """Every file of the kit, by path."""
     site, brand = site.rstrip("/"), brand or catalog.data.brand
@@ -325,7 +338,18 @@ def build(
         rows = [{"item": i.number, **make(i, copies[i.number])} for i in items]
         return _json({"channel": name, "status": "DRAFT", "items": rows})
 
-    files = _site(items, copies, catalog, site)
+    files = _site(items, copies, catalog, site, profile)
+    if profile:
+        images = profile.image_generation_template
+        files["image_prompts.json"] = _json(
+            {
+                "status": "DRAFT",
+                "template": images.model_dump(),
+                "items": [
+                    {"item": i.number, "prompts": for_product(images, i.product)} for i in items
+                ],
+            }
+        )
     files["catalog_manifest.json"] = _json(
         {"source": catalog.data.source_doc, "source_sha256": catalog.data.source_sha256,
          "products": [i.manifest() for i in items]}

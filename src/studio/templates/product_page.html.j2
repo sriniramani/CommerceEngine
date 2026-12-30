@@ -12,7 +12,9 @@
 
 <script type="application/ld+json">{{ graph }}</script>
 <style>
-body{margin:0;background:{{ palette.paper }};color:{{ palette.dark }};font:17px/1.55 'Open Sans','Segoe UI',Arial,sans-serif}
+body{margin:0;background:{{ palette.paper }};color:{{ palette.dark }};font:17px/1.55 {% if fonts.body %}'{{ fonts.body }}',{% endif %}'Open Sans','Segoe UI',Arial,sans-serif}
+{% if fonts.heading %}h1,h2,h3{font-family:'{{ fonts.heading }}','Open Sans','Segoe UI',Arial,sans-serif}
+{% endif %}
 header,main,footer{padding:20px max(20px,calc(50vw - 30rem))}
 header{background:{{ palette.dark }};color:#fff}
 header p{margin:0}

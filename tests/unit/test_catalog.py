@@ -71,6 +71,9 @@ def test_bad_price_stops_ingestion():
         ("bug spray", "Insect", "Nasal"),
         ("vitamin d", "Vitamin D", "Vitamin A"),
         ("can't sleep", "Sleep", "Nicotine"),
+        ("something for a cold", "Cold", "Cold Sore"),
+        ("cold sore", "Cold Sore", "Cold Formula"),
+        ("fever blisters", "Cold Sore", "Aspirin"),
     ],
 )
 def test_search_finds_the_right_kind_of_item(query, expected, never):

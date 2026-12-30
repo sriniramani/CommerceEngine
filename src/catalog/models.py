@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+
 from pydantic import BaseModel, ConfigDict, Field
 
 
@@ -30,6 +32,10 @@ class Product(BaseModel):
     def label(self) -> str:
         """Full display name, e.g. ``Cetirizine HCL (Allergy Tablets), 10 mg, 45 ct``."""
         return ", ".join(part for part in (self.name, self.strength, self.packaging) if part)
+
+    @property
+    def for_children(self) -> bool:
+        return bool(re.search(r"\b(?:child|children|infants?|kids|pediatric)\b", self.name.lower()))
 
     @property
     def quote(self) -> str:

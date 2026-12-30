@@ -34,11 +34,12 @@ CONCEPTS: dict[str, tuple[str, ...]] = {
     r"arthrit\w*|joint\w*": ("arthritis", "glucosamine", "diclofenac"),
     r"back ?(?:pain|ache)|sore back|lower back": ("back", "lidocaine", "heatwraps"),
     r"sore muscles?|muscle\w*|\baches?\b|achy": ("muscle", "menthol", "category:pain relief aids"),
-    r"\bpain\b|painful|fever\w*": ("category:pain relievers",),
+    r"\bpain\b|painful|fever\w*(?! blister)": ("category:pain relievers",),
     r"cough\w*": ("cough", "tussin", "robitussin"),
     r"sore throat|throat": ("throat", "cepacol"),
     r"\bcolds?\b(?! sores?)|\bflu\b": ("category:cold & flu",),
-    r"cold sores?|chapped lips?|lip": ("category:cold sore",),
+    r"cold sores?|fever blisters?": ("cold sore", "category:cold sore"),
+    r"chapped lips?|lip": ("category:cold sore",),
     r"sleep\w*|insomnia": ("category:sleep aids", "melatonin"),
     r"dry eyes?|red eyes?|eye drops?": ("eye drops", "tears"),
     r"ear ?wax|ears?\b": ("ear",),
@@ -75,6 +76,13 @@ CONCEPTS: dict[str, tuple[str, ...]] = {
     r"thermometers?|temperature": ("thermometer",),
 }
 
+_COLD_SORE = re.compile(r"cold sores?|fever blisters?")
+_COLD = re.compile(r"\bcolds?\b(?! sores?)")
+CHILD_WORDS = (
+    r"\b(?:child(?:ren)?|kids?|sons?|daughters?|infants?|toddlers?|pediatric|"
+    r"grand(?:son|daughter|child|children|kid)s?|bab(?:y|ies)(?! aspirin))\b(?:'s)?"
+)
+
 _STOPWORDS = set(
     """a about add all am an and any anything are at be best buy can cheap cheapest could do does
     dollar dollars find for from get give good got has have help hello hi i id im in is it item
@@ -84,6 +92,10 @@ _STOPWORDS = set(
     their them there these thing things this to under up want what whats which with would you your
     less below max maximum around budget option options""".split()
 )
+
+
+def mentions_child(text: str) -> bool:
+    return bool(re.search(CHILD_WORDS, text.lower()))
 
 
 def _tokens(text: str) -> set[str]:
@@ -175,6 +187,8 @@ class Catalog:
 
     def _rank(self, query: str, filters: SearchFilters, limit: int | None) -> list[Product]:
         text = query.lower().replace("’", "'")
+        # A cold is not a cold sore, though the two share a word.
+        wants_sore, wants_cold = _COLD_SORE.search(text), _COLD.search(text)
         terms: list[str] = []
         for pattern, targets in CONCEPTS.items():
             if re.search(pattern, text):
@@ -187,12 +201,16 @@ class Catalog:
             )
         ]
         tokens = {t for t in _tokens(text) if t not in _STOPWORDS and len(t) > 1}
+        if wants_sore and not wants_cold:
+            tokens -= _tokens(wants_sore[0])
 
         scored = []
         for index, p in enumerate(self.products):
             if not self._allowed(p, filters):
                 continue
             name, category = p.name.lower(), p.category.lower()
+            if wants_cold and not wants_sore and category.startswith("cold sore"):
+                continue
             words = _tokens(f"{p.name} {p.strength}")
             score = 4.0 * sum(_word_hit(t, words) for t in tokens)
             score += 1.0 * sum(_word_hit(t, _tokens(category)) for t in tokens)

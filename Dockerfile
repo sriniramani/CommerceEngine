@@ -31,6 +31,7 @@ COPY src/ ./src/
 COPY agents/ ./agents/
 COPY evals/ ./evals/
 COPY data/samples/ ./data/samples/
+COPY data/brand/ ./data/brand/
 COPY data/catalog/ ./data/catalog/
 COPY data/safety/ ./data/safety/
 

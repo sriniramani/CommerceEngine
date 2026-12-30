@@ -1,0 +1,145 @@
+{
+  "brand_name": "HealthSpring",
+  "tagline": null,
+  "description": "HealthSpring, backed by HCSC, is here to help you find the best Medicare plans to meet your health and wellness needs. Enroll today in Medicare Plans for 2027.",
+  "logo": {
+    "url": "https://www.healthspring.com/static/svgs/logos/healthspring-logo.svg",
+    "icon_url": "https://www.healthspring.com/favicon-16x16.png"
+  },
+  "colors": {
+    "primary": "#1F1647",
+    "secondary": "#9E28B5",
+    "background": "#E8E7D9",
+    "text": "#1F1647",
+    "palette": [
+      {
+        "hex": "#FFFFFF",
+        "uses": 111
+      },
+      {
+        "hex": "#333333",
+        "uses": 37
+      },
+      {
+        "hex": "#1F1647",
+        "uses": 33
+      },
+      {
+        "hex": "#9E28B5",
+        "uses": 18
+      },
+      {
+        "hex": "#ECD4F0",
+        "uses": 15
+      },
+      {
+        "hex": "#E9E8ED",
+        "uses": 7
+      },
+      {
+        "hex": "#F4DDDD",
+        "uses": 6
+      },
+      {
+        "hex": "#000000",
+        "uses": 6
+      },
+      {
+        "hex": "#E8E7D9",
+        "uses": 4
+      },
+      {
+        "hex": "#AFAFAF",
+        "uses": 4
+      }
+    ]
+  },
+  "typography": {
+    "heading": {
+      "family": "Halyard",
+      "google_font_equivalent": "Libre Franklin",
+      "is_substitute": true
+    },
+    "body": {
+      "family": "Open Sans",
+      "google_font_equivalent": "Open Sans",
+      "is_substitute": false
+    }
+  },
+  "sample_phrases": [
+    "HealthSpring Medicare Plans",
+    "Find Your Medicare Plan"
+  ],
+  "image_generation_template": {
+    "prompt_structure": "{style_prefix}, featuring {subject}. {brand_motif_integration}. {lighting_and_camera}. {composition_and_framing}. {color_directives}.",
+    "style_prefix": "Bright, natural editorial lifestyle photography",
+    "subject_guidelines": "Show adults of different ages, ethnic backgrounds and abilities, relaxed and engaged in an everyday activity, in plain modern clothes.",
+    "brand_motif_integration": "Echo the site's rounded corners in furniture and props. Add no graphic shapes.",
+    "color_directives": "Use one main accent, such as clothing or a cushion, in #1F1647; a smaller second accent in #9E28B5; walls and large surfaces close to #E8E7D9. Keep skin tones natural.",
+    "lighting_and_camera": "Soft daylight from one side, neutral to slightly warm, moderate contrast, 50 mm lens look, shallow depth of field.",
+    "composition_and_framing": "Place the subject on the right third. Keep the left third plain for a headline, and the background uncluttered.",
+    "text_overlay_rules": {
+      "allow_in_image_text": false,
+      "font_style_description": "For text added later in layout: clean sans-serif, bold headings in sentence case",
+      "contrast_rule": "White text on #1F1647, at least 4.5:1",
+      "logo_placement_note": "Never draw the logo. Add the original file in layout."
+    },
+    "aspect_ratios": {
+      "hero_web": "16:9",
+      "social_feed": "4:5",
+      "social_story": "9:16",
+      "print_flyer": "8.5:11"
+    },
+    "negative_prompt": [
+      "text, letters, numbers or watermarks",
+      "logos or brand marks",
+      "product packaging, labels, pills or medicine bottles",
+      "anyone taking medicine",
+      "before-and-after comparisons",
+      "any suggestion of a cure or medical result",
+      "doctors, white coats or hospital scenes",
+      "distorted hands or faces"
+    ]
+  },
+  "products": [],
+  "contact": {
+    "emails": [],
+    "phones": [
+      {
+        "number": "+1-877-652-1794",
+        "use": "sales"
+      },
+      {
+        "number": "+1-800-668-3813",
+        "use": "customer service"
+      },
+      {
+        "number": "+1-877-843-6493",
+        "use": "TTY"
+      }
+    ],
+    "address": null,
+    "social_links": [
+      "https://www.facebook.com/profile.php?id=61577612927267",
+      "https://www.instagram.com/healthspring",
+      "https://www.linkedin.com/showcase/healthspring",
+      "https://www.youtube.com/healthspring"
+    ]
+  },
+  "notes": [
+    "Tagline: the site doesn't label one. Its main heading is \"HealthSpring Medicare Plans\".",
+    "Products: none found in the pages read.",
+    "Text color: the page sets none, so its most used dark text was taken.",
+    "Heading font: Halyard was not found on Google Fonts. Libre Franklin is our pick for the closest free Google Font.",
+    "Image template: colors, corners and lettering come from the site. Subjects, light, framing, sizes and what to avoid are this program's defaults."
+  ],
+  "source": {
+    "url": "https://www.healthspring.com",
+    "pages_read": [
+      "https://www.healthspring.com",
+      "https://www.healthspring.com/contact-us",
+      "https://www.healthspring.com/about-us"
+    ],
+    "retrieved_at": "2026-12-30T04:51:24+00:00"
+  }
+}

@@ -103,7 +103,7 @@ An alert appears on the staff screen, in the server log and in the decision log 
 
 ## Limits
 
-- The test set is small: 24 cases, all written for this project. It grows from live failures.
+- The test set is small: 26 cases, all written for this project. It grows from live failures.
 - Most visits hold health details, so with the default settings the judges read few of them. Exact checks still cover all.
 - The worker runs inside the server process. It picks up waiting traces after a restart, but supports one server only.
 - Hidden problems that no check or judge looks for stay hidden. Read a few passing runs too.

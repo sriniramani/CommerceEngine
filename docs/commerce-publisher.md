@@ -77,6 +77,34 @@ Drafts with mock values say `"mock_values": true` and can never be ready, get an
 
 `--brand` sets the seller's name in the shopping feed and creator briefs. The web pages keep the catalog's name.
 
+## Brand guidelines
+
+```bash
+python -m src.publisher.brand https://www.healthspring.com --output data/brand/healthspring.json
+```
+
+This reads a website and writes its brand guidelines as JSON: name, tagline, logo, colors, fonts, products, contact details and a template for image prompts. Without `--output`, it prints the JSON and nothing else.
+
+- **Nothing is invented.** No language model is used. What the site doesn't show stays empty, and `notes` says so.
+- **Fonts.** A font that isn't on Google Fonts gets a `google_font_equivalent`, and `notes` names the substitution. The match is our pick, so compare the two by eye.
+- **Image template.** Colors, corners and lettering come from the site. Subjects, light, framing, sizes and what to avoid are this project's defaults, in `src/publisher/image_prompts.py`.
+- **Safe reading.** Only public web addresses are read, and each redirect is checked. The site's `robots.txt` is followed. Page size, time and the number of pages are limited. Text from the site never gives instructions.
+- **Limits.** It reads the home page and up to two contact or about pages. A site that builds its pages with scripts shows little, and `notes` says so.
+
+The publisher uses the profile named under `brand_profile` in `src/publisher/publisher.yaml`, now HealthSpring. Use `--brand-profile other.json` for one run. The profile sets the colors and fonts of the product pages and, unless you give `--brand`, the seller's name. A color too pale to read is left out. The pages name the Google Font but don't load it, so your web team must add it.
+
+### Image prompts
+
+Each kit has an `image_prompts.json` with a prompt, aspect ratio and negative prompt per item for the web, social feed, story and flyer. No image is made. In code:
+
+```python
+from src.publisher.image_prompts import compile_image_prompt
+
+compile_image_prompt(profile_json, "a couple gardening", channel="hero_web")
+```
+
+`overlay_text` is drawn only if the profile's `allow_in_image_text` is true. The review step doesn't read these prompts, so a person must check every picture before use.
+
 ## Rules
 
 - The plan's price stays off marketplaces. Comparisons with Amazon's prices are for staff only.

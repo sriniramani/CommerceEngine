@@ -10,7 +10,7 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from pydantic import BaseModel, Field
 
 from src import tracing
-from src.catalog.store import CONCEPTS, Catalog
+from src.catalog.store import CHILD_WORDS, CONCEPTS, Catalog, mentions_child
 from src.utils.llm_factory import get_llm, pick_model
 
 logger = logging.getLogger(__name__)
@@ -190,7 +190,8 @@ def understand(text: str, catalog: Catalog, confirming: bool = False) -> Underst
         return limits.model_copy(update={"intent": "search", "query": query.strip()})
     if limits.allowance_cents is not None:
         return limits.model_copy(update={"intent": "set_allowance"})
-    if limits.max_price_cents is not None or limits.exclude_part_b_d:
+    for_child = "child" in limits.label_filter
+    if limits.max_price_cents is not None or limits.exclude_part_b_d or for_child:
         return limits.model_copy(update={"intent": "search"})  # refines the previous search
     if re.match(r"(?:hi|hello|hey|good (?:morning|afternoon|evening)|thanks|thank you)\b", t):
         return Understanding(intent="greeting")
@@ -199,7 +200,7 @@ def understand(text: str, catalog: Catalog, confirming: bool = False) -> Underst
 
 _CONDITION_WORDS = re.compile(
     r"high blood pressure|hypertension|sugar.free|zero sugar|no sugar|diabetics?\b|diabetes|"
-    r"child(?:ren)?(?:'s)?|kids?|grand(?:son|daughter|child|kid)\w*|pediatric|toddlers?"
+    + CHILD_WORDS
 )
 
 
@@ -211,7 +212,7 @@ def _label_filter(t: str) -> tuple[str, ...]:
         return ("high blood pressure",)
     if re.search(r"sugar.free|zero sugar|no sugar|diabetic", t):
         return ("diabetic", "zero sugar", "sugar-free", "sugar free")
-    if re.search(r"child|kid|grand(?:son|daughter|child|kid)|pediatric|toddler", t):
+    if mentions_child(t):
         return ("child", "pediatric", "kids")
     return ()
 

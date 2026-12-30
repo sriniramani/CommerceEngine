@@ -92,6 +92,7 @@ On Windows PowerShell, set `$env:SAFEOTC_ENV="dev"` and `$env:SAFEOTC_ADMIN_KEY=
 
 ```bash
 python -m src.publisher.pipeline --demo --output output   # four sample items
+python -m src.publisher.brand https://www.healthspring.com --output brand.json  # brand guidelines from a website
 python -m src.publisher.gallery                           # all 628 items, with a page to browse them
 ```
 
@@ -120,8 +121,8 @@ The full list is in [safeotc/config.py](safeotc/config.py). Settings for `app.py
 ## Tests
 
 ```bash
-pytest tests/ -v         # 438 unit, integration and security tests
-python -m evals run      # 24 agent test cases; a failure stops a release
+pytest tests/ -v         # 483 unit, integration and security tests
+python -m evals run      # 26 agent test cases; a failure stops a release
 ruff check .
 ```
 

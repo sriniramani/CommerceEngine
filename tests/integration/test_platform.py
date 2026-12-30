@@ -507,6 +507,22 @@ def test_starter_picks_are_safe_and_never_added_alone(client):
     assert added["report"]["verdict"] == "PASS"
 
 
+def test_childrens_items_are_for_children(client):
+    def first(member):
+        return member.ok("GET", "/api/recommendations?q=acetaminophen chewable")[0]["item_number"]
+
+    def chat(member):
+        body = member.ok("POST", "/api/session/chat", {"text": "something for a headache"})
+        return body["session"]["messages"][-1]["text"]
+
+    adult = Member(client, medications="none", allergies=[], problem="headache", is_pilot=False)
+    child = Member(client, medications="none", allergies=[], problem="headache", is_pilot=False,
+                   age_group="under_18")  # fmt: skip
+    assert first(child) == "1423" and first(adult) != "1423"
+    assert "1423" not in [p["item_number"] for p in adult.ok("GET", "/api/session/starter")]
+    assert "Shopping for a child?" in chat(adult) and "Shopping for a child?" not in chat(child)
+
+
 def test_products_are_sorted_safest_first(client):
     mike = Member(client)
     found = mike.ok("GET", "/api/recommendations?q=pain")

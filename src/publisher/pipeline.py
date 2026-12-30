@@ -25,6 +25,7 @@ from pydantic import BaseModel, Field, TypeAdapter, ValidationError
 from src import tracing
 from src.catalog.store import get_catalog
 from src.publisher import amazon, audit, content, demo, zones
+from src.publisher.brand import BrandProfile, load
 from src.publisher.items import Item, MarketIntel, SellerInfo, UnknownItemError, config, load_items
 from src.safety.registry import Registry, get_registry
 from src.studio.renderer import IMAGE_DIR, relative_path
@@ -116,11 +117,14 @@ def run(
     brand: str = "",
     mock_barcodes: bool = False,
     demo_data: bool = False,
+    profile: BrandProfile | None = None,
     api: amazon.Amazon | None = None,
     log: Log | None = None,
     write: Writer = content.write,
 ) -> Kit:
     log = log or Trail()
+    profile = profile or load()
+    brand = brand or (profile.brand_name if profile else None) or ""
     market = dict(market or {})
     if demo_data:
         found = {n: p for n in numbers if (p := registry.catalog.get(n))}
@@ -150,7 +154,7 @@ def run(
         bullets={n: len(c.bullets) for n, c in copies.items()},
     )  # fmt: skip
     with tracing.span("channel_builder", "agent", {"items": numbers}) as step:
-        files = zones.build(items, copies, registry.catalog, site, brand)
+        files = zones.build(items, copies, registry.catalog, site, brand, profile)
         step.output = sorted(files)
     log(
         "agent:zone-orchestrator", "channels_drafted",
@@ -209,6 +213,9 @@ def main(argv: list[str] | None = None, api: amazon.Amazon | None = None) -> int
     cli.add_argument("--input", type=Path, help="CSV or JSON with your seller facts")
     cli.add_argument("--brand", default="", help="the seller's name in feeds and creator briefs")
     cli.add_argument(
+        "--brand-profile", type=Path, help="JSON from src.publisher.brand: name, colors and fonts"
+    )
+    cli.add_argument(
         "--mock-barcodes", action="store_true", help="fill missing barcodes with example numbers"
     )
     cli.add_argument("--market", type=Path, help="JSON with market facts, their source and date")
@@ -240,6 +247,7 @@ def main(argv: list[str] | None = None, api: amazon.Amazon | None = None) -> int
             market=_read(a.market, MarketIntel),
             site=a.site,
             brand=a.brand.strip(),
+            profile=load(a.brand_profile),
             mock_barcodes=a.mock_barcodes,
             demo_data=a.demo,
             api=api if a.live else None,

@@ -1,5 +1,7 @@
 # Limits for the commerce publisher. Every number here is a policy choice for a person to set.
 default_items: ["1344", "1004", "2033", "1095"]
+# The brand used for page colors, fonts and image prompts. Leave empty for the built-in look.
+brand_profile: data/brand/healthspring.json
 max_items: 20
 
 ads:

@@ -165,3 +165,28 @@ def test_messages_with_private_details_never_reach_the_model():
     agent = SalesAgent(CATALOG, fallback=lambda t: calls.append(t) or Understanding())
     talk(agent, "my card is 4111 1111 1111 1111")
     assert calls == []
+
+
+def test_a_cold_is_not_a_cold_sore(agent):
+    _, (cold, sore) = talk(agent, "do you have something for a cold?", "and for a cold sore?")
+    assert "Cold Formula" in cold and "Cold Sore" not in cold
+    assert "1. **#1359** Releev Cold Sore" in sore and "Cold Formula" not in sore
+
+
+def test_childrens_items_wait_until_the_shopper_mentions_a_child(agent):
+    session, (first, second) = talk(agent, "I have a headache", "for a child")
+    assert "#1423" not in first and "Shopping for a child?" in first
+    assert "#1423" in second and session.last_results == ["1423"]
+
+
+@pytest.mark.parametrize(
+    "text", ["my son has a fever", "something for my baby's headache", "my grandkids have a fever"]
+)
+def test_a_child_is_never_shown_adult_medicine(agent, text):
+    session, _ = talk(agent, text)
+    assert session.last_results == ["1423"]
+
+
+def test_baby_aspirin_is_not_a_childs_medicine(agent):
+    session, _ = talk(agent, "baby aspirin")
+    assert "1802" in session.last_results and "1423" not in session.last_results
