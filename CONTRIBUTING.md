@@ -1,5 +1,7 @@
 # Contributing
 
+> **Credit:** this document is part of the starter code inherited for this project. See [CREDITS.md](CREDITS.md).
+
 Thanks for your interest in improving the Call Center Intelligence System. This document covers how to set up the project locally, the branch and PR conventions, the style guide, what is in scope and out of scope, and how to report bugs.
 
 ## Local Setup

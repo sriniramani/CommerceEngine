@@ -1,5 +1,7 @@
 # Getting Started
 
+> **Credit:** this document and the call center app it describes are part of the starter code inherited for this project. See [CREDITS.md](../CREDITS.md).
+
 The shortest path from a fresh checkout to an analyzed call. If anything below disagrees with the top-level `README.md`, the README is the source of truth for production use; this document is the simplified developer onramp.
 
 ## Prerequisites

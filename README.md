@@ -25,7 +25,8 @@ The demonstration catalog is the HealthSpring 2026 over-the-counter (OTC) bookle
 8. [Documents](#documents)
 9. [Security](#security)
 10. [Contributing](#contributing)
-11. [License](#license)
+11. [Credits](#credits)
+12. [License](#license)
 
 ## What It Does
 
@@ -125,7 +126,7 @@ GitHub Actions runs the agent test cases and most of the tests on each push.
 
 ## Call Analysis
 
-`app.py` also has an **Analyze Call** tab. It turns a recorded call into a transcript, a summary, a quality score and a report, and removes personal details before a language model reads the text. It needs `ffmpeg` and a language model key. See [Getting Started](docs/getting-started.md) for setup and [Architecture](docs/architecture.md) for the design.
+This part is inherited [starter code](CREDITS.md). `app.py` also has an **Analyze Call** tab. It turns a recorded call into a transcript, a summary, a quality score and a report, and removes personal details before a language model reads the text. It needs `ffmpeg` and a language model key. See [Getting Started](docs/getting-started.md) for setup and [Architecture](docs/architecture.md) for the design.
 
 ## Project Structure
 
@@ -162,6 +163,7 @@ CommerceEngine/
 | [API and MCP contracts](docs/api-and-mcp-contracts.md) | Endpoints and agent tools |
 | [Interface design](docs/ui-design-system.md) | Colors, type and components |
 | [Changelog](CHANGELOG.md) | What changed |
+| [Credits](CREDITS.md) | Which files came from the starter code |
 
 ## Security
 
@@ -170,6 +172,10 @@ Report a vulnerability privately, as described in [SECURITY.md](SECURITY.md). Th
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Branch from `main`, run the tests and `ruff check .` before pushing, and keep each pull request to one topic.
+
+## Credits
+
+The call analysis code, its tests and samples, and the original documents are **starter code inherited by this project**. SafeOTC, the catalog tools, the creative studio, the publisher and agent evaluation were added on top. [CREDITS.md](CREDITS.md) lists which files came from where.
 
 ## License
 

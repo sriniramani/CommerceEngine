@@ -1,5 +1,7 @@
 # Code of Conduct
 
+> **Credit:** this document is part of the starter code inherited for this project. See [CREDITS.md](CREDITS.md).
+
 ## Our Pledge
 
 We pledge to make participation in this project a welcoming experience for everyone, regardless of age, body size, visible or invisible disability, ethnicity, sex characteristics, gender identity and expression, level of experience, education, socio-economic status, nationality, personal appearance, race, religion, or sexual identity and orientation.

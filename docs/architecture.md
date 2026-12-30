@@ -1,5 +1,7 @@
 # Architecture
 
+> **Credit:** this document and the call center app it describes are part of the starter code inherited for this project. See [CREDITS.md](../CREDITS.md).
+>
 > This covers the original call-center app. For the SafeOTC platform, see [safeotc-architecture.md](safeotc-architecture.md).
 
 This document is the deep version of the architecture section in `README.md`. It maps every concept the README mentions back to specific file paths and line ranges, calls out trust boundaries and invariants, and provides additional diagrams for the data model and the LangGraph state machine.

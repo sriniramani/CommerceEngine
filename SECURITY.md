@@ -1,5 +1,7 @@
 # Security Policy
 
+> **Credit:** this document is part of the starter code inherited for this project. See [CREDITS.md](CREDITS.md).
+
 ## Supported Versions
 
 This project is currently distributed as a single rolling release on the `main` branch. Security fixes are applied to `main`.

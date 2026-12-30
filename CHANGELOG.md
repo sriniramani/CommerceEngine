@@ -42,6 +42,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Credited the call analysis code and the original documents as inherited starter code (`CREDITS.md`).
 - Rewrote `README.md` around CommerceEngine and SafeOTC. Call analysis is now one short section, and the project guide and demo video match. The Hugging Face Space header was removed.
 - Switched license from `CC BY-NC 4.0` to `MIT` for broader reuse.
 
