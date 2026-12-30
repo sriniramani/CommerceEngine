@@ -42,7 +42,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Rewrote the top-level `README.md` to the 24-section comprehensive structure with ASCII demo, knobs table, deeper troubleshooting, and project structure tree. HF Spaces YAML frontmatter preserved.
+- Rewrote `README.md` around CommerceEngine and SafeOTC. Call analysis is now one short section, and the project guide and demo video match. The Hugging Face Space header was removed.
 - Switched license from `CC BY-NC 4.0` to `MIT` for broader reuse.
 
 ### Notes
@@ -51,4 +51,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.2.0] - prior release on `main`
 
-Reference: the README at `README.md:1-499` describes the current functionality of version 0.2.0 in detail.
+Reference: `docs/architecture.md` describes the functionality of version 0.2.0.
