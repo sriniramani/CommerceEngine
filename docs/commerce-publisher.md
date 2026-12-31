@@ -6,6 +6,8 @@ Turns catalog items into drafts for a website, marketplaces, ads, creators and A
 python -m src.publisher.pipeline --items 1344,1004,2033,1095 --output output
 ```
 
+To compare pages with competitors, or to draft content with a language model, product feeds for ChatGPT and Google, or ad campaigns, use the [growth suite](../brand-ai-growth-suite/README.md).
+
 ## Steps
 
 | | Step | File |

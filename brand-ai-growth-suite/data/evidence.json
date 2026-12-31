@@ -1,0 +1,174 @@
+{
+ "note": "Copied word for word on 2026-12-31. Titles and quotes that name a disease are left out, because FDA counts them as disease claims when a seller uses them (21 CFR 101.93(g)).",
+ "evidence": {
+  "creatine": [
+   {
+    "quote": "Studies have consistently shown that creatine supplementation increases intramuscular creatine concentrations which may help explain the observed improvements in high intensity exercise performance",
+    "title": "International Society of Sports Nutrition position stand: safety and efficacy of creatine supplementation in exercise, sport, and medicine",
+    "source": "J Int Soc Sports Nutr",
+    "year": 2017,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28615996/"
+   },
+   {
+    "quote": "creatine supplementation is relatively well tolerated, especially at recommended dosages (i.e. 3-5 g/day or 0.1 g/kg of body mass/day)",
+    "title": "Common questions and misconceptions about creatine supplementation: what does the scientific evidence really show?",
+    "source": "J Int Soc Sports Nutr",
+    "year": 2021,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33557850/"
+   }
+  ],
+  "magnesium": [
+   {
+    "quote": "It helps to maintain normal nerve and muscle function, supports a healthy immune system, keeps the heartbeat steady, and helps bones remain strong.",
+    "title": "Magnesium in diet",
+    "source": "MedlinePlus, National Library of Medicine",
+    "year": null,
+    "url": "https://medlineplus.gov/ency/article/002423.htm"
+   },
+   {
+    "quote": "Inorganic formulations appear to be less bioavailable than organic ones, and the percentage of absorption is dose dependent.",
+    "title": "Bioavailability of magnesium food supplements: A systematic review",
+    "source": "Nutrition",
+    "year": 2021,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34111673/"
+   }
+  ],
+  "electrolyte": [
+   {
+    "quote": "Electrolyte content appears to make the largest contribution in hydration properties of beverages for young adults when consumed at rest.",
+    "title": "The Beverage Hydration Index: Influence of Electrolytes, Carbohydrate and Protein",
+    "source": "Nutrients",
+    "year": 2021,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34578811/"
+   },
+   {
+    "quote": "The addition of electrolytes alone (in the range of sports drinks) did not consistently improve BHI versus water",
+    "title": "The Beverage Hydration Index: Influence of Electrolytes, Carbohydrate and Protein",
+    "source": "Nutrients",
+    "year": 2021,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34578811/"
+   }
+  ],
+  "collagen": [
+   {
+    "quote": "This paper presents a systematic review and meta-analysis of 26 randomized controlled trials (RCTs) involving 1721 patients to assess the effects of hydrolyzed collagen (HC) supplementation on skin hydration and elasticity.",
+    "title": "Effects of Oral Collagen for Skin Anti-Aging: A Systematic Review and Meta-Analysis",
+    "source": "Nutrients",
+    "year": 2023,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37432180/"
+   },
+   {
+    "quote": "Overall, the findings suggest that HC supplementation can have positive effects on skin health, but further large-scale randomized control trials are necessary to confirm these findings.",
+    "title": "Effects of Oral Collagen for Skin Anti-Aging: A Systematic Review and Meta-Analysis",
+    "source": "Nutrients",
+    "year": 2023,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37432180/"
+   }
+  ],
+  "whey": [
+   {
+    "quote": "Data from 49 studies with 1863 participants showed that dietary protein supplementation significantly (all p<0.05) increased changes",
+    "title": "A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults",
+    "source": "Br J Sports Med",
+    "year": 2018,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28698222/"
+   },
+   {
+    "quote": "Protein supplementation beyond total protein intakes of 1.62 g/kg/day resulted in no further RET-induced gains in FFM.",
+    "title": "A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults",
+    "source": "Br J Sports Med",
+    "year": 2018,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28698222/"
+   }
+  ],
+  "omega-3": [
+   {
+    "quote": "The effect of LC n-3 PUFA supplementation on recovery outcomes was equivocal, with significant methodological limitations noted across the literature.",
+    "title": "Effects of LC n-3 PUFA Supplementation on Muscle Pain, Function, and Damage Markers in Healthy Young to Middle-Aged Adults Following Acute or Chronic Exercise",
+    "source": "Nutrients",
+    "year": 2026,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42124047/"
+   }
+  ],
+  "vitamin d3": [
+   {
+    "quote": "Vitamin D helps the body absorb calcium. Calcium is a mineral that you must have for normal bone formation.",
+    "title": "Vitamin D",
+    "source": "MedlinePlus, National Library of Medicine",
+    "year": null,
+    "url": "https://medlineplus.gov/ency/article/002405.htm"
+   },
+   {
+    "quote": "Some studies suggest that vitamin K helps maintain strong bones in older adults.",
+    "title": "Vitamin K",
+    "source": "MedlinePlus, National Library of Medicine",
+    "year": null,
+    "url": "https://medlineplus.gov/ency/article/002407.htm"
+   }
+  ],
+  "ashwagandha": [
+   {
+    "quote": "A total of five randomized controlled trials containing 400 participants were analyzed.",
+    "title": "Effect of Ashwagandha (Withania somnifera) extract on sleep: A systematic review and meta-analysis",
+    "source": "PLoS One",
+    "year": 2021,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34559859/"
+   },
+   {
+    "quote": "Ashwagandha extract exhibited a small but significant effect on overall sleep",
+    "title": "Effect of Ashwagandha (Withania somnifera) extract on sleep: A systematic review and meta-analysis",
+    "source": "PLoS One",
+    "year": 2021,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34559859/"
+   },
+   {
+    "quote": "data on the serious adverse effects of Ashwagandha extract are limited",
+    "title": "Effect of Ashwagandha (Withania somnifera) extract on sleep: A systematic review and meta-analysis",
+    "source": "PLoS One",
+    "year": 2021,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34559859/"
+   }
+  ],
+  "probiotic": [
+   {
+    "quote": "live microorganisms which when administered in adequate amounts confer a health benefit on the host",
+    "title": "The International Scientific Association for Probiotics and Prebiotics consensus statement on the scope and appropriate use of the term probiotic",
+    "source": "Nat Rev Gastroenterol Hepatol",
+    "year": 2014,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24912386/"
+   }
+  ],
+  "turmeric": [
+   {
+    "quote": "We don’t know enough to definitively conclude if turmeric or curcumin is beneficial for any health purposes.",
+    "title": "Turmeric: Usefulness and Safety",
+    "source": "National Center for Complementary and Integrative Health",
+    "year": null,
+    "url": "https://www.nccih.nih.gov/health/turmeric"
+   },
+   {
+    "quote": "Combining curcumin with piperine is one way to improve the bioavailability of curcumin.",
+    "title": "Turmeric: Usefulness and Safety",
+    "source": "National Center for Complementary and Integrative Health",
+    "year": null,
+    "url": "https://www.nccih.nih.gov/health/turmeric"
+   }
+  ],
+  "zinc": [
+   {
+    "quote": "Median (IQR) fractional absorption of zinc from zinc citrate was 61.3% (56.6-71.0) and was not different from that from zinc gluconate with 60.9% (50.6-71.7).",
+    "title": "Zinc absorption by young adults from supplemental zinc citrate is comparable with that from zinc gluconate and higher than from zinc oxide",
+    "source": "J Nutr",
+    "year": 2014,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24259556/"
+   },
+   {
+    "quote": "It plays a role in cell division, cell growth, wound healing, and the breakdown of carbohydrates.",
+    "title": "Zinc in diet",
+    "source": "MedlinePlus, National Library of Medicine",
+    "year": null,
+    "url": "https://medlineplus.gov/ency/article/002416.htm"
+   }
+  ]
+ }
+}

@@ -13,6 +13,7 @@ The demonstration catalog is the HealthSpring 2026 over-the-counter (OTC) bookle
 - **Watch:** [CommerceEngine demo](docs/commerce-engine-demo.mp4), about 8 minutes: the problem, the design, every module working, and how RAG and Graph RAG find an answer
 - **Watch:** [SafeOTC demo](docs/safeotc-demo.mp4), about 8 minutes: requirements, security, deployment and roadmap in more depth
 - **Watch:** [agentic AI deep dive](docs/agentic-ai-deep-dive.mp4), 13 minutes: every agent, the design choices, trade-offs, weak spots and next steps
+- **Watch:** [growth suite demo](docs/growth-suite-demo.mp4), 6 minutes: scores, AI visibility, review, feeds and ads over eight simulated weeks
 - **Watch:** [customer service agent demo](docs/customer-service-demo.mp4), under 2 minutes, real answers in the SafeOTC shop
 - **Watch:** [content demo](docs/content-demo.mp4), under 2 minutes, drafts for all 628 items
 - **Watch:** [ten component videos](docs/videos/README.md), about 2 minutes each, one for each part of the system
@@ -40,6 +41,7 @@ The demonstration catalog is the HealthSpring 2026 over-the-counter (OTC) bookle
 | **SafeOTC** | A web shop that asks six health questions, runs 11 independent checks on every order, and sends risky orders to a clinician before checkout | [Architecture](docs/safeotc-architecture.md) |
 | **Creative studio** | Makes a catalog for a chosen audience, with ingredients, alternatives and California warnings | [HealthSpring tools](docs/healthspring.md) |
 | **Commerce publisher** | Drafts product pages, marketplace listings, ad plans, creator briefs and feeds for AI shopping agents | [Publisher](docs/commerce-publisher.md) |
+| **Growth suite** | Compares the ten best sellers with the page that leads each search and in AI answers, then drafts content, feeds and ads for a person to approve | [Growth suite](brand-ai-growth-suite/README.md) |
 | **Sales assistant** | Finds products, answers benefit questions with page numbers, keeps a cart and makes an order list | [HealthSpring tools](docs/healthspring.md) |
 | **Supplement finder** | Matches 1,000 supplements to a need, quotes NIH for uses and risks, and holds back items that conflict with a medicine. Includes an MCP data store of 121,959 labels | [Supplements](docs/supplements.md) |
 | **Evidence graph** | Graph RAG: walks 10,605 links between needs, ingredients, medicines, side effects, 2,316 studies and products, and draws the path behind each answer | [Supplements](docs/supplements.md#evidence-graph-graph-rag) |
@@ -58,6 +60,7 @@ Four rules hold it together:
 
 ```mermaid
 flowchart LR
+  GS[Growth suite<br/>brand-ai-growth-suite/] --> R[Person approves] --> EX[Pages, feeds and<br/>paused ad campaigns]
   U[Shoppers, staff,<br/>partner agents] --> API[SafeOTC web service<br/>safeotc/]
   T[Staff] --> APP[Staff app<br/>app.py]
   K[Callers] --> V[Voice agent<br/>src/voice]
@@ -139,7 +142,7 @@ The full list is in [SafeOTC architecture](docs/safeotc-architecture.md#settings
 ## Tests
 
 ```bash
-pytest tests/ -v         # 686 unit, integration and security tests
+pytest tests/ -v         # 740 unit, integration and security tests
 python -m evals run      # 26 agent cases, 3 simulated days, 35 graph questions; a failure stops a release
 ruff check .
 ```
@@ -168,6 +171,7 @@ CommerceEngine/
 │   ├── simulation/ the simulated day and its referee
 │   ├── products.py, basket.py   one product list and one basket check for every part
 │   └── ...         call analysis, shared security code and the app.py screens
+├── brand-ai-growth-suite/   search and AI visibility, product feeds and ad drafts, with a review dashboard
 ├── evals/          agent evaluation: checks, judges, test cases
 ├── prompts/        prompts for the voice agent and its test calls
 ├── mcp_server/     read-only tools for other agents
@@ -186,6 +190,7 @@ CommerceEngine/
 | [HealthSpring tools](docs/healthspring.md) | Sales assistant, creative studio, supplement guide page, loading another catalog |
 | [Call analysis architecture](docs/architecture.md) | How a recorded call becomes a score and a report |
 | [Commerce publisher](docs/commerce-publisher.md) | Steps, output, mock barcodes, sending to Amazon |
+| [Growth suite](brand-ai-growth-suite/README.md) | Audit against the leading page, content for six channels, feeds, OpenAI, Meta and Google ads, approval |
 | [Supplements](docs/supplements.md) | Inventory, finder, evidence graph, basket check, FDA updates, MCP data store, sources and gaps |
 | [Simulated day](docs/simulated-day.md) | A day of made-up shoppers, the referee, and what each part gained |
 | [Voice agent](docs/voice-agent.md) | How it works, test results, work needed before real use |

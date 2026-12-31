@@ -23,6 +23,8 @@ dependencies = [
     "langchain-groq==0.3.2",
     "jinja2==3.1.6",
     "pyyaml==6.0.5",
+    "httpx==0.29.0",
+    "markdown-it-py==4.4.0",
     "msvc-runtime==14.51.36231; sys_platform == 'win32'",
 ]
 
@@ -30,6 +32,8 @@ dependencies = [
 ingest = ["pdfplumber>=0.11"]
 mcp = ["mcp>=1.10,<2"]
 updates = ["firecrawl>=4.63,<5"]
+# Only to send approved campaigns to Google Ads. Exporting files does not need it.
+google-ads = ["google-ads==35.2.0"]
 # The SafeOTC web platform. deploy/requirements.txt is the short list for servers.
 platform = [
     "cryptography==51.0.1",

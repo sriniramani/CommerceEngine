@@ -47,13 +47,13 @@ jobs:
 
       - name: Ruff lint
         # The same folders as CODE in the Makefile.
-        run: ruff check src/ tests/ agents/ safeotc/ evals/ mcp_server/ deploy/ scripts/ app.py
+        run: ruff check src/ tests/ agents/ safeotc/ evals/ mcp_server/ deploy/ scripts/ brand-ai-growth-suite/ app.py
 
       - name: Ruff format check
-        run: ruff format --check src/ tests/ agents/ safeotc/ evals/ mcp_server/ deploy/ scripts/ app.py
+        run: ruff format --check src/ tests/ agents/ safeotc/ evals/ mcp_server/ deploy/ scripts/ brand-ai-growth-suite/ app.py
 
       - name: Compile-check
-        run: python -m compileall -q app.py src/ agents/ safeotc/ evals/ mcp_server/ deploy/ scripts/
+        run: python -m compileall -q app.py src/ agents/ safeotc/ evals/ mcp_server/ deploy/ scripts/ brand-ai-growth-suite/
 
       - name: Run unit and security tests
         run: python -m pytest tests/unit/ tests/security/ tests/integration/test_platform.py -v --tb=short

@@ -4,6 +4,10 @@
 
 # Frontend
 node_modules/
+brand-ai-growth-suite/dashboard/.next/
+brand-ai-growth-suite/dashboard/out/
+brand-ai-growth-suite/dashboard/next-env.d.ts
+*.tsbuildinfo
 
 # Python
 __pycache__/
@@ -23,6 +27,8 @@ data/*.sqlite
 data/supplements/labels.*
 data/voice/audit*
 data/safeotc/
+brand-ai-growth-suite/data/*.db*
+brand-ai-growth-suite/output/
 /output/
 data/audio/
 data/transcripts/

@@ -1,4 +1,4 @@
-CODE = src/ tests/ agents/ safeotc/ evals/ mcp_server/ deploy/ scripts/ app.py
+CODE = src/ tests/ agents/ safeotc/ evals/ mcp_server/ deploy/ scripts/ brand-ai-growth-suite/ app.py
 
 .PHONY: install evals test test-integration test-security test-all lint format typecheck secret-scan run platform voice clean
 

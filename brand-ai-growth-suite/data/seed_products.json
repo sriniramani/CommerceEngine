@@ -1,0 +1,378 @@
+{
+ "note": "Simulated products of an invented brand, for the demo. No such company, price or sale exists.",
+ "products": [
+  {
+   "sku": "EXN-CRE-300",
+   "name": "Creatine Monohydrate Powder 300 g",
+   "topic": "creatine monohydrate",
+   "goal": "strength training",
+   "category": "Sports nutrition",
+   "ingredients": [
+    {
+     "name": "Creatine monohydrate",
+     "amount": "5 g"
+    }
+   ],
+   "dosage": "Mix one 5 g scoop with water once a day. 60 servings.",
+   "price": 29.99,
+   "url": "https://www.examplia.example/products/creatine-monohydrate",
+   "units_sold_90d": 9200,
+   "certifications": [
+    "Informed Sport"
+   ],
+   "current_description": "Pure creatine powder. 5 g per scoop. Great for the gym.",
+   "warnings": [
+    "Ask your doctor before use if you are pregnant, nursing, take medicine or have a medical condition.",
+    "Keep out of reach of children."
+   ],
+   "image_url": "https://www.examplia.example/images/creatine-monohydrate.png",
+   "availability": "in_stock",
+   "rating": 4.7,
+   "review_count": 1830,
+   "simulated": true
+  },
+  {
+   "sku": "EXN-MAG-120",
+   "name": "Magnesium Glycinate 120 Capsules",
+   "topic": "magnesium glycinate",
+   "goal": "sleep and relaxation",
+   "category": "Minerals",
+   "ingredients": [
+    {
+     "name": "Magnesium (as magnesium glycinate)",
+     "amount": "200 mg"
+    }
+   ],
+   "dosage": "Take two capsules a day with food. 60 servings.",
+   "price": 24.99,
+   "url": "https://www.examplia.example/products/magnesium-glycinate",
+   "units_sold_90d": 8700,
+   "certifications": [
+    "USP"
+   ],
+   "current_description": "Magnesium glycinate capsules. Gentle on the stomach. 200 mg per serving.",
+   "warnings": [
+    "Ask your doctor before use if you have kidney problems.",
+    "Ask your doctor before use if you are pregnant, nursing, take medicine or have a medical condition.",
+    "Keep out of reach of children."
+   ],
+   "image_url": "https://www.examplia.example/images/magnesium-glycinate.png",
+   "availability": "in_stock",
+   "rating": 4.6,
+   "review_count": 1412,
+   "simulated": true
+  },
+  {
+   "sku": "EXN-ELE-030",
+   "name": "Electrolyte Powder 30 Sticks",
+   "topic": "electrolyte powder",
+   "goal": "hydration",
+   "category": "Hydration",
+   "ingredients": [
+    {
+     "name": "Sodium",
+     "amount": "500 mg"
+    },
+    {
+     "name": "Potassium",
+     "amount": "200 mg"
+    },
+    {
+     "name": "Magnesium",
+     "amount": "60 mg"
+    }
+   ],
+   "dosage": "Mix one stick with 16 oz of water. 30 servings.",
+   "price": 34.99,
+   "url": "https://www.examplia.example/products/electrolyte-powder",
+   "units_sold_90d": 6900,
+   "certifications": [],
+   "current_description": "Sugar free electrolyte sticks with sodium, potassium and magnesium.",
+   "warnings": [
+    "Ask your doctor before use if you limit your sodium, or have heart or kidney problems.",
+    "Keep out of reach of children."
+   ],
+   "image_url": "https://www.examplia.example/images/electrolyte-powder.png",
+   "availability": "in_stock",
+   "rating": null,
+   "review_count": 0,
+   "simulated": true
+  },
+  {
+   "sku": "EXN-COL-567",
+   "name": "Collagen Peptides Powder 567 g",
+   "topic": "collagen peptides",
+   "goal": "skin and hair",
+   "category": "Beauty",
+   "ingredients": [
+    {
+     "name": "Hydrolyzed bovine collagen peptides",
+     "amount": "10 g"
+    }
+   ],
+   "dosage": "Mix one 10 g scoop into any drink once a day. 56 servings.",
+   "price": 39.99,
+   "url": "https://www.examplia.example/products/collagen-peptides",
+   "units_sold_90d": 6100,
+   "certifications": [
+    "Informed Choice"
+   ],
+   "current_description": "Unflavored collagen peptides that dissolve in hot or cold drinks.",
+   "warnings": [
+    "Contains a bovine ingredient.",
+    "Ask your doctor before use if you are pregnant, nursing, take medicine or have a medical condition.",
+    "Keep out of reach of children."
+   ],
+   "image_url": "https://www.examplia.example/images/collagen-peptides.png",
+   "availability": "in_stock",
+   "rating": 4.5,
+   "review_count": 960,
+   "simulated": true
+  },
+  {
+   "sku": "EXN-WHE-907",
+   "name": "Whey Protein Isolate 907 g",
+   "topic": "whey protein isolate",
+   "goal": "muscle building",
+   "category": "Sports nutrition",
+   "ingredients": [
+    {
+     "name": "Whey protein isolate",
+     "amount": "30 g"
+    },
+    {
+     "name": "Protein",
+     "amount": "25 g"
+    }
+   ],
+   "dosage": "Mix one 30 g scoop with 8 oz of water. 30 servings.",
+   "price": 44.99,
+   "url": "https://www.examplia.example/products/whey-protein-isolate",
+   "units_sold_90d": 5200,
+   "certifications": [
+    "Informed Sport"
+   ],
+   "current_description": "Whey isolate with 25 g of protein per scoop.",
+   "warnings": [
+    "Contains milk.",
+    "Keep out of reach of children."
+   ],
+   "image_url": "https://www.examplia.example/images/whey-protein-isolate.png",
+   "availability": "in_stock",
+   "rating": null,
+   "review_count": 0,
+   "simulated": true
+  },
+  {
+   "sku": "EXN-OME-090",
+   "name": "Omega-3 Fish Oil 90 Softgels",
+   "topic": "omega-3 fish oil",
+   "goal": "heart and brain",
+   "category": "Essential fats",
+   "ingredients": [
+    {
+     "name": "EPA",
+     "amount": "400 mg"
+    },
+    {
+     "name": "DHA",
+     "amount": "300 mg"
+    }
+   ],
+   "dosage": "Take two softgels a day with a meal. 45 servings.",
+   "price": 27.99,
+   "url": "https://www.examplia.example/products/omega-3-fish-oil",
+   "units_sold_90d": 5600,
+   "certifications": [],
+   "current_description": "Fish oil softgels with EPA and DHA.",
+   "warnings": [
+    "Contains fish.",
+    "Ask your doctor before use if you take a blood thinner.",
+    "Keep out of reach of children."
+   ],
+   "image_url": "https://www.examplia.example/images/omega-3-fish-oil.png",
+   "availability": "in_stock",
+   "rating": null,
+   "review_count": 0,
+   "simulated": true
+  },
+  {
+   "sku": "EXN-DK2-060",
+   "name": "Vitamin D3 + K2 60 Softgels",
+   "topic": "vitamin d3 k2",
+   "goal": "bone support",
+   "category": "Vitamins",
+   "ingredients": [
+    {
+     "name": "Vitamin D3",
+     "amount": "50 mcg"
+    },
+    {
+     "name": "Vitamin K2 (MK-7)",
+     "amount": "100 mcg"
+    }
+   ],
+   "dosage": "Take one softgel a day with food. 60 servings.",
+   "price": 19.99,
+   "url": "https://www.examplia.example/products/vitamin-d3-k2",
+   "units_sold_90d": 6400,
+   "certifications": [
+    "USP"
+   ],
+   "current_description": "Vitamin D3 with K2 as MK-7.",
+   "warnings": [
+    "Vitamin K can change how warfarin works. Ask your doctor before use if you take a blood thinner.",
+    "Keep out of reach of children."
+   ],
+   "image_url": "https://www.examplia.example/images/vitamin-d3-k2.png",
+   "availability": "in_stock",
+   "rating": null,
+   "review_count": 0,
+   "simulated": true
+  },
+  {
+   "sku": "EXN-ASH-060",
+   "name": "Ashwagandha Root Extract 60 Capsules",
+   "topic": "ashwagandha",
+   "goal": "stress and calm",
+   "category": "Herbs",
+   "ingredients": [
+    {
+     "name": "Ashwagandha root extract",
+     "amount": "600 mg"
+    }
+   ],
+   "dosage": "Take two capsules a day. 30 servings.",
+   "price": 22.99,
+   "url": "https://www.examplia.example/products/ashwagandha",
+   "units_sold_90d": 5000,
+   "certifications": [],
+   "current_description": "Ashwagandha root extract capsules.",
+   "warnings": [
+    "Do not use if you are pregnant or nursing.",
+    "Ask your doctor before use if you have liver or thyroid problems, or take medicine.",
+    "Keep out of reach of children."
+   ],
+   "image_url": "https://www.examplia.example/images/ashwagandha.png",
+   "availability": "in_stock",
+   "rating": null,
+   "review_count": 0,
+   "simulated": true
+  },
+  {
+   "sku": "EXN-PRO-030",
+   "name": "Daily Probiotic 30 Capsules",
+   "topic": "daily probiotic",
+   "goal": "digestion",
+   "category": "Digestion",
+   "ingredients": [
+    {
+     "name": "Probiotic blend",
+     "amount": "30 billion CFU"
+    }
+   ],
+   "dosage": "Take one capsule a day. 30 servings.",
+   "price": 29.99,
+   "url": "https://www.examplia.example/products/daily-probiotic",
+   "units_sold_90d": 3900,
+   "certifications": [],
+   "current_description": "Daily probiotic with 30 billion CFU.",
+   "warnings": [
+    "Ask your doctor before use if your immune system is weak or you are seriously ill.",
+    "Keep out of reach of children."
+   ],
+   "image_url": "https://www.examplia.example/images/daily-probiotic.png",
+   "availability": "in_stock",
+   "rating": null,
+   "review_count": 0,
+   "simulated": true
+  },
+  {
+   "sku": "EXN-TUR-060",
+   "name": "Turmeric Curcumin with Black Pepper 60 Capsules",
+   "topic": "turmeric curcumin",
+   "goal": "joint comfort",
+   "category": "Herbs",
+   "ingredients": [
+    {
+     "name": "Turmeric root extract",
+     "amount": "500 mg"
+    },
+    {
+     "name": "Black pepper extract",
+     "amount": "5 mg"
+    }
+   ],
+   "dosage": "Take one capsule a day with food. 60 servings.",
+   "price": 21.99,
+   "url": "https://www.examplia.example/products/turmeric-curcumin",
+   "units_sold_90d": 4100,
+   "certifications": [],
+   "current_description": "Turmeric extract with black pepper.",
+   "warnings": [
+    "Ask your doctor before use if you have liver problems, are pregnant or take medicine.",
+    "Keep out of reach of children."
+   ],
+   "image_url": "https://www.examplia.example/images/turmeric-curcumin.png",
+   "availability": "in_stock",
+   "rating": null,
+   "review_count": 0,
+   "simulated": true
+  },
+  {
+   "sku": "EXN-ZIN-100",
+   "name": "Zinc Citrate 100 Tablets",
+   "topic": "zinc citrate",
+   "goal": "immune support",
+   "category": "Minerals",
+   "ingredients": [
+    {
+     "name": "Zinc (as zinc citrate)",
+     "amount": "15 mg"
+    }
+   ],
+   "dosage": "Take one tablet a day with food. 100 servings.",
+   "price": 12.99,
+   "url": "https://www.examplia.example/products/zinc-citrate",
+   "units_sold_90d": 3300,
+   "certifications": [],
+   "current_description": "Zinc citrate tablets.",
+   "warnings": [
+    "Keep out of reach of children."
+   ],
+   "image_url": "https://www.examplia.example/images/zinc-citrate.png",
+   "availability": "in_stock",
+   "rating": null,
+   "review_count": 0,
+   "simulated": true
+  },
+  {
+   "sku": "EXN-MEL-060",
+   "name": "Melatonin 1 mg 60 Tablets",
+   "topic": "melatonin",
+   "goal": "sleep",
+   "category": "Sleep",
+   "ingredients": [
+    {
+     "name": "Melatonin",
+     "amount": "1 mg"
+    }
+   ],
+   "dosage": "Take one tablet 30 minutes before bed. 60 servings.",
+   "price": 9.99,
+   "url": "https://www.examplia.example/products/melatonin",
+   "units_sold_90d": 3600,
+   "certifications": [],
+   "current_description": "Low dose melatonin tablets.",
+   "warnings": [
+    "Ask your doctor before use if you are pregnant, nursing, take medicine or have a medical condition.",
+    "Keep out of reach of children."
+   ],
+   "image_url": "https://www.examplia.example/images/melatonin.png",
+   "availability": "in_stock",
+   "rating": null,
+   "review_count": 0,
+   "simulated": true
+  }
+ ]
+}
