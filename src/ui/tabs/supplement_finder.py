@@ -27,6 +27,12 @@ LABELS = {
 }
 
 
+def _link(text: str, url: str) -> str:
+    """A Markdown link whose text cannot break out of the link."""
+    clean = re.sub(r"[\[\]<>]", " ", text)
+    return f"[{clean}]({url})"
+
+
 def _offer(o: finder.Offer) -> str:
     """One product. All text comes from outside, so it is escaped."""
     e = html.escape
@@ -99,7 +105,7 @@ def explore(question: str, about: str) -> tuple[str, str, str]:
         lines += ["#### Studies quoted"]
         lines += [
             f"{s.number}. {s.kind.capitalize()}, {s.year}, _{s.journal}_. "
-            f"[{re.sub(r'[\[\]<>]', ' ', s.title)}]({s.url}) {s.says}"
+            f"{_link(s.title, s.url)} {s.says}"
             for s in a.studies
         ]
     if a.held:
@@ -192,18 +198,15 @@ def latest() -> str:
     if updates is None:
         return "Not collected yet. See docs/supplements.md."
 
-    def link(text: str, url: str) -> str:
-        return f"[{re.sub(r'[\[\]<>]', ' ', text)}]({url})"
-
     lines = [f"Read from fda.gov on {updates.read_on}. A product missing here is not proven safe."]
     lines += ["#### Hidden drugs found"]
-    lines += [f"- {n.date}: {link(n.title, n.url)}" for n in updates.warnings[:8]]
+    lines += [f"- {n.date}: {_link(n.title, n.url)}" for n in updates.warnings[:8]]
     lines += ["#### Recalls"]
     for r in updates.recalls[:8]:
         reason = re.sub(r"[<>]", " ", r.reason)
-        lines.append(f"- {r.date}: {link(f'{r.brand}, {r.product}', r.url)}. {reason}")
+        lines.append(f"- {r.date}: {_link(f'{r.brand}, {r.product}', r.url)}. {reason}")
     lines += ["#### FDA news"]
-    lines += [f"- {n.date}: {link(n.title, n.url)}" for n in updates.news]
+    lines += [f"- {n.date}: {_link(n.title, n.url)}" for n in updates.news]
     return "\n".join(line if line.startswith("-") else f"\n{line}\n" for line in lines)
 
 
