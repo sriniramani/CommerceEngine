@@ -1,6 +1,5 @@
-# Production-ish container image for the Call Center Intelligence System.
-# Mirrors the HuggingFace Space configuration so the same image can be run
-# locally, on Fly.io, Render, or any container host.
+# Container image for the CommerceEngine staff app (app.py).
+# The SafeOTC web platform has its own image: deploy/Dockerfile.
 
 FROM python:3.12-slim
 
@@ -35,6 +34,7 @@ COPY data/brand/ ./data/brand/
 COPY data/catalog/ ./data/catalog/
 COPY data/safety/ ./data/safety/
 COPY data/supplements/ ./data/supplements/
+COPY data/voice/ ./data/voice/
 
 # Run as a non-root user.
 RUN useradd --create-home --uid 1000 appuser \
@@ -44,7 +44,5 @@ USER appuser
 
 EXPOSE 7860
 
-# Single-process Gradio app. The entrypoint will auto-detect the SPACE_ID env
-# var when run on HuggingFace Spaces; outside of that it binds to 0.0.0.0:7860
-# because GRADIO_SERVER_NAME is set above.
+# Single-process Gradio app. It binds to 0.0.0.0:7860 because GRADIO_SERVER_NAME is set above.
 CMD ["python", "app.py"]

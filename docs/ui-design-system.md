@@ -7,6 +7,7 @@ React, Tailwind CSS and Lucide icons in `frontend/`. Shared pieces are in `front
 | Inter, 16px body | All text |
 | Slate | Page, text and borders |
 | Emerald `#059669`, with 700 for buttons and small text | GO, passed, main action |
+| Dashed red outline | An ingredient held back in the picture of an answer |
 | Amber `#D97706` | Needs approval, ground trial |
 | Rose `#E11D48` | NO GO, blocked, allergy |
 
@@ -20,9 +21,10 @@ Color never stands alone: every status has an icon and words.
 4. Safety and coverage panel with alternatives and one-tap swaps
 5. Clinician approval
 6. Checkout, order and care card
-7. Staff tools: quality dashboard and creative studio
+7. Staff tools: quality, evaluation, creative studio, sales channels and approvals
+8. Supplements: ask a question and see the path behind the answer
 
-The decision log and the chat open from the header on any step.
+The decision log, the chat and **Supplements** open from the header. Supplements needs the six questions first, so it can check against the answers.
 
 ## Accessibility
 

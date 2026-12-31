@@ -19,6 +19,11 @@ This is a demonstration. It is **not** certified for HIPAA, PCI DSS or any other
 | Stolen links | Signed links end after 15 minutes | `safeotc/objects.py` |
 | Password guessing | scrypt hash, 10 tries a minute per address | `safeotc/login.py` |
 | Script injection | Strict content policy, escaped templates, previews that can't run scripts | `safeotc/api.py` |
+| A supplement conflicts with a medicine, or is recalled | Fixed rules hold it back before any answer is shown, using NIH, iDISK and FDA lists | `src/supplements/finder.py`, `src/basket.py` |
+| Personal details in a supplement question reach OpenAI | They are removed first. Without a key, nothing is sent | `src/supplements/finder.py` |
+| A caller talks the voice agent past a rule | The rules are inside the tools. An order needs a verified member and a confirmed cart | `src/voice/tools.py` |
+| Voice audit log | No personal details, and each line is chained to the last | `src/voice/audit.py` |
+| Another store's price is shown as ours | The publisher's review fails the draft | `src/publisher/supplements.py` |
 | Card data | None is collected. Payment tokens are simulated | `safeotc/service.py` |
 
 ## Known limits
@@ -27,6 +32,9 @@ This is a demonstration. It is **not** certified for HIPAA, PCI DSS or any other
 - The one-change-at-a-time rule works inside one server process. Use a shared lock before running more than one.
 - The site has one shared sign-in and shared staff keys. Use an identity provider for real staff.
 - The AWS demo server keeps its encryption key on its own disk, not in KMS, and has no backups.
+- No pharmacist has reviewed the supplement and interaction rules. A medicine or product the lists don't name is not checked.
+- FDA recalls are read when someone runs the update. They do not refresh by themselves.
+- The MCP servers have no login.
 - The call center app stores its traces unencrypted, like its calls database.
 - The rate limiter lives in memory and covers one server.
 - A member's birth date is typed in, not verified.

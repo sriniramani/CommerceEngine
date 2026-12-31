@@ -2,7 +2,7 @@
 
 > **Credit:** this document is part of the starter code inherited for this project. See [CREDITS.md](CREDITS.md).
 
-Thanks for your interest in improving the Call Center Intelligence System. This document covers how to set up the project locally, the branch and PR conventions, the style guide, what is in scope and out of scope, and how to report bugs.
+Thanks for your interest in improving CommerceEngine. This document covers how to set up the project locally, the branch and PR conventions, the style guide, what is in scope and out of scope, and how to report bugs.
 
 ## Local Setup
 
@@ -15,7 +15,7 @@ cd CommerceEngine
 python -m venv venv
 source venv/bin/activate            # Windows: venv\Scripts\activate
 
-pip install -e ".[dev]"
+pip install -e ".[dev,platform]"
 pre-commit install
 
 cp .env.example .env
@@ -29,8 +29,8 @@ You also need `ffmpeg` available on `PATH`. On macOS: `brew install ffmpeg`. On 
 If you do not want to install Python dependencies on your host:
 
 ```bash
-docker build -t call-center-intel .
-docker run -p 7860:7860 --env-file .env call-center-intel
+docker build -t commerce-engine .
+docker run -p 7860:7860 --env-file .env commerce-engine
 ```
 
 The container runs the same Gradio app as `make run` and listens on port 7860.
@@ -38,18 +38,19 @@ The container runs the same Gradio app as `make run` and listens on port 7860.
 ## Running Tests Locally
 
 ```bash
-make test               # unit + security suites (no API calls, under 20s)
+make test               # unit and security suites (no API calls, 2 to 3 minutes)
 make test-integration   # full pipeline (requires an LLM key in .env)
 make test-security      # security suites only
 make test-all           # everything
+make evals              # release gate: test cases, simulated days, graph questions
 ```
 
-Run `make test` before opening a PR. It is the same gate CI enforces on every push.
+Run `make test`, `make lint` and `make evals` before opening a PR. CI runs all three on every push, on Python 3.11 and 3.12. An f-string that holds a backslash works on 3.12 only, so CI may reject code that passes on your computer.
 
 ## Branch and PR Conventions
 
 - Create a branch from `main` named `<type>/<short-description>`. Types: `feat`, `fix`, `docs`, `chore`, `refactor`, `test`, `ci`, `build`, `perf`.
-- Examples: `feat/strict-injection-normalization`, `fix/cache-error-logging`, `docs/architecture-rewrite`.
+- Examples: `feat/strict-injection-normalization`, `fix/cache-error-logging`, `docs/graph-rag-limits`.
 - Keep PRs small. A PR that fixes one bug and refactors three modules is harder to review than two separate PRs.
 - Open the PR as a draft if you want early feedback. Mark it ready for review once CI is green.
 - Squash on merge is preferred. The PR title becomes the squashed commit message.
@@ -76,10 +77,10 @@ Examples:
 ## Style Guide
 
 - **Formatter:** `ruff format`. Run `make format` to apply.
-- **Linter:** `ruff check` with the rules in `pyproject.toml:38-43`. Run `make lint` to verify.
+- **Linter:** `ruff check` with the rules in `pyproject.toml`. Run `make lint` to verify.
 - **Type checker:** `mypy --strict` on `src/`. Run `make typecheck`.
 - **Pre-commit hooks** at `.pre-commit-config.yaml` enforce the formatter, the linter, and `detect-secrets` on every commit. Do not bypass with `--no-verify`.
-- **Line length:** 100 characters (`pyproject.toml:40`).
+- **Line length:** 100 characters.
 - **Imports:** Sorted by ruff's `I` rule. Avoid relative imports beyond a single dot.
 - **Docstrings:** One-line summary on every public function; longer docstrings only when the behavior is non-obvious. Existing modules show the style.
 - **Comments:** Default to none. Add one only when the *why* is non-obvious. Never paraphrase what the code already says.
@@ -100,6 +101,8 @@ Examples:
 - Cosmetic reformatting of unmodified files.
 - Renaming or moving public modules without a deprecation window.
 - Test changes that depend on real LLM calls in CI.
+- Letting a model set a price, dose, warning or safety verdict.
+- New product facts without a source.
 
 ## Bug Reports
 
@@ -126,4 +129,4 @@ Reviewers may ask for changes; this is normal. If a request is unclear, ask. The
 
 ## License of Contributions
 
-By submitting a pull request, you agree that your contribution is licensed under the same terms as the project (CC BY-NC 4.0, see `LICENSE`). Do not contribute code you do not have the right to license.
+By submitting a pull request, you agree that your contribution is licensed under the same terms as the project (MIT, see `LICENSE`). Do not contribute code you do not have the right to license.

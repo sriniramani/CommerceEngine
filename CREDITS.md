@@ -28,6 +28,7 @@ The empty `__init__.py` files in these folders are inherited too. `README.md` re
 
 - SafeOTC: `safeotc/`, `frontend/`, `agents/`, `src/safety/`, `data/safety/`
 - Catalog, sales assistant, creative studio and commerce publisher: `src/catalog/`, `src/sales/`, `src/studio/`, `src/publisher/`, `data/catalog/`, `mcp_server/`, and their services and screens
+- Supplements, evidence graph, voice agent and simulated day: `src/supplements/`, `src/products.py`, `src/basket.py`, `src/voice/`, `src/simulation/`, `data/supplements/`, `data/voice/`, `prompts/`, `scripts/`
 - Agent evaluation: `evals/`, `src/tracing.py`
 - Deployment files: `deploy/`
 - The other tests, documents and videos

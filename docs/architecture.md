@@ -2,11 +2,21 @@
 
 > **Credit:** this document and the call center app it describes are part of the starter code inherited for this project. See [CREDITS.md](../CREDITS.md).
 >
-> This covers the original call-center app. For the SafeOTC platform, see [safeotc-architecture.md](safeotc-architecture.md).
+> This covers call analysis, the original call-center app. Where the newer parts are described:
+>
+> | Part | Document |
+> |---|---|
+> | SafeOTC shop and staff tools | [safeotc-architecture.md](safeotc-architecture.md) |
+> | Sales assistant and creative studio | [healthspring.md](healthspring.md) |
+> | Commerce publisher | [commerce-publisher.md](commerce-publisher.md) |
+> | Supplement finder, evidence graph, basket check | [supplements.md](supplements.md) |
+> | Voice agent | [voice-agent.md](voice-agent.md) |
+> | Simulated day | [simulated-day.md](simulated-day.md) |
+> | Agent evaluation | [evaluation.md](evaluation.md) |
 
-This document is the deep version of the architecture section in `README.md`. It maps every concept the README mentions back to specific file paths and line ranges, calls out trust boundaries and invariants, and provides additional diagrams for the data model and the LangGraph state machine.
+This document covers the call analysis part of the staff app in depth. It maps each concept to its file, calls out trust boundaries and invariants, and provides additional diagrams for the data model and the LangGraph state machine.
 
-If you have read the README, you already know **what** the system does. This document is about **how**, and **where** to find each piece.
+The [README](../README.md#call-analysis) says **what** call analysis does. This document is about **how**, and **where** to find each piece.
 
 ## High-Level Component Diagram
 
@@ -37,35 +47,35 @@ flowchart LR
 
 ## What Lives Where
 
-This table maps each architectural concept to the files that implement it, with line ranges accurate as of the audit checkout.
+This table maps each concept to the file that implements it.
 
-| Concept | File | Lines |
-|---|---|---|
-| **Entrypoint and bootstrap** | `app.py` | 1-36 |
-| **Config (env vars to `Config`)** | `src/utils/config.py` | 1-70 |
-| **LLM provider factory** | `src/utils/llm_factory.py` | 1-48 |
-| **Audio format detection and validation** | `src/utils/audio.py` | 1-101 |
-| **Display formatters (summary, QA, MM:SS)** | `src/utils/formatters.py` | 1-86 |
-| **Pydantic state contracts** | `src/graph/state.py` | 1-116 |
-| **LangGraph state machine** | `src/graph/workflow.py` | 1-240 |
-| **Conditional routing** | `src/graph/edges.py` | 1-24 |
-| **Intake agent** | `src/agents/intake.py` | 1-150 |
-| **Transcription agent (faster-whisper + diarization + cache)** | `src/agents/transcription.py` | 1-293 |
-| **Summarization agent** | `src/agents/summarization.py` | 1-86 |
-| **QA scoring agent** | `src/agents/qa_scoring.py` | 1-171 |
-| **Report compilation (JSON / PDF / DB)** | `src/agents/report.py` | 1-119 |
-| **PII redaction (transcripts)** | `src/security/pii_redactor.py` | 1-72 |
-| **Prompt-injection detection** | `src/security/injection_detector.py` | 1-49 |
-| **Audit logging** | `src/security/audit.py` | 1-32 |
-| **SQLAlchemy ORM models** | `src/database/models.py` | 1-46 |
-| **Engine and session management** | `src/database/connection.py` | 1-63 |
-| **Pipeline orchestration service** | `src/services/pipeline.py` | 1-177 |
-| **History read service** | `src/services/history.py` | 1-117 |
-| **Observability metrics service** | `src/services/observability.py` | 1-105 |
-| **Gradio app assembly** | `src/ui/app_builder.py` | 1-53 |
-| **Analyze Call tab** | `src/ui/tabs/analyze.py` | 1-110 |
-| **All MP3 History tab** | `src/ui/tabs/history.py` | 1-195 |
-| **Observability tab** | `src/ui/tabs/observability.py` | 1-49 |
+| Concept | File |
+|---|---|
+| **Entrypoint and bootstrap** | `app.py` |
+| **Config (env vars to `Config`)** | `src/utils/config.py` |
+| **LLM provider factory** | `src/utils/llm_factory.py` |
+| **Audio format detection and validation** | `src/utils/audio.py` |
+| **Display formatters (summary, QA, MM:SS)** | `src/utils/formatters.py` |
+| **Pydantic state contracts** | `src/graph/state.py` |
+| **LangGraph state machine** | `src/graph/workflow.py` |
+| **Conditional routing** | `src/graph/edges.py` |
+| **Intake agent** | `src/agents/intake.py` |
+| **Transcription agent (faster-whisper + diarization + cache)** | `src/agents/transcription.py` |
+| **Summarization agent** | `src/agents/summarization.py` |
+| **QA scoring agent** | `src/agents/qa_scoring.py` |
+| **Report compilation (JSON / PDF / DB)** | `src/agents/report.py` |
+| **PII redaction (transcripts)** | `src/security/pii_redactor.py` |
+| **Prompt-injection detection** | `src/security/injection_detector.py` |
+| **Audit logging** | `src/security/audit.py` |
+| **SQLAlchemy ORM models** | `src/database/models.py` |
+| **Engine and session management** | `src/database/connection.py` |
+| **Pipeline orchestration service** | `src/services/pipeline.py` |
+| **History read service** | `src/services/history.py` |
+| **Observability metrics service** | `src/services/observability.py` |
+| **Gradio app assembly** | `src/ui/app_builder.py` |
+| **Analyze Call tab** | `src/ui/tabs/analyze.py` |
+| **All MP3 History tab** | `src/ui/tabs/history.py` |
+| **Observability tab** | `src/ui/tabs/observability.py` |
 
 ## Pipeline Sequence
 
@@ -146,7 +156,7 @@ stateDiagram-v2
     error_step --> [*]
 ```
 
-State is a `TypedDict` defined at `src/graph/workflow.py:32-40`. The graph itself is assembled at `src/graph/workflow.py:190-240`. Conditional edge functions live at `src/graph/edges.py:1-24`.
+State is a `TypedDict` defined at `src/graph/workflow.py`. The graph itself is assembled by `build_workflow` in the same file. Conditional edge functions live in `src/graph/edges.py`.
 
 ## Data Model
 
@@ -212,11 +222,11 @@ classDiagram
     QAScoreResult --> CallReport
 ```
 
-All contracts are defined in `src/graph/state.py:1-116`.
+All contracts are defined in `src/graph/state.py`.
 
 ## Persistence Schema
 
-Three SQLAlchemy tables, all defined at `src/database/models.py:1-46`.
+Five SQLAlchemy tables, all defined in `src/database/models.py`.
 
 ```mermaid
 erDiagram
@@ -246,34 +256,55 @@ erDiagram
         text transcription_json
         datetime created_at
     }
+    SalesOrder {
+        int id PK
+        string session_id UK
+        text items_json
+        int total_cents
+        datetime created_at
+    }
+    Campaign {
+        int id PK
+        string campaign_id UK
+        string name
+        string status
+        text state_json
+        string content_sha256
+        string reviewer
+        text review_note
+        datetime reviewed_at
+        string material_id
+        datetime created_at
+    }
 ```
 
 - `CallRecord` is the source of truth for the History tab.
-- `AuditLogEntry` is append-only by design; the only writer is `AuditLogger.log` at `src/security/audit.py:23-32`.
+- `AuditLogEntry` is append-only by design; the only writer is `AuditLogger.log` in `src/security/audit.py`.
 - `TranscriptionCache` is keyed by SHA-256 of the audio file and grows without bound. A TTL or row cap is recommended for long-running deployments.
+- `SalesOrder` holds order lists finished in the Sales Assistant, and `Campaign` holds Creative Studio runs. Call analysis does not use them.
 
 ## Trust Boundaries
 
 There are four:
 
-1. **Audio bytes from the user.** Handled at `src/services/pipeline.py:49-89`. The file is validated for format (magic bytes), size (50 MB max), and duration (60 minutes max) before reaching any expensive component.
-2. **Whisper-produced transcript.** Even though Whisper is local, its output is still untrusted (the audio was untrusted, so the transcript is too). All subsequent code treats it as user input. Injection detection (`src/security/injection_detector.py:39-49`) runs first; PII redaction (`src/security/pii_redactor.py:34-71`) runs second; only then does the redacted text reach any LLM.
-3. **LLM-produced JSON.** Structured output via `with_structured_output(SummaryResult)` at `src/agents/summarization.py:63` and `with_structured_output(QAScoreResult)` at `src/agents/qa_scoring.py:147` is parsed by Pydantic. Any drift from the schema raises a validation error which the retry loop at `src/agents/summarization.py:71-83` catches and retries.
-4. **Database writes.** Every persistence call goes through `session_scope` at `src/database/connection.py:52-63`, which commits on success and rolls back on any exception.
+1. **Audio bytes from the user.** Handled by `process_call` in `src/services/pipeline.py` and `run_intake` in `src/agents/intake.py`. The file is validated for format (magic bytes), size (50 MB max), and duration (60 minutes max) before reaching any expensive component.
+2. **Whisper-produced transcript.** Even though Whisper is local, its output is still untrusted (the audio was untrusted, so the transcript is too). All subsequent code treats it as user input. Injection detection (`src/security/injection_detector.py`) runs first; PII redaction (`redact_pii` in `src/security/pii_redactor.py`) runs second; only then does the redacted text reach any LLM.
+3. **LLM-produced JSON.** Structured output via `with_structured_output(SummaryResult)` in `src/agents/summarization.py` and `with_structured_output(QAScoreResult)` in `src/agents/qa_scoring.py` is parsed by Pydantic. Any drift from the schema raises a validation error which the retry loop in each file catches and retries.
+4. **Database writes.** Every persistence call goes through `session_scope` in `src/database/connection.py`, which commits on success and rolls back on any exception.
 
 ## Invariants
 
 These are the design assumptions the rest of the code relies on. Violating any of them is a defect.
 
-- **`DIMENSION_WEIGHTS` sums to 1.0.** Declared at `src/agents/qa_scoring.py:18-24`. Used at `src/agents/qa_scoring.py:129-135` to recompute `overall_score`. If the weights drift, the rubric in the README is silently wrong; consider an import-time assertion.
-- **Injection check precedes redaction precedes LLM.** Enforced by the graph topology at `src/graph/workflow.py:213-228`. Removing one of those nodes silently routes an unredacted transcript to the LLM.
-- **`call_id` is a `uuid.UUID`.** Generated at `src/agents/intake.py:79`. Every downstream model preserves it. Persistence converts to `str(report.call_id)` at `src/agents/report.py:53` because SQLite has no native UUID type.
-- **Audio path lifetime.** `IntakeResult.audio_path` is a path to a temp file created at `src/agents/intake.py:135-138`. It is consumed by transcription and then becomes eligible for cleanup. The pipeline appends it to `_temp_files` only if it lives under `/tmp` (`src/services/pipeline.py:165-167`).
-- **`overall_score` is recomputed, not trusted from the LLM.** At `src/agents/qa_scoring.py:160`. The LLM's emitted `overall_score` is overwritten with the weighted sum.
+- **`DIMENSION_WEIGHTS` sums to 1.0.** Declared in `src/agents/qa_scoring.py`. `_recompute_overall_score` uses it to recompute `overall_score`. If the weights drift, scores are silently wrong; consider an import-time assertion.
+- **Injection check precedes redaction precedes LLM.** Enforced by the graph topology in `build_workflow`. Removing one of those nodes silently routes an unredacted transcript to the LLM.
+- **`call_id` is a `uuid.UUID`.** Generated by `run_intake`. Every downstream model preserves it. Persistence converts to `str(report.call_id)` in `persist_report` because SQLite has no native UUID type.
+- **Audio path lifetime.** `IntakeResult.audio_path` is a path to a temp file created by `run_intake`. It is consumed by transcription and then becomes eligible for cleanup. The pipeline appends it to `_temp_files` on every outcome, so old copies are removed.
+- **`overall_score` is recomputed, not trusted from the LLM.** In `run_qa_scoring`, the LLM's emitted `overall_score` is overwritten with the weighted sum.
 
 ## Configuration Surface
 
-Defined at `src/utils/config.py:1-70` and documented at `README.md:432-449` plus `.env.example:1-31`. The runtime reads only environment variables; there is no config file.
+Defined in `src/utils/config.py` and explained in [.env.example](../.env.example). The runtime reads only environment variables; there is no config file.
 
 | Variable | Where it lands | Effect |
 |---|---|---|
@@ -289,7 +320,7 @@ Defined at `src/utils/config.py:1-70` and documented at `README.md:432-449` plus
 | `LANGCHAIN_TRACING_V2` | LangSmith decorators | Enable per-node tracing. |
 | `LANGCHAIN_PROJECT` | LangSmith decorators | Project name in LangSmith. |
 | `LANGCHAIN_API_KEY` | LangSmith client | LangSmith authentication. |
-| `SPACE_ID` (HF) | `app.py:35` | Switches host binding from `127.0.0.1` to `0.0.0.0`. |
+| `SPACE_ID` (HF) | `app.py` | Switches host binding from `127.0.0.1` to `0.0.0.0`. |
 
 ## Performance Profile
 
@@ -306,11 +337,11 @@ The transcription cache shortcuts the longest stage when identical audio is uplo
 
 ## Development Workflow
 
-The Makefile at `Makefile:1-38` exposes the canonical commands. The two you will use most:
+The `Makefile` exposes the canonical commands. The two you will use most:
 
 ```bash
-make test        # 109 unit + security tests, under 20 seconds
-make lint        # ruff check + format --check
+make test        # 626 unit and security tests, 2 to 3 minutes
+make lint        # ruff check and format check
 ```
 
 For full guidance see `CONTRIBUTING.md` at the repo root.

@@ -1,7 +1,9 @@
-.PHONY: install evals test test-integration test-security test-all lint format typecheck run clean
+CODE = src/ tests/ agents/ safeotc/ evals/ mcp_server/ deploy/ scripts/ app.py
+
+.PHONY: install evals test test-integration test-security test-all lint format typecheck secret-scan run platform voice clean
 
 install:
-	pip install -e ".[dev]"
+	pip install -e ".[dev,platform]"
 	pre-commit install
 
 test:
@@ -17,12 +19,12 @@ test-all:
 	pytest tests/ -v
 
 lint:
-	ruff check src/ tests/ app.py
-	ruff format --check src/ tests/ app.py
+	ruff check $(CODE)
+	ruff format --check $(CODE)
 
 format:
-	ruff check --fix src/ tests/ app.py
-	ruff format src/ tests/ app.py
+	ruff check --fix $(CODE)
+	ruff format $(CODE)
 
 typecheck:
 	mypy src/
@@ -35,6 +37,13 @@ secret-scan:
 
 run:
 	python app.py
+
+# Set SAFEOTC_ENV and SAFEOTC_ADMIN_KEY first, and build frontend/. See README.md.
+platform:
+	python -m safeotc.api
+
+voice:
+	python -m src.voice.server
 
 clean:
 	find . -type d -name __pycache__ -exec rm -rf {} +

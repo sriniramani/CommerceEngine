@@ -54,18 +54,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The Docker image for the staff app now includes `data/voice`. Without it, the Simulated Day tab failed.
+- The supplement finder tab loads on Python 3.11 again.
+- A question about one medicine, such as blood thinners, no longer adds the person's other medicines to the answer.
 - The customer service agent no longer offers a cold sore treatment for a cold, or children's items unless the shopper mentions a child. When they do, it shows only items labeled for children.
 - The decision log no longer mistakes part of a file fingerprint for a phone number.
 
 ### Changed
 
+- Brought every document in line with the code: call analysis, API, security, settings, setup and contributor guides. `CONTRIBUTING.md` now names the MIT license.
+- `make lint`, `make format` and CI cover every code folder, and CI also checks formatting.
+- The live AWS site runs this version, including the evidence graph.
 - Credited the call analysis code and the original documents as inherited starter code (`CREDITS.md`).
 - Rewrote `README.md` around CommerceEngine and SafeOTC. Call analysis is now one short section, and the project guide and demo video match. The Hugging Face Space header was removed.
 - Switched license from `CC BY-NC 4.0` to `MIT` for broader reuse.
-
-### Notes
-
-- For the documentation changes above only: no production source file (anything under `src/`, `tests/`, `app.py`, `pyproject.toml`, `requirements.txt`, `Makefile`, `.gitignore`, `.env.example`, `.pre-commit-config.yaml`) was modified.
 
 ## [0.2.0] - prior release on `main`
 

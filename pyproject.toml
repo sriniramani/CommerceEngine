@@ -1,7 +1,7 @@
 [project]
 name = "call-center-intelligence"
 version = "0.2.0"
-description = "AI-powered call center intelligence system with multi-agent LangGraph pipeline"
+description = "CommerceEngine: a product catalog turned into checked pages, listings and safe customer service"
 requires-python = ">=3.11"
 dependencies = [
     "langgraph==0.4.1",

@@ -27,7 +27,24 @@ refuses unless the member is verified and the exact cart was read back and confi
 By default nothing leaves the computer. `VOICE_MODEL=1` turns on a second reader for unclear
 messages, which sends them to OpenAI after personal details are removed. It does not write replies.
 
-It also looks at the member's recent simulated orders before it places a new one, offers a cheaper match on request, and answers questions about recalls. [The simulated day](simulated-day.md) tests this with new shoppers each time.
+It also looks at the member's recent simulated orders before it places a new one, offers a cheaper match
+on request, answers questions about recalls, and takes out an item that clashes with the cart. [The
+simulated day](simulated-day.md) tests this with new shoppers each time.
+
+## Data and settings
+
+| File | Holds |
+|---|---|
+| `data/voice/sandbox.yaml` | Shipping fees, codes and return rules |
+| `data/voice/members.json` | Simulated members and their past orders |
+| `data/voice/audit.jsonl` | The audit log. Git ignores it |
+
+| Setting | Default | Effect |
+|---|---|---|
+| `VOICE_PORT` | `8090` | Port of the page |
+| `VOICE_WHISPER_MODEL` | `base.en` | Speech model |
+| `VOICE_MODEL` | off | `1` turns on the second reader |
+| `VOICE_AUDIT_PATH` | `data/voice/audit.jsonl` | Where the audit log goes |
 
 ## Prompts
 

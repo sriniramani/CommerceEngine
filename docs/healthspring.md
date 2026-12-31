@@ -1,8 +1,8 @@
 # HealthSpring OTC: Sales Assistant and Creative Studio
 
-Both features read one file, `data/catalog/healthspring_2026.json`. It holds the 628 products and 24 benefit rules from the HealthSpring 2026 OTC booklet (`Y0036_26_1659429004_C`). Prices, item numbers and rules shown to members always come from that file, never from a language model.
+Both features take plan products from one file, `data/catalog/healthspring_2026.json`. It holds the 628 products and 24 benefit rules from the HealthSpring 2026 OTC booklet (`Y0036_26_1659429004_C`). Prices, item numbers and rules shown to members always come from that file, never from a language model.
 
-**Demo:** [safeotc-demo.mp4](safeotc-demo.mp4), about 8 minutes with narration and captions, covers the system design with block diagrams, eight agent patterns, security, a full demo, production readiness, and a short look at the roadmap and target numbers. [healthspring-demo.mp4](healthspring-demo.mp4), 2 minutes, shows the Sales Assistant and Creative Studio tabs. `scripts/record_demo.py` remakes the second one.
+**Demo:** [commerce-engine-demo.mp4](commerce-engine-demo.mp4), about 8 minutes, shows both working beside every other part. [safeotc-demo.mp4](safeotc-demo.mp4), about 8 minutes with narration and captions, covers the system design with block diagrams, eight agent patterns, security, a full demo, production readiness, and a short look at the roadmap and target numbers. [healthspring-demo.mp4](healthspring-demo.mp4), 2 minutes, shows the Sales Assistant and Creative Studio tabs. `scripts/record_demo.py` remakes the second one.
 
 ## Sales Assistant
 
@@ -15,6 +15,9 @@ Open the **Sales Assistant** tab and type a need, an item number or a question.
 - It warns about items marked `*` (Medicare Part B or D) and `‡` (needs a doctor's recommendation), and shows the order rules before `COMPLETE TRANSACTION`.
 - It does not give medical advice. Emergencies get 911, 988 and Poison Control numbers.
 - It masks card numbers, SSNs, emails and phone numbers before a message is stored or sent to a model.
+
+- When the catalog has nothing for a need, it points to checked supplements. The allowance does not cover them, and they never enter the cart.
+- It adds up vitamins and minerals across the cart, and answers questions about FDA supplement recalls from the saved list.
 
 **Completing produces an order list, not an order.** There is no connection to HealthSpring's ordering system. The member still places the order online, by phone or by mail.
 
@@ -41,6 +44,16 @@ The ZIP holds `catalog.html`, `catalog.pdf`, the other pieces, product photos, a
 AI copy that fails goes back with the list of problems, up to 3 times, then to a person. Approval stores a hash of the content. Publishing is refused if the copy, legal text or catalog changed afterwards.
 
 Edit the rules in `src/studio/compliance_rules.yaml` and the legal text in `src/studio/disclaimers.yaml`.
+
+### Supplement guide page
+
+Open **Supplement guide page** on the same tab, or run:
+
+```bash
+python -m src.studio.supplement_guide sleep --about "I take warfarin" --output guide.html
+```
+
+It makes one page for one health need, with NIH's words unchanged and products the finder has checked. A critic reads the finished page again and lists any problem. Every page is marked as a draft until a person reviews it.
 
 ### Before real members see it
 

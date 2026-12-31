@@ -2,7 +2,7 @@
 
 > **Credit:** this document and the call center app it describes are part of the starter code inherited for this project. See [CREDITS.md](../CREDITS.md).
 
-The shortest path from a fresh checkout to an analyzed call. If anything below disagrees with the top-level `README.md`, the README is the source of truth for production use; this document is the simplified developer onramp.
+The shortest path from a fresh checkout to an analyzed call. To run the SafeOTC shop, the publisher or the voice agent, see [Quick Start](../README.md#quick-start). If anything below disagrees with the top-level `README.md`, the README is the source of truth for production use; this document is the simplified developer onramp.
 
 ## Prerequisites
 
@@ -19,7 +19,7 @@ cd CommerceEngine
 python -m venv venv
 source venv/bin/activate            # Windows: venv\Scripts\activate
 
-pip install -e ".[dev]"
+pip install -e ".[dev,platform]"
 pre-commit install
 ```
 
@@ -47,7 +47,7 @@ OPENAI_API_KEY=sk-your_key_here
 WHISPER_MODEL_SIZE=tiny
 ```
 
-For the full list of variables see `README.md#configuration` or `.env.example`.
+For the full list of variables see [.env.example](../.env.example).
 
 ## Run the App
 
@@ -72,12 +72,13 @@ To see pipeline metrics and the audit trail, switch to the **Observability** tab
 ## Run the Tests
 
 ```bash
-make test                    # 109 unit + security tests, under 20 seconds
+make test                    # 626 unit and security tests, 2 to 3 minutes
 make test-integration        # full pipeline (needs an LLM key)
-make test-all                # everything
+make test-all                # all 686 tests
+make evals                   # the release gate: test cases, simulated days and graph questions
 ```
 
-The unit suite is the fast feedback loop. It does not touch any external API and finishes in under 20 seconds on a typical laptop.
+The unit suite is the fast feedback loop. It does not touch any external API.
 
 ## Format and Lint
 
@@ -88,7 +89,7 @@ make typecheck               # mypy strict on src/
 make secret-scan             # detect-secrets baseline scan
 ```
 
-These commands match the pre-commit hooks at `.pre-commit-config.yaml:1-21`. Running them locally before pushing avoids the surprise of a hook failure later.
+These commands match the pre-commit hooks at `.pre-commit-config.yaml`. Running them locally before pushing avoids the surprise of a hook failure later.
 
 ## Common Issues
 
@@ -104,5 +105,6 @@ These commands match the pre-commit hooks at `.pre-commit-config.yaml:1-21`. Run
 ## Next Steps
 
 - Read `docs/architecture.md` for the deep view of how the pipeline is wired.
+- Try the other tabs: Sales Assistant, Supplement Finder, Creative Studio and Simulated Day.
 - Read `CONTRIBUTING.md` for branch and PR conventions.
 - Read `SECURITY.md` if you plan to deploy the system to the public internet.

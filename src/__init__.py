@@ -1,4 +1,4 @@
-"""Call Center Intelligence System."""
+"""CommerceEngine: the staff app, and the code it shares with the SafeOTC platform."""
 
 import sys
 

@@ -22,7 +22,8 @@ What did you think would happen instead?
 
 - OS:
 - Python version (`python --version`):
-- Install method: native venv / Docker / HuggingFace Space
+- Part: SafeOTC / staff app / publisher / supplements / voice agent / call analysis
+- Install method: native venv / Docker
 - LLM provider: `openai` / `gemini` / `groq`
 - Whisper model size:
 

@@ -30,7 +30,7 @@ def build_app(config, workflow, engine, audit) -> gr.Blocks:
             "The staff app. Upload call recordings to "
             "generate transcripts, summaries, quality scores, and compliance reports. "
             f"Help members shop the {catalog.data.brand} {catalog.data.plan_year} OTC catalog, "
-            "and publish it from the Creative Studio."
+            "publish it from the Creative Studio, find supplements, and run a simulated day."
         )
 
         with gr.Tab("Analyze Call"):

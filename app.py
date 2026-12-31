@@ -1,4 +1,4 @@
-"""Call Center Intelligence System — application entrypoint."""
+"""CommerceEngine staff app: call analysis, sales, supplements, creative studio, simulated day."""
 
 # ruff: noqa: E402
 from __future__ import annotations

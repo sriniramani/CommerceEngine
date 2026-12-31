@@ -15,7 +15,7 @@ Ten short videos, about 19 minutes in all, one for each part of CommerceEngine. 
 | 9 | [Call analysis](09-call-analysis.mp4) | 1:42 | The LangGraph flow from recording to report, and the two guards that run before any language model. This part grew out of the inherited starter code |
 | 10 | [Evaluation and release](10-evaluation-and-release.mp4) | 1:53 | Traces, exact checks, the release gate, the test suite, and how a release reaches AWS |
 
-The videos use still images of real screens and real output, recorded in late December 2026. Members, orders, payments, approvals and hand-overs to a person are simulated, and so are competitor prices and barcodes. The live AWS site runs an older version, without the supplement and voice parts.
+The videos use still images of real screens and real output, recorded in late December 2026. Members, orders, payments, approvals and hand-overs to a person are simulated, and so are competitor prices and barcodes. Video 10 was made before the live AWS site gained the supplement features. The voice agent and the staff app are still not on that site.
 
 The evidence graph, the basket check and three more supplement tools were added after these were recorded. Videos 6 and 7 show the older set. The CommerceEngine demo below shows the new parts.
 

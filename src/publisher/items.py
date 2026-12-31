@@ -129,9 +129,7 @@ class Item:
 
     def missing(self, needs: list[str]) -> list[str]:
         """What is still needed, in plain words."""
-        return [
-            config()["needs"][n] for n in needs if getattr(self.seller, n) in (None, False)
-        ]
+        return [config()["needs"][n] for n in needs if getattr(self.seller, n) in (None, False)]
 
     def manifest(self) -> dict[str, Any]:
         p = self.product

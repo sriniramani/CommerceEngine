@@ -46,22 +46,14 @@ jobs:
           pip install -e ".[dev,platform]"
 
       - name: Ruff lint
-        # UP038 is ignored at the CI level because the pinned ruff==0.11.8 still
-        # enforces it while the rule was deprecated and later removed in newer
-        # ruff versions. Two pre-existing isinstance(...) calls in src/services/
-        # history.py and src/ui/tabs/history.py rely on the tuple form. This audit
-        # does not modify production source files, so the rule is ignored in CI
-        # rather than rewritten in code. Drop this flag if you bump ruff or
-        # remove the UP038 rule from pyproject.toml's [tool.ruff.lint] select.
-        run: ruff check --extend-ignore UP038 src/ tests/ agents/ safeotc/ evals/ mcp_server/ deploy/ app.py
+        # The same folders as CODE in the Makefile.
+        run: ruff check src/ tests/ agents/ safeotc/ evals/ mcp_server/ deploy/ scripts/ app.py
 
-      # Ruff format check intentionally omitted: three pre-existing source files
-      # have format-diffs against the pinned ruff version, and this audit does
-      # not modify production source files. Re-enable when those files are
-      # formatted (via `make format`) or when the format diffs are resolved.
+      - name: Ruff format check
+        run: ruff format --check src/ tests/ agents/ safeotc/ evals/ mcp_server/ deploy/ scripts/ app.py
 
       - name: Compile-check
-        run: python -m compileall -q app.py src/ agents/ safeotc/ evals/ mcp_server/
+        run: python -m compileall -q app.py src/ agents/ safeotc/ evals/ mcp_server/ deploy/ scripts/
 
       - name: Run unit and security tests
         run: python -m pytest tests/unit/ tests/security/ tests/integration/test_platform.py -v --tb=short

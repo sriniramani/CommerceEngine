@@ -75,8 +75,9 @@ class SellingPartnerApi:
         except (self._errors, KeyError, ValueError) as e:
             # The error's own text can hold the address or the login, so give only its kind.
             code = getattr(getattr(e, "response", None), "status_code", None)
-            raise AmazonError(f"Amazon didn't answer as expected ({code or type(e).__name__}).")\
-                from None
+            raise AmazonError(
+                f"Amazon didn't answer as expected ({code or type(e).__name__})."
+            ) from None
 
     def intel(self, asin: str) -> MarketIntel:
         uri = "/products/pricing/2022-05-01/items/competitiveSummary"

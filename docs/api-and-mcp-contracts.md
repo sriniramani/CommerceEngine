@@ -19,13 +19,20 @@ Send `Authorization: Bearer <token>` from `POST /api/session` unless noted. Erro
 | `POST /api/session/checkout` | Needs `COMPLETE TRANSACTION`, and `reviewed` from the last check. 409 if the order changed since |
 | `POST /api/supplements/find` | `question`, `about_me`. Supplements for a need, checked against the medicines, conditions and allergies already given |
 | `POST /api/supplements/graph` | The same fields. Walks the evidence graph and returns the answer, its path, held-back ingredients, studies and products |
-| `POST /api/session/chat`, `/feedback` | Question, rating |
+| `POST /api/supplements/together` | `skus` (1 to 20), `about_me`. Checks products together with the cart, medicines and allergies. No shop screen uses it yet |
+| `POST /api/session/chat`, `/api/session/feedback` | Question, rating |
 | `GET /api/session/trace` | Every decision, and exactly what the checks were given |
 | `GET /api/review`, `POST /api/review/{id}` | Clinicians. `X-Reviewer-Key` |
+| `POST /api/simulate/clinician` | Stands in for a clinician. 404 unless simulation is on |
 | `GET /api/studio`, `POST /api/studio/editions` | Creative studio. `X-Admin-Key` |
 | `POST /api/studio/kits` | Draft up to 20 items for every sales channel. `X-Admin-Key` |
 | `POST /api/studio/editions/{id}/decision` | Release a held catalog or kit, or send it back. Only a release returns `file`, a signed link |
-| `GET /api/admin/dashboard`, `/events` | Quality and log. `X-Admin-Key` |
+| `GET /files/{name}` | A finished file. Needs a signed link, which ends after 15 minutes |
+| `GET /api/admin/dashboard`, `/api/admin/events` | Quality and log. `X-Admin-Key` |
+| `GET /api/admin/evaluation` | Pass rates and runs waiting for a person. `X-Admin-Key` |
+| `GET`, `POST /api/admin/evaluation/{trace_id}` | Open one run (logged), or rule on it. `X-Admin-Key` |
+| `GET /api/admin/evaluation/tests` | Failures a person confirmed, as test cases. `X-Admin-Key` |
+| `GET /healthz` | Says the server is up. No session needed |
 
 Studio request:
 
@@ -57,4 +64,15 @@ python -m mcp_server.mcp_otc_server --stdio
 
 All are read-only. The server has no login, so keep it on a private network or behind your cloud's authentication.
 
-A second read-only server, `python -m src.supplements.mcp_server`, holds supplement labels. Its tools are listed in [Supplements](supplements.md#mcp-data-store).
+A second read-only server, `python -m src.supplements.mcp_server`, holds supplement labels, the evidence graph and the basket check. Its ten tools are listed in [Supplements](supplements.md#mcp-data-store). `python -m src.publisher.mcp_server` reads competitor facts and drafts listings. It has no tool that publishes.
+
+## Voice agent
+
+`python -m src.voice.server` listens on `http://127.0.0.1:8090`. It is a simulation and has no login.
+
+| Path | Purpose |
+|---|---|
+| `GET /` | The page with the microphone button |
+| `GET /tools` | The seven tools as JSON Schema |
+| `GET /healthz` | Says the server is up and whether the audit log is intact |
+| `WS /call` | One call: send WAV sound or `{"text": "..."}`, get sentences to speak. Only the same site may connect |

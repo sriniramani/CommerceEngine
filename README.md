@@ -58,20 +58,25 @@ Four rules hold it together:
 
 ```mermaid
 flowchart LR
-  U[Shoppers, staff,<br/>partner agents] --> API[Web service<br/>safeotc/]
-  API --> O[Orchestrator]
-  O --> C[11 safety checks<br/>agents/skills]
-  O --> A[Clinician approval]
-  API --> ST[Creative studio<br/>src/studio]
+  U[Shoppers, staff,<br/>partner agents] --> API[SafeOTC web service<br/>safeotc/]
+  T[Staff] --> APP[Staff app<br/>app.py]
+  K[Callers] --> V[Voice agent<br/>src/voice]
+  API --> C[Orchestrator and<br/>11 safety checks<br/>agents/skills]
   API --> P[Commerce publisher<br/>src/publisher]
-  ST --> R[Critic, then a person<br/>releases it]
-  P --> R
-  F[(Source facts<br/>data/catalog, data/safety)] --> C
-  F --> ST
-  F --> P
-  API --> L[(Decision log)]
-  API -.-> E[Agent evaluation<br/>evals/]
+  API --> ST[Creative studio<br/>src/studio]
+  API --> G[Supplement finder,<br/>evidence graph, basket check<br/>src/supplements]
+  APP --> ST
+  APP --> SA[Sales assistant<br/>src/sales]
+  APP --> G
+  V --> G
+  C --> F[(Source facts<br/>data/)]
+  P --> F
+  ST --> F
+  SA --> F
+  G --> F
 ```
+
+Risky orders wait for a clinician. Pages and listings go through a critic, then a person releases them. Every decision goes to the log, and `evals/` grades each agent run.
 
 It is built with Python, FastAPI, React, LangGraph and SQLite. See [docs/safeotc-architecture.md](docs/safeotc-architecture.md) for each part, the agents' limits and the deployment options.
 
@@ -109,7 +114,7 @@ python -m src.publisher.gallery                           # all 628 items, with 
 python -m src.voice.server      # http://127.0.0.1:8090
 ```
 
-**Sales assistant, supplement finder and creative studio on your computer:**
+**Staff app**, with the sales assistant, supplement finder, creative studio, simulated day and call analysis:
 
 ```bash
 cp .env.example .env    # add a language model key
@@ -129,17 +134,17 @@ Every setting is an environment variable. The main ones for SafeOTC:
 | `SAFEOTC_KMS` / `SAFEOTC_KMS_KEY` | `local` / unset | Where the encryption key is kept |
 | `SAFEOTC_PUBLIC_URL` | `http://127.0.0.1:8000` | Address used in links |
 
-The full list is in [safeotc/config.py](safeotc/config.py). Settings for `app.py`, including the language model (`LLM_PROVIDER` is `openai`, `gemini` or `groq`), are explained in [.env.example](.env.example). Deployment files for AWS, Google Cloud, Azure and Docker are in [deploy/](deploy/). Only the AWS server setup has been run live.
+The full list is in [SafeOTC architecture](docs/safeotc-architecture.md#settings). Settings for `app.py`, including the language model (`LLM_PROVIDER` is `openai`, `gemini` or `groq`), are explained in [.env.example](.env.example). Deployment files for AWS, Google Cloud, Azure and Docker are in [deploy/](deploy/). Only the AWS server setup has been run live.
 
 ## Tests
 
 ```bash
 pytest tests/ -v         # 686 unit, integration and security tests
-python -m evals run      # 26 agent test cases; a failure stops a release
+python -m evals run      # 26 agent cases, 3 simulated days, 35 graph questions; a failure stops a release
 ruff check .
 ```
 
-GitHub Actions runs the agent test cases and most of the tests on each push.
+GitHub Actions runs the release gate and most of the tests on each push, on Python 3.11 and 3.12.
 
 ## Call Analysis
 
@@ -158,13 +163,15 @@ CommerceEngine/
 │   ├── studio/     creative studio
 │   ├── publisher/  commerce publisher
 │   ├── sales/      sales assistant
-│   ├── supplements/ supplement finder and MCP data store
+│   ├── supplements/ finder, evidence graph, FDA updates and MCP data store
 │   ├── voice/      voice customer service agent
+│   ├── simulation/ the simulated day and its referee
+│   ├── products.py, basket.py   one product list and one basket check for every part
 │   └── ...         call analysis, shared security code and the app.py screens
 ├── evals/          agent evaluation: checks, judges, test cases
 ├── prompts/        prompts for the voice agent and its test calls
 ├── mcp_server/     read-only tools for other agents
-├── data/           catalog, safety rules and samples
+├── data/           catalog, safety rules, supplements, simulated members and samples
 ├── deploy/         AWS, Google Cloud, Azure and Docker files
 ├── tests/          unit, integration and security tests
 └── docs/           guides, design documents and videos
@@ -176,9 +183,11 @@ CommerceEngine/
 |---|---|
 | [Project guide](docs/project-guide.pdf) | Requirements, current scope, roadmap and evaluation criteria |
 | [SafeOTC architecture](docs/safeotc-architecture.md) | Parts, agents and their limits, decisions people make |
-| [HealthSpring tools](docs/healthspring.md) | Sales assistant, creative studio, loading another catalog |
+| [HealthSpring tools](docs/healthspring.md) | Sales assistant, creative studio, supplement guide page, loading another catalog |
+| [Call analysis architecture](docs/architecture.md) | How a recorded call becomes a score and a report |
 | [Commerce publisher](docs/commerce-publisher.md) | Steps, output, mock barcodes, sending to Amazon |
-| [Supplements](docs/supplements.md) | Inventory, finder, MCP data store, sources and gaps |
+| [Supplements](docs/supplements.md) | Inventory, finder, evidence graph, basket check, FDA updates, MCP data store, sources and gaps |
+| [Simulated day](docs/simulated-day.md) | A day of made-up shoppers, the referee, and what each part gained |
 | [Voice agent](docs/voice-agent.md) | How it works, test results, work needed before real use |
 | [Agent evaluation](docs/evaluation.md) | Traces, checks, judges and the release gate |
 | [Security and compliance](docs/security-and-compliance.md) | Controls, known limits, work needed before real use |
@@ -197,7 +206,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Branch from `main`, run the tests and `r
 
 ## Credits
 
-The call analysis code, its tests and samples, and the original documents are **starter code inherited by this project**. SafeOTC, the catalog tools, the creative studio, the publisher and agent evaluation were added on top. [CREDITS.md](CREDITS.md) lists which files came from where.
+The call analysis code, its tests and samples, and the original documents are **starter code inherited by this project**. SafeOTC, the catalog tools, the creative studio, the publisher, supplements, the voice agent, the simulated day and agent evaluation were added on top. [CREDITS.md](CREDITS.md) lists which files came from where.
 
 ## License
 

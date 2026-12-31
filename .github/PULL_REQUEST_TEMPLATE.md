@@ -11,6 +11,7 @@ One or two sentences describing what this PR does and why.
 
 - [ ] `make test` passes.
 - [ ] `make lint` is clean.
+- [ ] `make evals` passes.
 - [ ] `make typecheck` is clean (or unchanged from `main`).
 - [ ] New code is covered by tests, or covered by a follow-up issue.
 
