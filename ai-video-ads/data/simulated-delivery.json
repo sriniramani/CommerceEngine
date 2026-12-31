@@ -1,0 +1,7 @@
+{
+  "note": "Made-up results for one day. No ad ran and no money was spent.",
+  "meta": { "impressions": 9800, "completions": 2254, "spend_cents": 11760, "attributed_revenue_cents": 39984 },
+  "ctv_roku": { "impressions": 5400, "completions": 5130, "spend_cents": 16200, "attributed_revenue_cents": 34020 },
+  "ctv_firetv": { "impressions": 4100, "completions": 3813, "spend_cents": 12710, "attributed_revenue_cents": 11439 },
+  "ctv_samsung": { "impressions": 1000, "completions": 940, "spend_cents": 3100, "attributed_revenue_cents": 7750 }
+}

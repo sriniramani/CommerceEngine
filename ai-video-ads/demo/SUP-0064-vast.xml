@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VAST version="4.2" xmlns="http://www.iab.com/VAST">
+  <Ad id="0bc6ca48-79ed-4c9c-b8e0-75fbf6a6ba7e">
+    <InLine>
+      <AdSystem version="1.0">CommerceEngine Video Ads</AdSystem>
+      <Error><![CDATA[http://127.0.0.1:3000/v1/track/error?camp=96b62fc5-3fb2-4d6c-aff9-d394f4ce9a8c&creative=0bc6ca48-79ed-4c9c-b8e0-75fbf6a6ba7e]]></Error>
+      <Impression id="commerceengine"><![CDATA[http://127.0.0.1:3000/v1/track/impression?camp=96b62fc5-3fb2-4d6c-aff9-d394f4ce9a8c&creative=0bc6ca48-79ed-4c9c-b8e0-75fbf6a6ba7e]]></Impression>
+      <AdServingId>96b62fc5-3fb2-4d6c-aff9-d394f4ce9a8c.0bc6ca48-79ed-4c9c-b8e0-75fbf6a6ba7e</AdServingId>
+      <AdTitle>Magnesium Glycinate 400 mg - ctv_roku</AdTitle>
+      <Advertiser>CommerceEngine</Advertiser>
+      <Creatives>
+        <Creative id="0bc6ca48-79ed-4c9c-b8e0-75fbf6a6ba7e" sequence="1">
+          <Linear>
+            <TrackingEvents>
+              <Tracking event="start"><![CDATA[http://127.0.0.1:3000/v1/track/start?camp=96b62fc5-3fb2-4d6c-aff9-d394f4ce9a8c&creative=0bc6ca48-79ed-4c9c-b8e0-75fbf6a6ba7e]]></Tracking>
+              <Tracking event="firstQuartile"><![CDATA[http://127.0.0.1:3000/v1/track/firstQuartile?camp=96b62fc5-3fb2-4d6c-aff9-d394f4ce9a8c&creative=0bc6ca48-79ed-4c9c-b8e0-75fbf6a6ba7e]]></Tracking>
+              <Tracking event="midpoint"><![CDATA[http://127.0.0.1:3000/v1/track/midpoint?camp=96b62fc5-3fb2-4d6c-aff9-d394f4ce9a8c&creative=0bc6ca48-79ed-4c9c-b8e0-75fbf6a6ba7e]]></Tracking>
+              <Tracking event="thirdQuartile"><![CDATA[http://127.0.0.1:3000/v1/track/thirdQuartile?camp=96b62fc5-3fb2-4d6c-aff9-d394f4ce9a8c&creative=0bc6ca48-79ed-4c9c-b8e0-75fbf6a6ba7e]]></Tracking>
+              <Tracking event="complete"><![CDATA[http://127.0.0.1:3000/v1/track/complete?camp=96b62fc5-3fb2-4d6c-aff9-d394f4ce9a8c&creative=0bc6ca48-79ed-4c9c-b8e0-75fbf6a6ba7e]]></Tracking>
+              <Tracking event="mute"><![CDATA[http://127.0.0.1:3000/v1/track/mute?camp=96b62fc5-3fb2-4d6c-aff9-d394f4ce9a8c&creative=0bc6ca48-79ed-4c9c-b8e0-75fbf6a6ba7e]]></Tracking>
+              <Tracking event="unmute"><![CDATA[http://127.0.0.1:3000/v1/track/unmute?camp=96b62fc5-3fb2-4d6c-aff9-d394f4ce9a8c&creative=0bc6ca48-79ed-4c9c-b8e0-75fbf6a6ba7e]]></Tracking>
+              <Tracking event="pause"><![CDATA[http://127.0.0.1:3000/v1/track/pause?camp=96b62fc5-3fb2-4d6c-aff9-d394f4ce9a8c&creative=0bc6ca48-79ed-4c9c-b8e0-75fbf6a6ba7e]]></Tracking>
+              <Tracking event="resume"><![CDATA[http://127.0.0.1:3000/v1/track/resume?camp=96b62fc5-3fb2-4d6c-aff9-d394f4ce9a8c&creative=0bc6ca48-79ed-4c9c-b8e0-75fbf6a6ba7e]]></Tracking>
+            </TrackingEvents>
+            <Duration>00:00:30</Duration>
+            <MediaFiles>
+              <MediaFile delivery="progressive" type="video/mp4" codec="avc1" bitrate="2061" width="1920" height="1080" scalable="true" maintainAspectRatio="true"><![CDATA[http://127.0.0.1:3000/media/SUP-0064-16x9-871a2a39d71f088e.mp4]]></MediaFile>
+            </MediaFiles>
+            <VideoClicks>
+              <ClickTracking><![CDATA[http://127.0.0.1:3000/v1/track/click?camp=96b62fc5-3fb2-4d6c-aff9-d394f4ce9a8c&creative=0bc6ca48-79ed-4c9c-b8e0-75fbf6a6ba7e]]></ClickTracking>
+              <ClickThrough><![CDATA[https://www.doublewoodsupplements.com/products/magnesium-glycinate]]></ClickThrough>
+            </VideoClicks>
+          </Linear>
+          <UniversalAdId idRegistry="commerceengine">0bc6ca48-79ed-4c9c-b8e0-75fbf6a6ba7e</UniversalAdId>
+        </Creative>
+      </Creatives>
+    </InLine>
+  </Ad>
+</VAST>

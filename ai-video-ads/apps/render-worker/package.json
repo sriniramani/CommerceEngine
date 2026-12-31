@@ -1,0 +1,17 @@
+{
+  "name": "@ads/render-worker",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    "./*": "./src/*"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.553",
+    "@remotion/renderer": "^4.0.553",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.553"
+  }
+}

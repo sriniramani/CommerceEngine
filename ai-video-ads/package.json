@@ -1,0 +1,30 @@
+{
+  "name": "ai-video-ads",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "demo": "npm run build && node apps/orchestrator-api/src/demo.ts",
+    "start": "npm run build && node apps/orchestrator-api/src/server.ts",
+    "build": "vite build apps/web",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "libxml2-wasm": "^0.7.2",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

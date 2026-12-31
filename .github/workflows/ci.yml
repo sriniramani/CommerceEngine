@@ -93,6 +93,36 @@ jobs:
           path: evaluation.json
           if-no-files-found: ignore
 
+  video-ads:
+    name: Video ads (types, tests, page)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ai-video-ads
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: ai-video-ads/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Check types
+        run: npm run typecheck
+
+      - name: Run the tests
+        run: npm test
+
+      - name: Build the page
+        run: npm run build
+
   security-audit:
     name: Dependency security audit
     runs-on: ubuntu-latest

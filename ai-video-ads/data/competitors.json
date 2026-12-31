@@ -1,0 +1,26 @@
+{
+  "magnesium": [
+    {
+      "source_platform": "meta_ad_lib",
+      "competitor_name": "Rivalo (made up)",
+      "video_url": "https://example.com/simulated/rivalo-magnesium-1",
+      "transcript": "Magnesium. 500 mg in every serving. The strong one. Why settle for less? Order yours today.",
+      "hook_summary": "One big number and nothing else: 500 mg in every serving",
+      "cta_text": "Order yours today",
+      "duration_seconds": 24,
+      "performance_score": 7.8,
+      "simulated": true
+    },
+    {
+      "source_platform": "youtube_shorts",
+      "competitor_name": "Fernway (made up)",
+      "video_url": "https://example.com/simulated/fernway-magnesium-1",
+      "transcript": "Hey guys, this is the magnesium I take. It is magnesium glycinate and I love it. Link below.",
+      "hook_summary": "A greeting, then a personal recommendation",
+      "cta_text": "Link below",
+      "duration_seconds": 19,
+      "performance_score": 5.1,
+      "simulated": true
+    }
+  ]
+}

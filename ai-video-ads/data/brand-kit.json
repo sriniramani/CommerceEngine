@@ -1,0 +1,10 @@
+{
+  "brandName": "CommerceEngine",
+  "primaryColor": "#1F4A33",
+  "secondaryColor": "#A9DDA0",
+  "accentColor": "#C2491D",
+  "backgroundColor": "#FBE9D6",
+  "fontFamily": "Inter",
+  "logoUrl": "logo.svg",
+  "fdaDisclaimer": "*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease."
+}

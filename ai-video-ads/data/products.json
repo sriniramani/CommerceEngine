@@ -1,0 +1,37 @@
+[
+  {
+    "sku": "SUP-0064",
+    "brand": "Double Wood Supplements",
+    "name": "Magnesium Glycinate 400 mg",
+    "category": "magnesium",
+    "size": "180 veggie capsules",
+    "capsules": 180,
+    "priceCents": 1995,
+    "priceDate": "2026-12-30",
+    "productUrl": "https://www.doublewoodsupplements.com/products/magnesium-glycinate",
+    "imageFile": "SUP-0064.png",
+    "ingredient": { "nutrient": "Magnesium", "form": "Magnesium glycinate", "formMg": 400, "nutrientMg": 60 },
+    "labelMark": "NSF Contents Certified",
+    "labelWarning": "Ask your doctor before use. Do not use if you are pregnant, nursing or under 18.",
+    "approvedClaims": [
+      { "id": "nerve-muscle", "text": "helps to maintain normal nerve and muscle function", "evidenceId": "medlineplus" },
+      { "id": "immune", "text": "supports a healthy immune system", "evidenceId": "medlineplus" },
+      { "id": "bones", "text": "helps bones remain strong", "evidenceId": "medlineplus" }
+    ],
+    "evidence": [
+      {
+        "id": "label",
+        "label": "Product label, NIH label database no. 315678",
+        "quote": "Serving size 1 capsule. Magnesium 60 mg. Magnesium Glycinate 400 mg.",
+        "url": "https://dsld.od.nih.gov/label/315678"
+      },
+      {
+        "id": "medlineplus",
+        "label": "MedlinePlus, US National Library of Medicine (NIH)",
+        "quote": "It helps to maintain normal nerve and muscle function, supports a healthy immune system, keeps the heartbeat steady, and helps bones remain strong.",
+        "url": "https://medlineplus.gov/ency/article/002423.htm"
+      }
+    ],
+    "coaUrl": null
+  }
+]
