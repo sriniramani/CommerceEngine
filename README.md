@@ -11,6 +11,7 @@ The demonstration catalog is the HealthSpring 2026 over-the-counter (OTC) bookle
 **This is a demonstration.** Payments, clinician approvals, competitor prices and barcodes are simulated and marked as such. It is not connected to HealthSpring's ordering system and does not give medical advice.
 
 - **Start here:** [end-to-end demo](docs/end-to-end-demo.mp4), under 3 minutes: five SKUs go through every module, from stock list to checkout
+- **For brand owners and investors:** [overview video](docs/investor-demo.mp4), under 8 minutes: the problem, how it is built, RAG and Graph RAG, the workflow, the commercial target and the roadmap
 - **Watch:** [CommerceEngine demo](docs/commerce-engine-demo.mp4), about 8 minutes: the problem, the design, every module working, and how RAG and Graph RAG find an answer
 - **Watch:** [SafeOTC demo](docs/safeotc-demo.mp4), about 8 minutes: requirements, security, deployment and roadmap in more depth
 - **Watch:** [agentic AI deep dive](docs/agentic-ai-deep-dive.mp4), 13 minutes: every agent, the design choices, trade-offs, weak spots and next steps
