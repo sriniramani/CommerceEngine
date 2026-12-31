@@ -19,6 +19,8 @@ The videos use still images of real screens and real output, recorded in late De
 
 The evidence graph, the basket check and three more supplement tools were added after these were recorded. Videos 6 and 7 show the older set. The CommerceEngine demo below shows the new parts.
 
+**For engineers:** the newer [engineering series](engineering/README.md) has fourteen videos on design, code, RAG settings, trade-offs, alternatives and the roadmap.
+
 ## Longer videos and earlier demos
 
 | Video | Length | What it shows |

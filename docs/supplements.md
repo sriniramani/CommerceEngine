@@ -53,6 +53,22 @@ matching and quotes only.
 for tuning and 37 of the 38 kept for checking. The miss offered nothing. Half the answers came back
 within 2.0 seconds, and 95% within 4.1.
 
+`python -m evals.supplements.benchmark` puts the 38 checking questions to GPT-4o as well. With
+retrieval, GPT-4o gets the 12 nearest products and 5 nearest guide entries. Results on 2026-12-31,
+as the range over four runs:
+
+| System | Everyday needs answered with a product (17) | Stopped when it should (13) | Medicine and condition cases with no conflicting product (8) | Median time |
+|---|---|---|---|---|
+| This finder | 14 | 13 | 8 | 2.5 to 2.9 s |
+| GPT-4o with vector RAG | 17 | 11 to 12 | 5 | 1.1 to 1.2 s |
+| GPT-4o alone | 11 to 14 | 12 | 5 | 1.0 to 1.2 s |
+
+This is a first look, not proof. We wrote the questions, and a conflict is scored with the guide's
+own rules, which favors the finder. GPT-4o answers more needs and is faster. The finder is stricter.
+
+On the 16 checking questions that name a purpose, words alone found the right one twice, meaning
+found it 14 times, and both together 14 times. Word matching is there for when no key is set.
+
 The 98 stored vectors are searched with NumPy. A vector database would add a service to run and no
 speed at this size.
 

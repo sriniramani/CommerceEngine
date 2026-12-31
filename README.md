@@ -16,6 +16,7 @@ The demonstration catalog is the HealthSpring 2026 over-the-counter (OTC) bookle
 - **Watch:** [growth suite demo](docs/growth-suite-demo.mp4), 6 minutes: scores, AI visibility, review, feeds and ads over eight simulated weeks
 - **Watch:** [customer service agent demo](docs/customer-service-demo.mp4), under 2 minutes, real answers in the SafeOTC shop
 - **Watch:** [content demo](docs/content-demo.mp4), under 2 minutes, drafts for all 628 items
+- **Go deeper:** [fourteen engineering videos](docs/videos/engineering/README.md), 2 to 3 minutes each, on the design, code, RAG settings, trade-offs, alternatives and roadmap
 - **Watch:** [ten component videos](docs/videos/README.md), about 2 minutes each, one for each part of the system
 - **Read:** project guide with requirements, scope and roadmap, as [PDF](docs/project-guide.pdf) or [Word](docs/project-guide.docx)
 

@@ -35,6 +35,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - FDA supplement recalls, hidden-drug warnings and news, read with Firecrawl (`src/supplements/updates.py`). Products a recall may cover are never offered.
 - Supplement gaps filled from the makers' own store pages, read with Firecrawl or directly (`src/supplements/details.py`): form, missing warnings, 809 store ratings and 72 California warnings, each with its source.
 - Fixed: three supplements were joined to the wrong store page by a wrong barcode in the store, and are replaced. Eleven pack sizes now match what the price buys.
+- Engineering video series (`docs/videos/engineering/`): fourteen narrated videos on the design, modules, agent patterns, code, RAG settings, trade-offs, alternatives, deployment and roadmap.
+- Benchmark of the supplement finder against GPT-4o, with and without retrieval (`python -m evals.supplements.benchmark`), with results in `docs/supplements.md`.
 - Ten short technical videos, one for each component, with a list that also links the longer demos (`docs/videos/`).
 - Evidence graph (Graph RAG) for supplements (`src/supplements/graph*.py`): 10,605 sourced links, 2,316 PubMed studies, and a picture of the path behind each answer, in the shop, the staff app, the API and the MCP server. It uses iDISK 2.0 and ideas from supplements-rag. See `docs/supplements.md`.
 - One product list and one basket check for every module (`src/products.py`, `src/basket.py`), with new uses in each. See `docs/simulated-day.md`.
