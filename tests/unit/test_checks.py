@@ -58,6 +58,14 @@ def test_nsaid_with_blood_thinner():
     assert result.verdict == "NEEDS_CLINICIAN"
 
 
+@pytest.mark.parametrize("item", ["2224", "2360", "2361", "2363", "1879"])
+def test_every_melatonin_item_needs_a_clinician_with_a_blood_thinner(item):
+    cart = {item: 1, "1344": 1}
+    result = run("nsaid-stacking-check", cart=cart, unrecognized_medications=["warfarin"])
+    assert (result.verdict, result.items) == ("NEEDS_CLINICIAN", [item])
+    assert run("nsaid-stacking-check", cart=cart).verdict == "PASS"
+
+
 @pytest.mark.parametrize(
     ("item", "status", "hours"),
     [

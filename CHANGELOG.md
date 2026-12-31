@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Growth suite (`brand-ai-growth-suite/`): scores the ten best sellers against the leading page for search, answer engines and AI citations, drafts content for six channels, product feeds, and OpenAI, Meta and Google ads, and has a separate model judge every draft. A person approves in a Next.js dashboard before anything is exported or sent. Campaigns are always created paused. The dashboard charts scores over time, `python -m shared.story` fills it with eight simulated weeks, and a video shows every part (`docs/growth-suite-demo.mp4`).
 - Brand guidelines from a website as JSON (`python -m src.publisher.brand`), with an image prompt template and `compile_image_prompt`. The publisher now uses the colors and fonts of healthspring.com on its product pages.
 - Simulated competitors, prices and seller facts for commerce publisher demos (`--demo`), always marked.
+- Video that takes five SKUs through every module, from stock list to checkout (`docs/end-to-end-demo.mp4`).
 - Video of the customer service agent answering in the SafeOTC shop (`docs/customer-service-demo.mp4`).
 - Technical video on the agentic AI design, its trade-offs and possible improvements (`docs/agentic-ai-deep-dive.mp4`).
 - Content demo (`python -m src.publisher.gallery`): drafts for every catalog item, with a page to browse and present them, and a short video (`docs/content-demo.mp4`).
@@ -57,6 +58,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Someone who takes a blood thinner now needs a clinician's agreement for products with melatonin, as NIH advises. Before, the shop could suggest a melatonin tablet first (`src/safety/guard.py`).
 - The Docker image for the staff app now includes `data/voice`. Without it, the Simulated Day tab failed.
 - The supplement finder tab loads on Python 3.11 again.
 - A question about one medicine, such as blood thinners, no longer adds the person's other medicines to the answer.

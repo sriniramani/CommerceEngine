@@ -127,11 +127,22 @@ def nsaids(
     registry: Registry,
     asking_about: Sequence[str] = (),
 ) -> CheckResult:
-    """More than one NSAID, by mouth or on the skin, and conditions that need extra care."""
+    """More than one NSAID, by mouth or on the skin, and conditions that need extra care.
+
+    Melatonin is here too, because NIH also warns people who take a blood thinner about it.
+    """
     medications = profile.medications or []
     sources = _sources(cart, medications, registry, asking_about)
     names = sorted(n for n in sources if "nsaid" in registry.ingredients[n].classes)
     result = CheckResult(ingredients=names)
+    thinner = any(registry.is_blood_thinner(m) for m in profile.unrecognized_medications)
+    if thinner and "melatonin" in sources:
+        result.ingredients = [*names, "melatonin"]
+        result.conflict_keys.append("melatonin-bleeding")
+        result.findings.append(
+            "You mentioned a blood thinner. NIH says people who take one need medical supervision "
+            "to use melatonin, so a clinician must agree first."
+        )
     if len(names) > 1:
         result.conflict_keys.append(f"nsaid:{'+'.join(names)}")
         result.findings.append(
@@ -140,7 +151,7 @@ def nsaids(
         )
     if names:
         bleeding = [c for c in profile.conditions if c == "bleeding disorder"]
-        if any(registry.is_blood_thinner(m) for m in profile.unrecognized_medications):
+        if thinner:
             bleeding.append("a blood thinner")
         if bleeding:
             result.conflict_keys.append(f"nsaid-bleeding:{'+'.join(names)}")

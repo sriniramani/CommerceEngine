@@ -135,10 +135,10 @@ def nsaids(
         conditions=conditions,
     )
     registry = _registry()
-    result = _from_check(guard.nsaids(cart, profile, registry), "NEEDS_CLINICIAN", cart)
-    result.items = [
-        n for n in cart if any("nsaid" in i.classes for i in registry.contents(n).ingredients)
-    ]
+    check = guard.nsaids(cart, profile, registry)
+    result = _from_check(check, "NEEDS_CLINICIAN", cart)
+    flagged = set(check.ingredients)
+    result.items = [n for n in cart if flagged & set(registry.contents(n).names)]
     return result
 
 

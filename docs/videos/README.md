@@ -25,7 +25,8 @@ The evidence graph, the basket check and three more supplement tools were added 
 
 | Video | Length | What it shows |
 |---|---|---|
-| [CommerceEngine demo](../commerce-engine-demo.mp4) | 7:47 | Start here. The problem, the software, the design, and every module working, with a close look at RAG and Graph RAG |
+| [End-to-end demo](../end-to-end-demo.mp4) | 2:34 | Start here. Five SKUs and one made-up shopper go through every module, from stock list to checkout |
+| [CommerceEngine demo](../commerce-engine-demo.mp4) | 7:47 | The problem, the software, the design, and every module working, with a close look at RAG and Graph RAG |
 | [SafeOTC demo](../safeotc-demo.mp4) | 8:15 | The whole system: requirements, design, security, evaluation, deployment and roadmap |
 | [Agentic AI deep dive](../agentic-ai-deep-dive.mp4) | 13:03 | Every agent, the design choices, trade-offs, weak spots and next steps |
 | [Customer service agent](../customer-service-demo.mp4) | 1:54 | Real answers in the SafeOTC shop |
