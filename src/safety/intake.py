@@ -224,3 +224,12 @@ def apply(profile: MemberProfile, update: ProfileUpdate) -> None:
         profile.plan = update.plan
     if update.used_before:
         profile.used_before = merge(profile.used_before, update.used_before)
+
+
+def describe(profile: MemberProfile) -> str:
+    """The profile as plain sentences, for the supplement checks. No name or number is in it."""
+    known = [*(profile.medications or []), *profile.unrecognized_medications]
+    allergic = [*(profile.allergies or []), *profile.allergy_classes]
+    said = [f"I take {', '.join(known)}"] if known else []
+    said += [f"I am allergic to {', '.join(allergic)}"] if allergic else []
+    return ". ".join([*said, *(f"I have {c}" for c in profile.conditions)])

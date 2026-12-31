@@ -94,7 +94,9 @@ PANEL = re.compile(
     r"sugars?|dietary fiber$|soluble fiber$|insoluble|includes |protein$|sugar alcohol|fat$)",
     re.I,
 )
-CHILDREN = re.compile(r"\b(kids?|child(?:ren)?'?s?|infants?|baby|toddlers?|teens?|junior)\b", re.I)
+CHILDREN = re.compile(
+    r"\b(kids?|child(?:ren)?'?s?|infants?|baby|toddlers?|teens?|junior|\w+kidz)\b", re.I
+)
 DIET = re.compile(
     r"\b(vegan|vegetarian|gluten[- ]free|non[- ]gmo|dairy[- ]free|soy[- ]free|sugar[- ]free|"
     r"kosher|halal|usda organic|certified organic|nsf[^.;,]{0,30}|usp verified)\b",
@@ -250,10 +252,44 @@ def candidates(work: Path) -> list[dict[str, Any]]:
                             "store": store, "best": p["id"] in best, "code": digits(code),
                             "price": int(price), "in_stock": bool(available), "variant": title,
                             "handle": p["handle"], "image": p["images"][0]["src"].split("?")[0],
+                            "title": f"{p['title']} | {title}",
                             "read": date.fromtimestamp(codes.stat().st_mtime).isoformat(),
                         }
                     )  # fmt: skip
     return out
+
+
+_PLAIN_WORDS = set(
+    "capsule capsules tablet tablets softgels powder gummies gummy liquid unflavored organic "
+    "extract support supplement complex formula flavor high absorption natural strength with plus "
+    "vitamin adult chewables mcg".split()
+)
+
+
+def same_item(name: str, brand: str, page: str) -> bool:
+    """Whether a store's title can be the labelled product. Stores do list wrong barcodes."""
+    if re.search(r"\bAM ?/ ?PM\b", page) and not re.search(r"\bPM\b", name):
+        return False  # a kit, but the label covers half of it
+    words = set(re.findall(r"[a-z]{3,}|[a-z]{1,2}\d+", name.lower().replace("-", "")))
+    words -= _PLAIN_WORDS | set(re.findall(r"[a-z]{3,}", brand.lower()))
+    page = page.lower()
+    on_page = re.findall(r"[a-z0-9]+", f"{page} {page.replace('-', '')}")
+    joined = "".join(on_page)
+    return not words or any(
+        any(p.startswith(w[:5]) for p in on_page) or (len(w) > 5 and w in joined) for w in words
+    )
+
+
+def pack_size(size: str, page: str) -> str:
+    """The label's size, corrected to what the store's price buys.
+
+    A two-pack carries the barcode of one bottle, and a barcode can outlive a change of count.
+    """
+    now = re.search(r"\| .*?\b(\d{2,3}) ?(?:ct|count|tablets|capsules|softgels)\b", page, re.I)
+    if now and re.match(r"\d+ (?!ounce|gram|pound|milli|fl)", size, re.I):
+        size = re.sub(r"^\d+", now[1], size)
+    packs = re.search(r"\b(\d)-?pack\b", page, re.I)
+    return f"{packs[1]} packs of {size}" if packs and int(packs[1]) > 1 else size
 
 
 def choose(found: list[Supplement], size: int) -> list[Supplement]:
@@ -330,6 +366,9 @@ def build(work: Path, size: int, amazon: Path | None = None) -> Inventory:
         if not names or LEFT_OUT.search(everything) or concerns(everything) or key in seen:
             left_out["repeat, no ingredients, or excluded for safety"] += 1
             continue
+        if not same_item(label["Product Name"], label["Brand Name"], f"{o['title']} {o['handle']}"):
+            left_out["the store's page is for another product"] += 1
+            continue
         seen.add(key)
         said = [s for v in statements.values() for s in v]
         marks = {clean(m.group()).lower() for s in said for m in DIET.finditer(s)}
@@ -339,7 +378,7 @@ def build(work: Path, size: int, amazon: Path | None = None) -> Inventory:
                 name=clean(label["Product Name"]),
                 brand=clean(label["Brand Name"]),
                 form=form(label["Supplement Form [LanguaL]"]),
-                size=count(label["Net Contents"]),
+                size=pack_size(count(label["Net Contents"]), o["title"]),
                 price_cents=o["price"],
                 price_date=o["read"],
                 in_stock=o["in_stock"],
@@ -358,7 +397,9 @@ def build(work: Path, size: int, amazon: Path | None = None) -> Inventory:
                 label_claims=allowed_claims(said),
                 label_marks=sorted(marks),
                 guide=guide_keys(names, guide),
-                for_children=bool(CHILDREN.search(label["Product Name"])),
+                for_children=bool(
+                    CHILDREN.search(f"{label['Brand Name']} {label['Product Name']}")
+                ),
             )
         )
     picked = choose(found, size)

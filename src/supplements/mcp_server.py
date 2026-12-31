@@ -14,10 +14,16 @@ from typing import Any
 
 from mcp.server.fastmcp import FastMCP
 
+from src import basket
+from src.products import get_products
 from src.publisher import amazon
 from src.supplements import finder
+from src.supplements.graph import get_graph
+from src.supplements.graph_rag import ask
 from src.supplements.label_store import LabelStore, StoreMissingError
+from src.supplements.market import get_market
 from src.supplements.models import get_guide, get_inventory
+from src.supplements.updates import get_updates
 
 mcp = FastMCP("SupplementDataStore")
 
@@ -30,6 +36,7 @@ def store_status() -> dict[str, Any]:
         "inventory_items": len(inventory.products),
         "inventory_built": inventory.built,
         "ingredients_in_nih_guide": len(get_guide().ingredients),
+        "graph": get_graph().size(),
     }
     try:
         found["label_store"] = LabelStore().about()
@@ -72,7 +79,15 @@ def get_supplement(label_id: str = "", barcode: str = "") -> dict[str, Any]:
     codes = {r["barcode"] for r in rows if r["barcode"]}
     offers = [
         {"sku": p.sku, "price": p.price, "price_date": p.price_date, "in_stock": p.in_stock,
-         "image_url": p.image_url, "product_url": p.product_url, "asin": p.asin}
+         "image_url": p.image_url, "product_url": p.product_url, "asin": p.asin,
+         "description": p.description, "rating": p.rating, "reviews": p.reviews,
+         "california_warning": p.store_warning, "filled_from": p.filled,
+         "printed_by_neither_source": p.not_stated,
+         "seen_at_other_stores": [
+             s.model_dump(exclude={"sku"}) | {"read_on": get_market().read_on}
+             for s in get_market().seen(p.sku)],
+         "unconfirmed_facts": [
+             f.model_dump(exclude={"sku"}) for f in get_market().unconfirmed(p.sku)]}
         for p in get_inventory().products if p.barcode in codes
     ]  # fmt: skip
     return {"labels": rows, "offers": offers}
@@ -111,6 +126,63 @@ def match_supplements_to_need(need: str, about_person: str = "") -> dict[str, An
     Put those in about_person. The answer may refer the person to a pharmacist instead.
     """
     return finder.find(need, about_person, use_model=False).model_dump()
+
+
+@mcp.tool()
+def ask_supplement_graph(question: str, about_person: str = "") -> dict[str, Any]:
+    """Answer from the graph of ingredients, needs, medicines, side effects and studies.
+
+    For questions that need more than one step, such as "what interacts with blood thinners",
+    "help for sleep that won't upset my stomach" or "is turmeric effective for joints". The reply
+    holds the links walked (nodes, edges), quoted studies, and what was held back and why.
+    """
+    return ask(question, about_person).model_dump()
+
+
+@mcp.tool()
+def check_together(skus: list[str], about_person: str = "") -> dict[str, Any]:
+    """Check up to 20 products as one basket: daily limits added up, the same herb twice, and
+    warnings next to medicines. Takes SUP- numbers and HealthSpring catalog item numbers.
+
+    "ok" means only that these rules found nothing. It is not a safety promise.
+    """
+    if not 1 <= len(skus) <= 20:
+        return {"error": "Give 1 to 20 product numbers."}
+    try:
+        return basket.check(skus, about_person).model_dump()
+    except KeyError as e:
+        return {"error": f"Not in our lists: {e.args[0]}"}
+
+
+@mcp.tool()
+def find_cheaper_match(sku: str) -> dict[str, Any]:
+    """Products with the same single ingredient in about the same amount (within a quarter) that
+    cost less per serving."""
+    products = get_products()
+    if (this := products.get(sku)) is None:
+        return {"error": "Not in our lists."}
+    keys = {"sku", "name", "size", "contains", "price_cents"}
+    rows = [this, *products.cheaper(sku)]
+    shown = [{**p.model_dump(include=keys), "price_per_serving": p.per_serving} for p in rows]
+    return {"product": shown[0], "cheaper": shown[1:]}
+
+
+@mcp.tool()
+def get_fda_updates(query: str = "", limit: int = 20) -> dict[str, Any]:
+    """The newest FDA supplement recalls, hidden-drug warnings and news, as of ``read_on``.
+
+    Give a product, brand or ingredient to search. No match does not mean a product is safe.
+    """
+    updates = get_updates()
+    if updates is None:
+        return {"error": "Not collected yet. Run python -m src.supplements.updates."}
+    words, limit = query.lower().split(), max(1, min(limit, 100))
+    found: dict[str, Any] = {"read_on": updates.read_on}
+    for kind in ("recalls", "warnings", "news"):
+        rows = [r.model_dump() for r in getattr(updates, kind)]
+        rows = [r for r in rows if all(w in str(r).lower() for w in words)]
+        found[kind] = {"count": len(rows), "newest": rows[:limit]}
+    return found
 
 
 @mcp.tool()

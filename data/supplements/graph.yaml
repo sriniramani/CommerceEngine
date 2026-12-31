@@ -1,0 +1,235 @@
+# How outside data is joined to our products for the supplement graph.
+# `python -m src.supplements.graph_build` reads this file and writes graph.json and studies.json.
+
+# Ingredients on our labels that have no NIH page in guide.yaml. The finder never suggests a
+# product for them. The graph can still report listed interactions and published studies.
+# match: words looked for on a label or in a question.  idisk: the name in iDISK, if it differs
+more:
+  quercetin: {name: Quercetin, match: [quercetin]}
+  theanine: {name: L-theanine, match: [l-theanine, theanine], idisk: L-Theanine}
+  dandelion: {name: Dandelion, match: [dandelion]}
+  grape_seed: {name: Grape seed, match: [grape seed, grapeseed], idisk: Grape Seed}
+  astragalus: {name: Astragalus, match: [astragalus]}
+  taurine: {name: Taurine, match: [taurine]}
+  nac: {name: N-acetylcysteine (NAC), match: [n-acetylcysteine, n-acetyl-l-cysteine, n-acetyl cysteine, n-acetyl l-cysteine, acetylcysteine, nac], idisk: N-Acetylcysteine}
+  lipoic_acid: {name: Alpha-lipoic acid, match: [lipoic acid], idisk: Alpha-Lipoic Acid}
+  eleuthero: {name: Eleuthero (Siberian ginseng), match: [eleuthero, siberian ginseng, eleutherococcus], idisk: Siberian Ginseng}
+  arginine: {name: Arginine, match: [arginine]}
+  lutein: {name: Lutein, match: [lutein]}
+  olive_leaf: {name: Olive leaf, match: [olive leaf, oleuropein], idisk: Olive Leaf}
+  schisandra: {name: Schisandra, match: [schisandra, schizandra]}
+  glutamine: {name: Glutamine, match: [glutamine]}
+  pomegranate: {name: Pomegranate, match: [pomegranate]}
+  hawthorn: {name: Hawthorn, match: [hawthorn, crataegus]}
+  nettle: {name: Nettle, match: [nettle, urtica]}
+  bromelain: {name: Bromelain, match: [bromelain]}
+  broccoli_sprout: {name: Broccoli sprout, match: [broccoli sprout, sulforaphane], idisk: Broccoli Sprouts}
+  licorice: {name: Licorice, match: [licorice, glycyrrhiza]}
+  reishi: {name: Reishi, match: [reishi, ganoderma], idisk: Reishi Mushroom}
+  lycopene: {name: Lycopene, match: [lycopene]}
+  goldenseal: {name: Goldenseal, match: [goldenseal]}
+  maca: {name: Maca, match: [maca]}
+  maitake: {name: Maitake, match: [maitake]}
+  burdock: {name: Burdock, match: [burdock]}
+  dong_quai: {name: Dong quai, match: [dong quai, angelica sinensis], idisk: Dong Quai}
+  dim: {name: Diindolylmethane (DIM), match: [diindolylmethane], idisk: Diindolylmethane}
+  fenugreek: {name: Fenugreek, match: [fenugreek]}
+  propolis: {name: Propolis, match: [propolis]}
+  hops: {name: Hops, match: [hops, humulus]}
+  andrographis: {name: Andrographis, match: [andrographis]}
+  flaxseed: {name: Flaxseed, match: [flaxseed, flax seed, linseed]}
+  damiana: {name: Damiana, match: [damiana]}
+  red_clover: {name: Red clover, match: [red clover], idisk: Red Clover}
+  five_htp: {name: 5-HTP, match: [5-htp, 5-hydroxytryptophan, hydroxytryptophan]}
+  cayenne: {name: Cayenne, match: [cayenne, capsaicin]}
+  kudzu: {name: Kudzu, match: [kudzu, pueraria]}
+  nattokinase: {name: Nattokinase, match: [nattokinase]}
+  tribulus: {name: Tribulus, match: [tribulus], idisk: Tribulus terrestris}
+  cats_claw: {name: Cat's claw, match: [cat's claw, cats claw, uncaria tomentosa], idisk: Cat's Claw}
+  feverfew: {name: Feverfew, match: [feverfew]}
+  garcinia: {name: Garcinia, match: [garcinia], idisk: Garcinia gummi-gutta}
+  devils_claw: {name: Devil's claw, match: [devil's claw, devils claw, harpagophytum], idisk: Devil's Claw}
+  resveratrol: {name: Resveratrol, match: [resveratrol]}
+  same: {name: SAM-e, match: [sam-e, adenosylmethionine], idisk: SAM-e}
+  guarana: {name: Guarana, match: [guarana]}
+  cordyceps: {name: Cordyceps, match: [cordyceps]}
+  aloe: {name: Aloe vera, match: [aloe vera, aloe], idisk: Aloe Vera}
+  soy_isoflavones: {name: Soy isoflavones, match: [soy isoflavone, isoflavone, genistein], idisk: Soy}
+  horse_chestnut: {name: Horse chestnut, match: [horse chestnut], idisk: Horse Chestnut}
+  bitter_melon: {name: Bitter melon, match: [bitter melon, momordica], idisk: Bitter Melon}
+  guggul: {name: Guggul, match: [guggul]}
+  shiitake: {name: Shiitake, match: [shiitake], idisk: Shiitake Mushroom}
+  leucine: {name: Leucine, match: [leucine]}
+  creatine: {name: Creatine, match: [creatine]}
+  collagen: {name: Collagen, match: [collagen]}
+  msm: {name: MSM, match: [msm, methylsulfonylmethane]}
+  citrulline: {name: Citrulline, match: [citrulline]}
+  beta_alanine: {name: Beta-alanine, match: [beta-alanine, beta alanine]}
+  huperzine: {name: Huperzine A, match: [huperzine]}
+  spirulina: {name: Spirulina, match: [spirulina]}
+  hyaluronic_acid: {name: Hyaluronic acid, match: [hyaluronic acid]}
+  tart_cherry: {name: Tart cherry, match: [tart cherry]}
+  holy_basil: {name: Holy basil, match: [holy basil, tulsi, ocimum tenuiflorum]}
+  gotu_kola: {name: Gotu kola, match: [gotu kola, centella]}
+  lemon_balm: {name: Lemon balm, match: [lemon balm, melissa officinalis]}
+  astaxanthin: {name: Astaxanthin, match: [astaxanthin]}
+  carnitine: {name: L-carnitine, match: [carnitine]}
+  tyrosine: {name: Tyrosine, match: [tyrosine]}
+  choline: {name: Choline, match: [choline]}
+  inositol: {name: Inositol, match: [inositol]}
+  pantothenic_acid: {name: Pantothenic acid, match: [pantothenic acid, pantothenate]}
+  caffeine: {name: Caffeine, match: [caffeine]}
+  gaba: {name: GABA, match: [gaba, gamma-aminobutyric acid]}
+  lions_mane: {name: Lion's mane, match: [lion's mane, lions mane, hericium]}
+  zeaxanthin: {name: Zeaxanthin, match: [zeaxanthin]}
+  bilberry: {name: Bilberry, match: [bilberry]}
+
+# The names iDISK uses for entries in guide.yaml, where they differ.
+idisk:
+  omega3: Omega-3
+  coq10: Coenzyme Q10
+  turmeric: Turmeric
+  glucosamine: Glucosamine
+  asian_ginseng: Ginseng (Asian)
+  evening_primrose: Evening Primrose Oil
+  st_johns_wort: St. John's Wort
+  niacin: Nicotinamide
+  green_tea: Green Tea
+
+# iDISK names 214 medicines and enzymes one by one. People name a brand or a kind. Each group
+# below joins the two. A key that is also in guide.yaml `people` uses the words given there.
+medicines:
+  blood_thinner: {name: blood thinners, idisk: [Anticoagulants, Antiplatelet agents, Antiplatelet, Warfarin, Coumadin, Phenprocoumon, Clopidogrel, fibrinolytic drugs]}
+  aspirin: {name: aspirin and anti-inflammatory medicines, idisk: [aspirin products, nonsteroidal anti-inflammatory drugs (NSAIDs), Ibuprofen]}
+  diabetes: {name: diabetes medicines, idisk: [Hypoglycemic agents, Alogliptin, Empagliflozin, Sulfonylureas, Insulin, antidiabetic drugs, Metformin, Sitagliptin, Tolbutamide, Gliclazide, Biguanides, Pioglitazone]}
+  blood_pressure: {name: blood pressure medicines, idisk: [Antihypertensives, Diuretics, ACE inhibitors, hypertensive medications, amlodipine, Nifedipine, Calcium channel blockers, Beta adrenergic receptor antagonist, Losartan, Felodipine, talinolol, Verapamil, Celiprolol]}
+  heart: {name: heart medicines, idisk: [Amiodarone, Cardiac glycosides, Digoxin, Nitroglycerin, Ambrisentan]}
+  statin: {name: statins, idisk: [Atorvastatin, Simvastatin, Statins, Lovastatin]}
+  thyroid: {name: thyroid medicines, idisk: [Levothyroxine, Thyroid hormone]}
+  immune_medicine: {name: medicines that weaken the immune system, idisk: [Immunosuppressants, Tacrolimus, Cyclosporin, Cyclosporine, Calcineurin inhibitors, Sirolimus, Glucocorticoids, dexamethasone, Methotrexate]}
+  sedative: {name: "medicines for sleep, nerves or strong pain", idisk: [Sedatives, Benzodiazepines, Barbiturates, CNS depressant, Ethanol, Alcohol, Opiates, Opioids, Zolpidem, Alprazolam, Oxycodone, Midazolam, Trazodone, Pentobarbital, antianxiety agents, fentanyl, Buprenorphine]}
+  seizure: {name: seizure medicines, idisk: [Anticonvulsants, Phenytoin, antiepileptic drugs, Carbamazepine, Clobazam]}
+  hormone_cancer: {name: hormone-blocking medicines, idisk: [Tamoxifen, Aromatase inhibitors, Antiandrogen]}
+  cancer: {name: cancer medicines, idisk: [Chemotherapy drug, Gemcitabine, Bosutinib, nivolumab, antiangiogenic agents, bevacizumab, Docetaxel, Etoposide, Cyclophosphamide, Capecitabine, Imatinib, Cisplatin, Dasatinib, Monoclonal antibodies, Pazopanib, 5-fluorouracil, Temozolomide, gimeracil, Paclitaxel, Irinotecan, Camptothecin, Mechlorethamine, Doxorubicin, bexarotene, Altretamine, Bortezomib]}
+  birth_control: {name: birth control and hormone therapy, idisk: [Oral contraceptives, Estrogen]}
+  antidepressant:
+    name: antidepressants
+    words: 'antidepressant|\bssris?\b|\bsnris?\b|\bmaois?\b|sertraline|zoloft|fluoxetine|prozac|escitalopram|lexapro|citalopram|celexa|paroxetine|paxil|duloxetine|cymbalta|venlafaxine|effexor|bupropion|wellbutrin|fluvoxamine|amitriptyline|nortriptyline|mirtazapine|phenelzine'
+    idisk: [Antidepressants, Fluoxetine, Escitalopram, Fluvoxamine, Monoamine-oxidase inhibitor, SNRI antidepressants, Clomipramine, SSRIs, Tricyclic antidepressants, Bupropion, serotonin reuptake inhibitors]
+  antibiotic:
+    name: antibiotics
+    words: 'antibiotics?|doxycycline|minocycline|tetracycline|cipro\w*|levofloxacin|amoxicillin|azithromycin|linezolid|rifampi\w+|isoniazid'
+    idisk: [antibiotic, tetracyclines, Tetracyclines, Quinolones, Fluoroquinolones, Aminoglycosides, Antibiotics, Ampicillin, Rifampicin, Isoniazid, Norfloxacin]
+  antipsychotic:
+    name: antipsychotic medicines
+    words: 'antipsychotic|haloperidol|risperidone|risperdal|aripiprazole|abilify|clozapine|olanzapine|zyprexa|quetiapine|seroquel|prochlorperazine'
+    idisk: [Antipsychotics, Prochlorperazine, Haloperidol, Aripiprazole, Clozapine]
+  lithium: {name: lithium, words: '\blithium\b', idisk: [Lithium]}
+  parkinson: {name: medicines for Parkinson's, words: 'parkinson|levodopa|carbidopa|sinemet|dopamine agonist|pramipexole|ropinirole', idisk: [Carbidopa, Antiparkinson agent, Levodopa]}
+  stomach_acid: {name: stomach acid medicines, words: 'omeprazole|prilosec|esomeprazole|nexium|pantoprazole|lansoprazole|prevacid|famotidine|pepcid|antacid|proton pump|heartburn medic\w+', idisk: [Proton Pump Inhibitors, Proton pump inhibitors, Aluminum hydroxide]}
+  acetaminophen: {name: acetaminophen, words: 'acetaminophen|tylenol|paracetamol', idisk: [acetaminophen, Acetaminophen]}
+  bone: {name: osteoporosis medicines, words: 'bisphosphonate|alendronate|fosamax|risedronate|ibandronate|zoledronic', idisk: [Bisphosphonates]}
+  hiv: {name: HIV medicines, words: '\bhiv\b|antiretroviral|efavirenz|dolutegravir|raltegravir|atazanavir|darunavir|zidovudine|protease inhibitor', idisk: [Antiretroviral, Protease inhibitors, Efavirenz, Raltegravir, zidovudine (AZT), HIV protease inhibitors, Dolutegravir, Atazanavir]}
+  stimulant: {name: stimulants, words: 'stimulant|adderall|amphetamine|ritalin|methylphenidate|vyvanse|pseudoephedrine|sudafed', idisk: [sympathomimetic agents, CNS stimulants]}
+  asthma_medicine: {name: asthma medicines, words: 'theophylline|aminophylline|montelukast|singulair', idisk: [Aminophylline, Theophylline, Leukotriene receptor antagonists]}
+  migraine: {name: migraine medicines, words: 'triptans?\b|sumatriptan|imitrex|rizatriptan', idisk: [Triptans]}
+  cough: {name: cough medicines with dextromethorphan, words: 'dextromethorphan|robitussin|delsym', idisk: [Dextromethorphan]}
+  dementia: {name: medicines for memory loss, words: 'donepezil|aricept|galantamine|rivastigmine|cholinesterase', idisk: [Acetylcholinesterase inhibitor]}
+  enzymes: {name: medicines the liver clears by the same route, idisk: [Cytochrome P450, udp, Cytochrome P450 2B6, Cytochrome P450 3A4, P-glycoprotein, enzymes, transporter, protein, P-Glycoprotein 2, cyp2c9, cyp2e1, glucuronosyltransferase, transferase, Cytochrome, Cytochrome P450 1A2, cyp2d6, T4-UDP-glucuronosyltransferase, cyp3a, polypeptides]}
+
+# iDISK "is_effective_for" has no rating and links 148 ingredients to cancer, so we read it as
+# "listed for". Only entries that fit one of our needs are kept, and they never lead to a product.
+listed_for:
+  cholesterol: [High cholesterol, Hyperlipidemia]
+  stress: [Anxiety, Mood disorders]
+  bones: [Osteoporosis]
+  joints: [Arthritis, Osteoarthritis, Rheumatoid arthritis, Rheumatics]
+  colds: [Common cold, Cold, Cold symptoms, flu, flu symptoms, sore throat]
+  digestion: [GI disorders, irritable bowel syndrome (IBS), digestive disorders, stomach disorders]
+  nausea: [Drug-induced nausea and vomiting]
+  memory: [Memory loss, Cognitive disorders]
+  eyes: [Macular degeneration, Age-related macular degeneration, Cataracts, Eye disorders, Poor vision]
+  period: [Premenstrual syndrome, Dysmenorrhea, Menstrual disorders]
+  prostate: [Benign prostatic hypertrophy]
+  bladder: [Urinary tract infections, Cystitis]
+  menopause: [climacteric syndrome, flashes, Flashes]
+  weight: [Obesity]
+  sugar: [Diabetes, Insulin resistance]
+  skin: [Brittle nails, Hair loss, Acne, Dry skin, Skin conditions]
+  sleep: [Sleep Disorders]
+  heart: [Cardiovascular disease, circulatory disorders, Heart disease, Atherosclerosis, Hypertension]
+  muscles: [Muscle spasms, Sarcopenia]
+  blood: [Anemia]
+
+# Plain names for the 424 symptom terms in iDISK. Terms that fit none are left out, and so are
+# terms that start with "No", which report that something did not happen.
+effects:
+  nausea: {name: nausea or vomiting, idisk: 'nausea|vomit|hyperemesis', words: 'nausea|nauseous|vomit\w*|throw(?:ing)? up|queasy'}
+  diarrhea: {name: diarrhea, idisk: 'diarrhea|loose stools|frequent bowel', words: 'diarrhea|loose stools?|the runs'}
+  stomach: {name: stomach pain or upset, idisk: 'stomach|abdominal|epigastric|dyspepsia|gastrointestinal|GI symptoms|heartburn|reflux|cramp|digestive', words: 'stomach|heartburn|indigestion|acid reflux|belly'}
+  bloating: {name: gas or bloating, idisk: 'bloating|^gas$|flatulence|belching', words: '\bgas\b|gassy|bloat\w*'}
+  constipation: {name: constipation, idisk: 'constipation', words: 'constipat\w+'}
+  headache: {name: headache, idisk: 'headache', words: 'head ?aches?|migraines?'}
+  dizziness: {name: dizziness or fainting, idisk: 'dizziness|giddiness|fainting|loss of balance', words: 'dizz\w+|faint\w*|light-?headed\w*'}
+  tiredness: {name: tiredness, idisk: '^fatigue|lethargy|malaise|asthenia', words: 'tired\w*|fatigue'}
+  sleepiness: {name: sleepiness, idisk: 'sleepiness|sedation|impaired alertness', words: 'sleep(?:y|iness)|drows\w+|groggy'}
+  insomnia: {name: trouble sleeping, idisk: 'insomnia|sleeping difficult|trouble sleeping|bad dreams', words: 'insomnia|trouble sleeping|keeps? me (?:up|awake)|bad dreams'}
+  rash: {name: rash or itching, idisk: 'itching|rash|urticaria|pruritus|wheals', words: 'rash\w*|itch\w*|hives'}
+  heartbeat: {name: fast or uneven heartbeat, idisk: 'tachy|palpitation|heart rate|arrhythmia|QT', words: 'palpitations?|(?:fast|racing|irregular) heart\w*'}
+  low_pressure: {name: low blood pressure, idisk: 'hypotension', words: 'low blood pressure'}
+  high_pressure: {name: raised blood pressure, idisk: 'hypertensive|increase in blood pressure', words: 'rais\w+ (?:my )?blood pressure'}
+  low_sugar: {name: low blood sugar, idisk: 'hypoglycemia', words: 'low (?:blood )?sugar'}
+  mood: {name: anxiety or mood changes, idisk: 'anxiety|irritability|agitation|nervousness|mania|^depression$|suicidal|panic', words: 'irritab\w+|jitter\w*|mood changes?|nervousness'}
+  muscle: {name: muscle pain or weakness, idisk: 'myalgia|^weakness$|muscle (?:weakness|spasms|stiffness)|muscular fatigue', words: 'muscle (?:pain|weakness|aches?)'}
+  breathing: {name: trouble breathing, idisk: 'dyspnea|shortness of breath|respiratory distress|wheezing|chest tightness', words: 'short\w* of breath|wheez\w+'}
+  seizures: {name: seizures, idisk: 'convulsions|seizures|myoclonic', words: 'seizures?'}
+  liver: {name: signs of liver injury, idisk: 'liver|hepatic|jaundice|icterus|transamin|Elevated AST', words: 'liver'}
+  bleeding: {name: bleeding, idisk: 'bleed|INR|hematemesis|hematochezia|prothrombin|petechiae', words: 'bleed\w*|bruis\w+'}
+  appetite: {name: loss of appetite, idisk: '^anorexia$|decreased appetite|appetite suppression', words: 'los\w+ (?:of |my )?appetite'}
+  swelling: {name: swelling, idisk: 'swelling|edema of', words: 'swell\w*'}
+  sweating: {name: sweating or flushing, idisk: 'sweating|flushing|feeling hot', words: 'sweat\w*|flush\w*'}
+  allergy: {name: allergic reaction, idisk: '^allergy$|hypersensitivity', words: 'allergic reactions?'}
+
+# What studies are about. `words` finds the topic in a question, a study title or its conclusion.
+# A key in guide.yaml `purposes` is a need we can suggest products for. The rest are for
+# questions about published studies only, and never lead to a product.
+topics:
+  sleep: {name: sleep, words: 'sleep\w*|insomnia|jet lag'}
+  stress: {name: stress and anxiety, words: '(?<!oxidative )(?<!oxidant )(?<!nitrosative )\bstress(?! fractures?| incontinence|or)|anxi\w+|cortisol|\bcalm\w*|nervous\w*'}
+  colds: {name: colds and breathing infections, words: '\bcommon colds?|\bcolds?\b(?! (?:water|and|or|pressor|stress|ischemi|exposure|environment|pain|temp|storage|intoler))|influenza|\bflu\b|respiratory (?:tract )?infections?|airway infections?|immun(?:e|ity)|sore throat'}
+  bones: {name: bones, words: '\bbones?\b|osteopor\w+|osteopeni\w+|fractures?|bone mineral'}
+  joints: {name: joints, words: '\bjoints?\b|osteoarthrit\w+|arthrit\w+|\bknees?\b|cartilage'}
+  heart: {name: heart health, words: 'cardiovascular|\bheart\b|cardiac|coronary|triglycerid\w+|vascular|endotheli\w+|atrial'}
+  cholesterol: {name: cholesterol, words: 'cholesterol|\bldl\b|lipids?|lipid[ae]*mi\w+|dyslipid\w+'}
+  digestion: {name: digestion, words: 'constipat\w+|bowel|digest\w*|bloating|dyspepsia|gastrointestinal|stomach|\bibs\b|di[ae]rrh?o?ea\w*'}
+  nausea: {name: nausea, words: 'nausea|vomiting|motion sickness'}
+  energy: {name: energy and tiredness, words: 'fatigue|tired\w*|\benergy\b(?! intake)|vigou?r'}
+  muscles: {name: muscles and exercise, words: 'muscle\w*|exercise|strength|athlet\w+|cramps?|endurance|sports?|lean mass|physical performance'}
+  skin: {name: "skin, hair and nails", words: '\bskin\b|\bhair\b|\bnails?\b|acne|wrinkle\w*|wounds?|dermat\w+|alopecia|hydration'}
+  eyes: {name: eyes, words: '\beyes?\b|vision|visual|macular|cataracts?|ocular|retin(?:a|al|opathy)'}
+  memory: {name: memory and thinking, words: 'memory|cogniti\w+|attention|concentration|executive function|thinking'}
+  menopause: {name: menopause, words: 'menopaus\w+|hot flash\w*|hot flush\w*|vasomotor'}
+  period: {name: periods and PMS, words: 'premenstrual|\bpms\b|menstrua\w+|dysmenorrh?o?ea|period pain'}
+  prostate: {name: prostate, words: 'prostat(?:e|ic)(?! cancer)|\bbph\b|lower urinary tract'}
+  bladder: {name: bladder infections, words: 'urinary tract infections?|\butis?\b|cystitis|bladder'}
+  blood: {name: blood cells, words: 'an[ae]*emi\w+|h[ae]*moglobin|ferritin|red blood cells?|iron deficiency|homocystein\w*'}
+  weight: {name: weight, words: 'weight|obes\w+|\bbmi\b|body mass|body fat|waist|overweight|appetite'}
+  sugar: {name: blood sugar, words: 'diabet\w+|glyc[ae]*mi\w+|glucose|insulin|hba1c|metabolic syndrome'}
+  antioxidant: {name: oxidative stress, words: 'oxidative|antioxidant\w*'}
+  pregnancy: {name: pregnancy, words: 'pregnan\w+|gestation\w*|prenatal|preterm|neural tube|pre-?eclampsia'}
+  thyroid: {name: thyroid, words: 'thyroid\w*|hashimoto\w*|graves'}
+  blood_pressure: {name: blood pressure, words: 'blood pressure|hypertensi\w+|antihypertens\w+'}
+  depression: {name: depression, words: 'depress\w+'}
+  dementia: {name: dementia, words: 'dementia|alzheimer\w*'}
+  cancer: {name: cancer, words: 'cancers?|tumou?rs?|carcinoma|chemotherap\w+|oncolog\w+|leuk[ae]*mia|lymphoma|adenomas?'}
+  inflammation: {name: inflammation, words: 'inflammat\w+|c-reactive|\bcrp\b'}
+  pain: {name: pain, words: '\bpain\w*|analges\w+|neuropath\w+'}
+  migraine: {name: migraine and headache, words: 'migraines?|headaches?'}
+  covid: {name: COVID-19, words: 'covid\S*|sars-cov-2'}
+  kidney: {name: kidneys, words: 'kidneys?|renal|dialysis|nephro\w+'}
+  liver: {name: liver, words: '\bliver\b|hepat\w+|nafld|cirrhosis|fatty liver'}
+  fertility: {name: fertility, words: 'fertil\w+|infertil\w+|sperm\w*|semen|polycystic|\bpcos\b|ovulat\w+|ivf'}
+  sexual: {name: sexual function, words: 'sexual|erectile|libido|testosterone'}
+  allergy: {name: allergies, words: 'allerg\w+|rhinitis|hay fever|eczema|asthma'}
+  bowel_disease: {name: bowel disease, words: 'colitis|crohn\S*|inflammatory bowel'}
+  death: {name: length of life, words: 'mortality|longevity|life ?span'}

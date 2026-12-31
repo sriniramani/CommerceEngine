@@ -33,10 +33,12 @@ from safeotc.service import (
     Service,
     Session,
 )
-from src import tracing
+from src import basket, tracing
 from src.catalog.store import DEFAULT_CATALOG_PATH
+from src.safety.intake import describe
+from src.safety.schemas import MemberProfile
 from src.studio.editions import Audience
-from src.supplements import finder
+from src.supplements import finder, graph_rag
 
 logger = logging.getLogger("safeotc")
 # Reachable without signing in. The A2A route checks its own key.
@@ -66,6 +68,11 @@ class ChatMessage(BaseModel):
 
 class SupplementQuestion(BaseModel):
     question: str = Field(min_length=2, max_length=300)
+    about_me: str = Field(default="", max_length=500)
+
+
+class Together(BaseModel):
+    skus: list[str] = Field(min_length=1, max_length=20)
     about_me: str = Field(default="", max_length=500)
 
 
@@ -105,6 +112,11 @@ class Ruling(BaseModel):
     expect: Expect | None = None  # with a real failure, this makes a test case
     text: str = Field(default="", max_length=1000)
     no_personal_details: bool = False
+
+
+def _about(profile: MemberProfile, said: str) -> str:
+    """What the person typed now, with what the session already knows."""
+    return ". ".join(x for x in (said, describe(profile)) if x)
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -326,13 +338,21 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.post("/api/supplements/find")
     def supplements(body: SupplementQuestion, session: Member) -> finder.Finding:
         """Supplements for a need. The medicines and allergies already given are checked too."""
-        profile = session.sales.profile
-        known = [*(profile.medications or []), *profile.unrecognized_medications]
-        parts = [body.about_me, f"I take {', '.join(known)}" if known else ""]
-        if allergies := [*(profile.allergies or []), *profile.allergy_classes]:
-            parts.append(f"I am allergic to {', '.join(allergies)}")
-        parts += [f"I have {c}" for c in profile.conditions]
-        return finder.find(body.question, ". ".join(p for p in parts if p))
+        return finder.find(body.question, _about(session.sales.profile, body.about_me))
+
+    @app.post("/api/supplements/graph")
+    def graph(body: SupplementQuestion, session: Member) -> graph_rag.Answer:
+        """An answer with its evidence: the links walked, quoted studies and what was held back."""
+        return graph_rag.ask(body.question, _about(session.sales.profile, body.about_me))
+
+    @app.post("/api/supplements/together")
+    def together(body: Together, session: Member) -> basket.Basket:
+        """Check products together, along with the member's cart, medicines and allergies."""
+        try:
+            about = _about(session.sales.profile, body.about_me)
+            return basket.check([*session.sales.cart, *body.skus], about)
+        except KeyError as e:
+            raise HTTPException(404, f"Not in our lists: {e.args[0]}") from None
 
     @app.put("/api/session/cart")
     def cart(body: Cart, token: Token) -> dict[str, Any]:

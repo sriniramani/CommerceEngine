@@ -1,4 +1,4 @@
-import { ListChecks, MessageCircle, RotateCcw, ShieldCheck } from "lucide-react";
+import { Leaf, ListChecks, MessageCircle, RotateCcw, ShieldCheck } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { type Checked, type Option, type Session, api, hasToken, setToken } from "./lib";
 import Admin from "./screens/Admin";
@@ -9,12 +9,13 @@ import Done from "./screens/Done";
 import Products from "./screens/Products";
 import Questions from "./screens/Questions";
 import Review from "./screens/Review";
+import Supplements from "./screens/Supplements";
 import Trace from "./screens/Trace";
 import Welcome from "./screens/Welcome";
 import { Notice } from "./ui";
 
 type Step = "questions" | "products" | "checkout";
-type Open = "review" | "approval" | "trace" | "chat" | null;
+type Open = "review" | "approval" | "trace" | "chat" | "supplements" | null;
 
 const AGES = { under_18: "Under 18", "18_to_64": "18 to 64", "65_plus": "65 or older" };
 
@@ -166,6 +167,12 @@ export default function App() {
                   Ask
                 </button>
               )}
+              {!session.order && step !== "questions" && (
+                <button type="button" className={tool} onClick={() => setOpen("supplements")}>
+                  <Leaf aria-hidden className="size-4" />
+                  Supplements
+                </button>
+              )}
               <button type="button" className={tool} onClick={() => setOpen("trace")}>
                 <ListChecks aria-hidden className="size-4" />
                 Decision log
@@ -235,6 +242,9 @@ export default function App() {
       )}
       {session && open === "approval" && <ApprovalDialog session={session} onClose={review} />}
       {open === "trace" && <Trace onClose={() => setOpen(null)} />}
+      {session && open === "supplements" && (
+        <Supplements session={session} onClose={() => setOpen(null)} />
+      )}
       {session && open === "chat" && (
         <Chat session={session} onChange={fromChat} onClose={() => setOpen(null)} />
       )}

@@ -1,0 +1,5232 @@
+{
+ "idisk": {
+  "ashwagandha": [
+   "DSI004693"
+  ],
+  "melatonin": [
+   "DSI001908"
+  ],
+  "valerian": [
+   "DSI000218"
+  ],
+  "passionflower": [
+   "DSI003993"
+  ],
+  "lavender": [
+   "DSI003389"
+  ],
+  "chamomile": [
+   "DSI004236"
+  ],
+  "rhodiola": [
+   "DSI004542"
+  ],
+  "echinacea": [
+   "DSI000793"
+  ],
+  "elderberry": [
+   "DSI001310"
+  ],
+  "zinc": [
+   "DSI000006"
+  ],
+  "vitamin_c": [
+   "DSI000041"
+  ],
+  "vitamin_d": [
+   "DSI000022"
+  ],
+  "calcium": [
+   "DSI000071"
+  ],
+  "magnesium": [
+   "DSI000161"
+  ],
+  "vitamin_b12": [
+   "DSI000020"
+  ],
+  "niacin": [
+   "DSI000016"
+  ],
+  "vitamin_b6": [
+   "DSI000021"
+  ],
+  "folate": [
+   "DSI000014"
+  ],
+  "biotin": [
+   "DSI000012"
+  ],
+  "vitamin_a": [
+   "DSI000011"
+  ],
+  "vitamin_e": [
+   "DSI000184"
+  ],
+  "selenium": [
+   "DSI000002"
+  ],
+  "chromium": [
+   "DSI000061"
+  ],
+  "omega3": [
+   "DSI000049"
+  ],
+  "coq10": [
+   "DSI000553"
+  ],
+  "garlic": [
+   "DSI000045"
+  ],
+  "red_yeast_rice": [
+   "DSI007133"
+  ],
+  "probiotics": [
+   "DSI006906"
+  ],
+  "peppermint": [
+   "DSI003638"
+  ],
+  "ginger": [
+   "DSI003104"
+  ],
+  "glucosamine": [
+   "DSI000007"
+  ],
+  "turmeric": [
+   "DSI000057"
+  ],
+  "boswellia": [
+   "DSI002365"
+  ],
+  "ginkgo": [
+   "DSI003519"
+  ],
+  "asian_ginseng": [
+   "DSI000074"
+  ],
+  "black_cohosh": [
+   "DSI000209"
+  ],
+  "chasteberry": [
+   "DSI002944"
+  ],
+  "evening_primrose": [
+   "DSI002390"
+  ],
+  "saw_palmetto": [
+   "DSI000000"
+  ],
+  "cranberry": [
+   "DSI002589"
+  ],
+  "berberine": [
+   "DSI001097"
+  ],
+  "green_tea": [
+   "DSI004635"
+  ],
+  "cinnamon": [
+   "DSI002597"
+  ],
+  "milk_thistle": [
+   "DSI006563"
+  ],
+  "st_johns_wort": [
+   "DSI000093"
+  ],
+  "quercetin": [
+   "DSI000587"
+  ],
+  "theanine": [
+   "DSI000205"
+  ],
+  "dandelion": [
+   "DSI003184"
+  ],
+  "grape_seed": [
+   "DSI004644"
+  ],
+  "astragalus": [
+   "DSI003458"
+  ],
+  "taurine": [
+   "DSI000258"
+  ],
+  "nac": [
+   "DSI000192"
+  ],
+  "lipoic_acid": [
+   "DSI000550"
+  ],
+  "eleuthero": [
+   "DSI000170"
+  ],
+  "arginine": [
+   "DSI000066"
+  ],
+  "lutein": [
+   "DSI000171"
+  ],
+  "olive_leaf": [
+   "DSI003616"
+  ],
+  "schisandra": [
+   "DSI004598"
+  ],
+  "glutamine": [
+   "DSI000158"
+  ],
+  "pomegranate": [
+   "DSI002854"
+  ],
+  "hawthorn": [
+   "DSI004616"
+  ],
+  "nettle": [
+   "DSI000076"
+  ],
+  "bromelain": [
+   "DSI000364"
+  ],
+  "broccoli_sprout": [
+   "DSI001628"
+  ],
+  "licorice": [
+   "DSI004181"
+  ],
+  "reishi": [
+   "DSI004703"
+  ],
+  "lycopene": [
+   "DSI000268"
+  ],
+  "goldenseal": [
+   "DSI006060"
+  ],
+  "maca": [
+   "DSI004652"
+  ],
+  "maitake": [
+   "DSI007844"
+  ],
+  "burdock": [
+   "DSI002469"
+  ],
+  "dong_quai": [
+   "DSI005678"
+  ],
+  "dim": [
+   "DSI001283"
+  ],
+  "fenugreek": [
+   "DSI000068"
+  ],
+  "propolis": [
+   "DSI000228"
+  ],
+  "hops": [
+   "DSI006181"
+  ],
+  "andrographis": [
+   "DSI003084"
+  ],
+  "flaxseed": [
+   "DSI000569"
+  ],
+  "damiana": [
+   "DSI000075"
+  ],
+  "red_clover": [
+   "DSI001468"
+  ],
+  "five_htp": [
+   "DSI001441"
+  ],
+  "cayenne": [
+   "DSI005450"
+  ],
+  "kudzu": [
+   "DSI003263"
+  ],
+  "nattokinase": [
+   "DSI006707"
+  ],
+  "tribulus": [
+   "DSI000067"
+  ],
+  "cats_claw": [
+   "DSI000961"
+  ],
+  "feverfew": [
+   "DSI005929"
+  ],
+  "garcinia": [
+   "DSI000215"
+  ],
+  "devils_claw": [
+   "DSI005720"
+  ],
+  "resveratrol": [
+   "DSI003313"
+  ],
+  "same": [
+   "DSI002820"
+  ],
+  "guarana": [
+   "DSI000063"
+  ],
+  "cordyceps": [
+   "DSI005305"
+  ],
+  "aloe": [
+   "DSI007808"
+  ],
+  "soy_isoflavones": [
+   "DSI007199"
+  ],
+  "horse_chestnut": [
+   "DSI006225"
+  ],
+  "bitter_melon": [
+   "DSI000236"
+  ],
+  "guggul": [
+   "DSI006070"
+  ],
+  "shiitake": [
+   "DSI007260"
+  ],
+  "leucine": [
+   "DSI000230"
+  ],
+  "carnitine": [
+   "DSI001859"
+  ]
+ },
+ "medicines": [
+  {
+   "of": "aloe",
+   "to": "enzymes",
+   "named": [
+    "Cytochrome P450"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "andrographis",
+   "to": "asthma_medicine",
+   "named": [
+    "Aminophylline"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "andrographis",
+   "to": "blood_thinner",
+   "named": [
+    "Anticoagulants"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "andrographis",
+   "to": "cancer",
+   "named": [
+    "Chemotherapy drug"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "andrographis",
+   "to": "enzymes",
+   "named": [
+    "udp"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "arginine",
+   "to": "blood_pressure",
+   "named": [
+    "Antihypertensives"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "ashwagandha",
+   "to": "enzymes",
+   "named": [
+    "Cytochrome P450 2B6",
+    "Cytochrome P450 3A4"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "ashwagandha",
+   "to": "seizure",
+   "named": [
+    "Anticonvulsants"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "asian_ginseng",
+   "to": "blood_thinner",
+   "named": [
+    "Anticoagulants",
+    "Antiplatelet",
+    "Warfarin"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "asian_ginseng",
+   "to": "cancer",
+   "named": [
+    "Imatinib"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "asian_ginseng",
+   "to": "diabetes",
+   "named": [
+    "Sulfonylureas"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "asian_ginseng",
+   "to": "enzymes",
+   "named": [
+    "Cytochrome P450 3A4"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "asian_ginseng",
+   "to": "hiv",
+   "named": [
+    "Raltegravir"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "astragalus",
+   "to": "blood_pressure",
+   "named": [
+    "Antihypertensives",
+    "Diuretics"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "astragalus",
+   "to": "blood_thinner",
+   "named": [
+    "Anticoagulants"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "astragalus",
+   "to": "cancer",
+   "named": [
+    "Gemcitabine"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "astragalus",
+   "to": "enzymes",
+   "named": [
+    "P-glycoprotein"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "astragalus",
+   "to": "immune_medicine",
+   "named": [
+    "Immunosuppressants"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "berberine",
+   "to": "cancer",
+   "named": [
+    "Bosutinib"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "berberine",
+   "to": "diabetes",
+   "named": [
+    "Sulfonylureas"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "berberine",
+   "to": "immune_medicine",
+   "named": [
+    "Cyclosporin",
+    "Tacrolimus"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "bitter_melon",
+   "to": "cancer",
+   "named": [
+    "Chemotherapy drug"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "bitter_melon",
+   "to": "diabetes",
+   "named": [
+    "Hypoglycemic agents",
+    "Insulin"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "black_cohosh",
+   "to": "cancer",
+   "named": [
+    "Chemotherapy drug"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "black_cohosh",
+   "to": "hormone_cancer",
+   "named": [
+    "Tamoxifen"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "black_cohosh",
+   "to": "statin",
+   "named": [
+    "Simvastatin"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "boswellia",
+   "to": "blood_thinner",
+   "named": [
+    "Antiplatelet agents"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "boswellia",
+   "to": "enzymes",
+   "named": [
+    "P-Glycoprotein 2",
+    "protein",
+    "transporter"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "bromelain",
+   "to": "antibiotic",
+   "named": [
+    "tetracyclines"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "bromelain",
+   "to": "blood_thinner",
+   "named": [
+    "Anticoagulants"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "calcium",
+   "to": "antibiotic",
+   "named": [
+    "Quinolones",
+    "Tetracyclines"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "calcium",
+   "to": "birth_control",
+   "named": [
+    "Estrogen"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "calcium",
+   "to": "heart",
+   "named": [
+    "Cardiac glycosides"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "calcium",
+   "to": "hormone_cancer",
+   "named": [
+    "Tamoxifen"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "calcium",
+   "to": "stomach_acid",
+   "named": [
+    "Proton Pump Inhibitors"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "calcium",
+   "to": "thyroid",
+   "named": [
+    "Levothyroxine"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "carnitine",
+   "to": "blood_thinner",
+   "named": [
+    "Warfarin"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "cats_claw",
+   "to": "blood_pressure",
+   "named": [
+    "Antihypertensives"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "cats_claw",
+   "to": "hiv",
+   "named": [
+    "Antiretroviral"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "cayenne",
+   "to": "asthma_medicine",
+   "named": [
+    "Theophylline"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "cayenne",
+   "to": "blood_pressure",
+   "named": [
+    "Antihypertensives"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "cayenne",
+   "to": "blood_thinner",
+   "named": [
+    "Antiplatelet agents"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "cayenne",
+   "to": "immune_medicine",
+   "named": [
+    "Immunosuppressants"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "chamomile",
+   "to": "blood_thinner",
+   "named": [
+    "Anticoagulants"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "chamomile",
+   "to": "immune_medicine",
+   "named": [
+    "Cyclosporine"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "chamomile",
+   "to": "sedative",
+   "named": [
+    "Sedatives"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "chasteberry",
+   "to": "antipsychotic",
+   "named": [
+    "Antipsychotics"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "chasteberry",
+   "to": "birth_control",
+   "named": [
+    "Oral contraceptives"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "chasteberry",
+   "to": "parkinson",
+   "named": [
+    "Antiparkinson agent"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "chromium",
+   "to": "diabetes",
+   "named": [
+    "Sulfonylureas"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "chromium",
+   "to": "thyroid",
+   "named": [
+    "Levothyroxine"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "cinnamon",
+   "to": "diabetes",
+   "named": [
+    "Pioglitazone"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "cinnamon",
+   "to": "statin",
+   "named": [
+    "Statins"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "coq10",
+   "to": "asthma_medicine",
+   "named": [
+    "Theophylline"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "coq10",
+   "to": "blood_thinner",
+   "named": [
+    "Warfarin"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "coq10",
+   "to": "statin",
+   "named": [
+    "Statins"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "cordyceps",
+   "to": "blood_thinner",
+   "named": [
+    "Anticoagulants"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "cordyceps",
+   "to": "diabetes",
+   "named": [
+    "Hypoglycemic agents"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "cranberry",
+   "to": "blood_thinner",
+   "named": [
+    "Warfarin"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "cranberry",
+   "to": "enzymes",
+   "named": [
+    "Cytochrome P450",
+    "glucuronosyltransferase"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "cranberry",
+   "to": "immune_medicine",
+   "named": [
+    "Cyclosporin",
+    "Tacrolimus"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "dandelion",
+   "to": "blood_pressure",
+   "named": [
+    "Diuretics"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "dandelion",
+   "to": "diabetes",
+   "named": [
+    "Hypoglycemic agents"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "dandelion",
+   "to": "enzymes",
+   "named": [
+    "Cytochrome P450",
+    "transferase"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "devils_claw",
+   "to": "enzymes",
+   "named": [
+    "Cytochrome P450",
+    "P-Glycoprotein 2"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "dim",
+   "to": "hormone_cancer",
+   "named": [
+    "Tamoxifen"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "dong_quai",
+   "to": "blood_pressure",
+   "named": [
+    "ACE inhibitors"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "dong_quai",
+   "to": "blood_thinner",
+   "named": [
+    "Anticoagulants",
+    "Antiplatelet"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "dong_quai",
+   "to": "enzymes",
+   "named": [
+    "Cytochrome P450"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "echinacea",
+   "to": "cancer",
+   "named": [
+    "Docetaxel",
+    "Etoposide"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "echinacea",
+   "to": "enzymes",
+   "named": [
+    "Cytochrome",
+    "Cytochrome P450",
+    "P-glycoprotein"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "echinacea",
+   "to": "hormone_cancer",
+   "named": [
+    "Tamoxifen"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "echinacea",
+   "to": "immune_medicine",
+   "named": [
+    "Immunosuppressants"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "elderberry",
+   "to": "blood_pressure",
+   "named": [
+    "Diuretics"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "elderberry",
+   "to": "diabetes",
+   "named": [
+    "antidiabetic drugs"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "eleuthero",
+   "to": "heart",
+   "named": [
+    "Digoxin"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "evening_primrose",
+   "to": "blood_thinner",
+   "named": [
+    "Anticoagulants"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "evening_primrose",
+   "to": "hiv",
+   "named": [
+    "Antiretroviral"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "fenugreek",
+   "to": "antidepressant",
+   "named": [
+    "SNRI antidepressants"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "fenugreek",
+   "to": "asthma_medicine",
+   "named": [
+    "Theophylline"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "fenugreek",
+   "to": "blood_thinner",
+   "named": [
+    "Warfarin"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "fenugreek",
+   "to": "cancer",
+   "named": [
+    "Cyclophosphamide"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "feverfew",
+   "to": "blood_thinner",
+   "named": [
+    "Anticoagulants"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "feverfew",
+   "to": "enzymes",
+   "named": [
+    "Cytochrome P450 3A4"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "five_htp",
+   "to": "antibiotic",
+   "named": [
+    "antibiotic"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "five_htp",
+   "to": "antidepressant",
+   "named": [
+    "Antidepressants"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "five_htp",
+   "to": "parkinson",
+   "named": [
+    "Carbidopa"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "folate",
+   "to": "cancer",
+   "named": [
+    "Capecitabine"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "folate",
+   "to": "immune_medicine",
+   "named": [
+    "Methotrexate"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "folate",
+   "to": "seizure",
+   "named": [
+    "Anticonvulsants"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "garcinia",
+   "to": "antidepressant",
+   "named": [
+    "Antidepressants"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "garcinia",
+   "to": "asthma_medicine",
+   "named": [
+    "Leukotriene receptor antagonists"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "garcinia",
+   "to": "diabetes",
+   "named": [
+    "Insulin"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "garlic",
+   "to": "blood_thinner",
+   "named": [
+    "Warfarin"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "garlic",
+   "to": "diabetes",
+   "named": [
+    "Insulin"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "garlic",
+   "to": "enzymes",
+   "named": [
+    "P-glycoprotein"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "garlic",
+   "to": "hiv",
+   "named": [
+    "Protease inhibitors"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "ginger",
+   "to": "aspirin",
+   "named": [
+    "nonsteroidal anti-inflammatory drugs (NSAIDs)"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "ginger",
+   "to": "blood_thinner",
+   "named": [
+    "Anticoagulants"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "ginger",
+   "to": "diabetes",
+   "named": [
+    "Hypoglycemic agents"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "ginger",
+   "to": "immune_medicine",
+   "named": [
+    "Cyclosporine",
+    "Tacrolimus"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "ginkgo",
+   "to": "antipsychotic",
+   "named": [
+    "Prochlorperazine"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "ginkgo",
+   "to": "aspirin",
+   "named": [
+    "nonsteroidal anti-inflammatory drugs (NSAIDs)"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "ginkgo",
+   "to": "blood_pressure",
+   "named": [
+    "amlodipine"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "ginkgo",
+   "to": "blood_thinner",
+   "named": [
+    "Anticoagulants"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "ginkgo",
+   "to": "diabetes",
+   "named": [
+    "Insulin"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "ginkgo",
+   "to": "enzymes",
+   "named": [
+    "Cytochrome P450",
+    "glucuronosyltransferase",
+    "P-glycoprotein"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "ginkgo",
+   "to": "hiv",
+   "named": [
+    "Efavirenz"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "ginkgo",
+   "to": "immune_medicine",
+   "named": [
+    "Tacrolimus"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "ginkgo",
+   "to": "sedative",
+   "named": [
+    "Midazolam",
+    "Trazodone"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "glucosamine",
+   "to": "blood_thinner",
+   "named": [
+    "Anticoagulants",
+    "Warfarin"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "glutamine",
+   "to": "immune_medicine",
+   "named": [
+    "Methotrexate"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "goldenseal",
+   "to": "cancer",
+   "named": [
+    "Bosutinib"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "goldenseal",
+   "to": "diabetes",
+   "named": [
+    "Metformin"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "grape_seed",
+   "to": "blood_thinner",
+   "named": [
+    "Anticoagulants"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "grape_seed",
+   "to": "enzymes",
+   "named": [
+    "Cytochrome P450 3A4"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "guarana",
+   "to": "blood_thinner",
+   "named": [
+    "Antiplatelet agents"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "guarana",
+   "to": "heart",
+   "named": [
+    "Amiodarone"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "guggul",
+   "to": "enzymes",
+   "named": [
+    "Cytochrome P450 3A4"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "hawthorn",
+   "to": "blood_thinner",
+   "named": [
+    "Anticoagulants"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "hawthorn",
+   "to": "enzymes",
+   "named": [
+    "Cytochrome P450 3A4"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "hawthorn",
+   "to": "heart",
+   "named": [
+    "Digoxin"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "hops",
+   "to": "acetaminophen",
+   "named": [
+    "acetaminophen"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "hops",
+   "to": "enzymes",
+   "named": [
+    "Cytochrome P450"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "horse_chestnut",
+   "to": "blood_thinner",
+   "named": [
+    "Anticoagulants"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "kudzu",
+   "to": "diabetes",
+   "named": [
+    "antidiabetic drugs"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "kudzu",
+   "to": "enzymes",
+   "named": [
+    "cyp2d6",
+    "Cytochrome P450 1A2"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "kudzu",
+   "to": "hormone_cancer",
+   "named": [
+    "Tamoxifen"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "kudzu",
+   "to": "immune_medicine",
+   "named": [
+    "Methotrexate"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "lavender",
+   "to": "sedative",
+   "named": [
+    "CNS depressant",
+    "Sedatives"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "leucine",
+   "to": "diabetes",
+   "named": [
+    "antidiabetic drugs"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "licorice",
+   "to": "blood_pressure",
+   "named": [
+    "Antihypertensives",
+    "Diuretics"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "licorice",
+   "to": "blood_thinner",
+   "named": [
+    "Anticoagulants",
+    "Phenprocoumon"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "licorice",
+   "to": "diabetes",
+   "named": [
+    "Insulin",
+    "Metformin"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "licorice",
+   "to": "enzymes",
+   "named": [
+    "P-glycoprotein"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "licorice",
+   "to": "heart",
+   "named": [
+    "Cardiac glycosides"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "licorice",
+   "to": "immune_medicine",
+   "named": [
+    "Cyclosporine"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "lipoic_acid",
+   "to": "diabetes",
+   "named": [
+    "Hypoglycemic agents"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "maca",
+   "to": "blood_pressure",
+   "named": [
+    "Losartan"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "magnesium",
+   "to": "antibiotic",
+   "named": [
+    "Aminoglycosides",
+    "Antibiotics"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "magnesium",
+   "to": "aspirin",
+   "named": [
+    "nonsteroidal anti-inflammatory drugs (NSAIDs)"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "magnesium",
+   "to": "blood_pressure",
+   "named": [
+    "Calcium channel blockers",
+    "Diuretics"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "magnesium",
+   "to": "blood_thinner",
+   "named": [
+    "Anticoagulants"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "magnesium",
+   "to": "bone",
+   "named": [
+    "Bisphosphonates"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "magnesium",
+   "to": "cancer",
+   "named": [
+    "Cisplatin",
+    "Dasatinib",
+    "Monoclonal antibodies"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "magnesium",
+   "to": "diabetes",
+   "named": [
+    "antidiabetic drugs"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "magnesium",
+   "to": "heart",
+   "named": [
+    "Digoxin"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "magnesium",
+   "to": "immune_medicine",
+   "named": [
+    "Calcineurin inhibitors"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "magnesium",
+   "to": "stomach_acid",
+   "named": [
+    "Proton pump inhibitors"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "magnesium",
+   "to": "thyroid",
+   "named": [
+    "Thyroid hormone"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "maitake",
+   "to": "blood_thinner",
+   "named": [
+    "Warfarin"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "maitake",
+   "to": "diabetes",
+   "named": [
+    "Hypoglycemic agents"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "melatonin",
+   "to": "blood_pressure",
+   "named": [
+    "Nifedipine"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "melatonin",
+   "to": "blood_thinner",
+   "named": [
+    "Anticoagulants"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "melatonin",
+   "to": "enzymes",
+   "named": [
+    "Cytochrome P450 1A2"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "milk_thistle",
+   "to": "antipsychotic",
+   "named": [
+    "Aripiprazole",
+    "Haloperidol"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "milk_thistle",
+   "to": "blood_thinner",
+   "named": [
+    "Warfarin"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "milk_thistle",
+   "to": "enzymes",
+   "named": [
+    "Cytochrome P450 3A4",
+    "glucuronosyltransferase"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "milk_thistle",
+   "to": "immune_medicine",
+   "named": [
+    "Sirolimus"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "nac",
+   "to": "antidepressant",
+   "named": [
+    "Antidepressants"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "nac",
+   "to": "heart",
+   "named": [
+    "Nitroglycerin"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "nattokinase",
+   "to": "aspirin",
+   "named": [
+    "aspirin products"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "nattokinase",
+   "to": "blood_thinner",
+   "named": [
+    "fibrinolytic drugs",
+    "Warfarin"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "nettle",
+   "to": "blood_pressure",
+   "named": [
+    "Antihypertensives",
+    "Diuretics"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "niacin",
+   "to": "seizure",
+   "named": [
+    "Carbamazepine"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "olive_leaf",
+   "to": "blood_pressure",
+   "named": [
+    "Antihypertensives"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "olive_leaf",
+   "to": "diabetes",
+   "named": [
+    "antidiabetic drugs"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "omega3",
+   "to": "blood_thinner",
+   "named": [
+    "Warfarin"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "omega3",
+   "to": "cancer",
+   "named": [
+    "Pazopanib"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "omega3",
+   "to": "immune_medicine",
+   "named": [
+    "Glucocorticoids"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "passionflower",
+   "to": "sedative",
+   "named": [
+    "Benzodiazepines",
+    "Pentobarbital"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "peppermint",
+   "to": "blood_pressure",
+   "named": [
+    "Felodipine"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "peppermint",
+   "to": "cancer",
+   "named": [
+    "5-fluorouracil",
+    "Docetaxel"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "peppermint",
+   "to": "enzymes",
+   "named": [
+    "Cytochrome P450"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "peppermint",
+   "to": "immune_medicine",
+   "named": [
+    "Cyclosporine"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "pomegranate",
+   "to": "blood_thinner",
+   "named": [
+    "Warfarin"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "pomegranate",
+   "to": "diabetes",
+   "named": [
+    "Metformin"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "pomegranate",
+   "to": "enzymes",
+   "named": [
+    "cyp2c9",
+    "cyp3a"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "probiotics",
+   "to": "enzymes",
+   "named": [
+    "enzymes"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "propolis",
+   "to": "blood_thinner",
+   "named": [
+    "Warfarin"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "quercetin",
+   "to": "blood_pressure",
+   "named": [
+    "Losartan"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "quercetin",
+   "to": "blood_thinner",
+   "named": [
+    "Warfarin"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "quercetin",
+   "to": "enzymes",
+   "named": [
+    "Cytochrome P450 3A4"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "quercetin",
+   "to": "hormone_cancer",
+   "named": [
+    "Tamoxifen"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "red_clover",
+   "to": "blood_thinner",
+   "named": [
+    "Anticoagulants"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "red_clover",
+   "to": "enzymes",
+   "named": [
+    "enzymes"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "red_clover",
+   "to": "immune_medicine",
+   "named": [
+    "Methotrexate"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "red_yeast_rice",
+   "to": "enzymes",
+   "named": [
+    "P-glycoprotein"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "red_yeast_rice",
+   "to": "statin",
+   "named": [
+    "Statins"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "reishi",
+   "to": "blood_thinner",
+   "named": [
+    "Anticoagulants"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "reishi",
+   "to": "diabetes",
+   "named": [
+    "Hypoglycemic agents"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "reishi",
+   "to": "enzymes",
+   "named": [
+    "Cytochrome P450"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "reishi",
+   "to": "immune_medicine",
+   "named": [
+    "Immunosuppressants"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "resveratrol",
+   "to": "blood_thinner",
+   "named": [
+    "Antiplatelet"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "resveratrol",
+   "to": "seizure",
+   "named": [
+    "Carbamazepine"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "rhodiola",
+   "to": "antidepressant",
+   "named": [
+    "Antidepressants"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "rhodiola",
+   "to": "blood_pressure",
+   "named": [
+    "Antihypertensives"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "rhodiola",
+   "to": "enzymes",
+   "named": [
+    "cyp2c9",
+    "Cytochrome P450 3A4",
+    "P-glycoprotein"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "rhodiola",
+   "to": "stimulant",
+   "named": [
+    "CNS stimulants"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "same",
+   "to": "antidepressant",
+   "named": [
+    "Antidepressants",
+    "Clomipramine"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "same",
+   "to": "parkinson",
+   "named": [
+    "Levodopa"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "saw_palmetto",
+   "to": "aspirin",
+   "named": [
+    "nonsteroidal anti-inflammatory drugs (NSAIDs)"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "saw_palmetto",
+   "to": "blood_thinner",
+   "named": [
+    "Anticoagulants"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "saw_palmetto",
+   "to": "enzymes",
+   "named": [
+    "glucuronosyltransferase"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "schisandra",
+   "to": "enzymes",
+   "named": [
+    "Cytochrome P450 1A2",
+    "P-glycoprotein"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "schisandra",
+   "to": "immune_medicine",
+   "named": [
+    "Tacrolimus"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "soy_isoflavones",
+   "to": "enzymes",
+   "named": [
+    "P-glycoprotein",
+    "polypeptides"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "soy_isoflavones",
+   "to": "hormone_cancer",
+   "named": [
+    "Aromatase inhibitors",
+    "Tamoxifen"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "soy_isoflavones",
+   "to": "statin",
+   "named": [
+    "Simvastatin"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "st_johns_wort",
+   "to": "acetaminophen",
+   "named": [
+    "acetaminophen"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "st_johns_wort",
+   "to": "antibiotic",
+   "named": [
+    "Rifampicin"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "st_johns_wort",
+   "to": "antidepressant",
+   "named": [
+    "Bupropion",
+    "SSRIs",
+    "Tricyclic antidepressants"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "st_johns_wort",
+   "to": "antipsychotic",
+   "named": [
+    "Clozapine"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "st_johns_wort",
+   "to": "birth_control",
+   "named": [
+    "Oral contraceptives"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "st_johns_wort",
+   "to": "blood_pressure",
+   "named": [
+    "Nifedipine",
+    "talinolol"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "st_johns_wort",
+   "to": "blood_thinner",
+   "named": [
+    "Clopidogrel",
+    "Warfarin"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "st_johns_wort",
+   "to": "cancer",
+   "named": [
+    "Docetaxel",
+    "Imatinib",
+    "Irinotecan"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "st_johns_wort",
+   "to": "cough",
+   "named": [
+    "Dextromethorphan"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "st_johns_wort",
+   "to": "diabetes",
+   "named": [
+    "Gliclazide"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "st_johns_wort",
+   "to": "heart",
+   "named": [
+    "Ambrisentan",
+    "Digoxin"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "st_johns_wort",
+   "to": "hiv",
+   "named": [
+    "Dolutegravir",
+    "HIV protease inhibitors"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "st_johns_wort",
+   "to": "immune_medicine",
+   "named": [
+    "Cyclosporin",
+    "Methotrexate"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "st_johns_wort",
+   "to": "migraine",
+   "named": [
+    "Triptans"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "st_johns_wort",
+   "to": "sedative",
+   "named": [
+    "Alcohol",
+    "Alprazolam",
+    "fentanyl",
+    "Oxycodone",
+    "Zolpidem"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "st_johns_wort",
+   "to": "statin",
+   "named": [
+    "Statins"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "taurine",
+   "to": "blood_pressure",
+   "named": [
+    "Antihypertensives"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "tribulus",
+   "to": "blood_pressure",
+   "named": [
+    "Antihypertensives"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "tribulus",
+   "to": "blood_thinner",
+   "named": [
+    "Clopidogrel"
+   ],
+   "basis": "people"
+  },
+  {
+   "of": "tribulus",
+   "to": "diabetes",
+   "named": [
+    "antidiabetic drugs"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "tribulus",
+   "to": "enzymes",
+   "named": [
+    "P-glycoprotein"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "turmeric",
+   "to": "acetaminophen",
+   "named": [
+    "Acetaminophen"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "turmeric",
+   "to": "antibiotic",
+   "named": [
+    "Norfloxacin"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "turmeric",
+   "to": "aspirin",
+   "named": [
+    "aspirin products",
+    "Ibuprofen"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "turmeric",
+   "to": "blood_pressure",
+   "named": [
+    "Celiprolol",
+    "Losartan",
+    "Verapamil"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "turmeric",
+   "to": "blood_thinner",
+   "named": [
+    "Anticoagulants"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "turmeric",
+   "to": "cancer",
+   "named": [
+    "Camptothecin",
+    "Cyclophosphamide",
+    "Doxorubicin",
+    "Mechlorethamine",
+    "Paclitaxel"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "turmeric",
+   "to": "enzymes",
+   "named": [
+    "cyp2d6",
+    "Cytochrome P450 1A2",
+    "Cytochrome P450 3A4",
+    "enzymes"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "turmeric",
+   "to": "immune_medicine",
+   "named": [
+    "Tacrolimus"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "valerian",
+   "to": "antipsychotic",
+   "named": [
+    "Haloperidol"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "valerian",
+   "to": "enzymes",
+   "named": [
+    "cyp2d6",
+    "Cytochrome P450 3A4",
+    "glucuronosyltransferase",
+    "P-glycoprotein"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "valerian",
+   "to": "sedative",
+   "named": [
+    "Barbiturates",
+    "Benzodiazepines"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_a",
+   "to": "blood_thinner",
+   "named": [
+    "Warfarin"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_a",
+   "to": "cancer",
+   "named": [
+    "bexarotene"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_a",
+   "to": "sedative",
+   "named": [
+    "Alcohol"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_b12",
+   "to": "birth_control",
+   "named": [
+    "Oral contraceptives"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_b12",
+   "to": "diabetes",
+   "named": [
+    "Biguanides"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_b12",
+   "to": "stomach_acid",
+   "named": [
+    "Proton pump inhibitors"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_b6",
+   "to": "birth_control",
+   "named": [
+    "Oral contraceptives"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_b6",
+   "to": "cancer",
+   "named": [
+    "Altretamine"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_b6",
+   "to": "parkinson",
+   "named": [
+    "Levodopa"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_c",
+   "to": "acetaminophen",
+   "named": [
+    "acetaminophen"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_c",
+   "to": "blood_pressure",
+   "named": [
+    "Beta adrenergic receptor antagonist"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_c",
+   "to": "cancer",
+   "named": [
+    "Bortezomib",
+    "Chemotherapy drug"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_d",
+   "to": "statin",
+   "named": [
+    "Atorvastatin"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_d",
+   "to": "stomach_acid",
+   "named": [
+    "Aluminum hydroxide"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_e",
+   "to": "blood_thinner",
+   "named": [
+    "Warfarin"
+   ],
+   "basis": ""
+  },
+  {
+   "of": "zinc",
+   "to": "antibiotic",
+   "named": [
+    "Fluoroquinolones",
+    "Tetracyclines"
+   ],
+   "basis": ""
+  }
+ ],
+ "effects": [
+  {
+   "of": "andrographis",
+   "to": "diarrhea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "andrographis",
+   "to": "headache",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "andrographis",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "andrographis",
+   "to": "rash",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "andrographis",
+   "to": "tiredness",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "arginine",
+   "to": "bloating",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "arginine",
+   "to": "diarrhea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "arginine",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "arginine",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "ashwagandha",
+   "to": "appetite",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "ashwagandha",
+   "to": "constipation",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "ashwagandha",
+   "to": "diarrhea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "ashwagandha",
+   "to": "dizziness",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "ashwagandha",
+   "to": "headache",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "ashwagandha",
+   "to": "heartbeat",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "ashwagandha",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "ashwagandha",
+   "to": "rash",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "ashwagandha",
+   "to": "sleepiness",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "ashwagandha",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "ashwagandha",
+   "to": "tiredness",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "asian_ginseng",
+   "to": "diarrhea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "asian_ginseng",
+   "to": "heartbeat",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "asian_ginseng",
+   "to": "insomnia",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "asian_ginseng",
+   "to": "mood",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "asian_ginseng",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "astragalus",
+   "to": "headache",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "astragalus",
+   "to": "tiredness",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "berberine",
+   "to": "appetite",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "berberine",
+   "to": "constipation",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "berberine",
+   "to": "diarrhea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "berberine",
+   "to": "rash",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "berberine",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "bitter_melon",
+   "to": "bleeding",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "bitter_melon",
+   "to": "headache",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "bitter_melon",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "black_cohosh",
+   "to": "dizziness",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "black_cohosh",
+   "to": "headache",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "black_cohosh",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "black_cohosh",
+   "to": "rash",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "boswellia",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "boswellia",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "broccoli_sprout",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "broccoli_sprout",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "burdock",
+   "to": "breathing",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "calcium",
+   "to": "bloating",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "calcium",
+   "to": "constipation",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "calcium",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "calcium",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "calcium",
+   "to": "tiredness",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "carnitine",
+   "to": "diarrhea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "carnitine",
+   "to": "headache",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "carnitine",
+   "to": "low_sugar",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "carnitine",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "cats_claw",
+   "to": "diarrhea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "cats_claw",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "cats_claw",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "cayenne",
+   "to": "headache",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "cayenne",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "chamomile",
+   "to": "allergy",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "chamomile",
+   "to": "breathing",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "chamomile",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "chamomile",
+   "to": "rash",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "chasteberry",
+   "to": "headache",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "chasteberry",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "chasteberry",
+   "to": "rash",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "chromium",
+   "to": "liver",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "chromium",
+   "to": "low_sugar",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "cinnamon",
+   "to": "allergy",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "coq10",
+   "to": "appetite",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "coq10",
+   "to": "diarrhea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "coq10",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "cordyceps",
+   "to": "bleeding",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "cranberry",
+   "to": "bleeding",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "cranberry",
+   "to": "diarrhea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "cranberry",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "dandelion",
+   "to": "diarrhea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "dandelion",
+   "to": "low_sugar",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "dandelion",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "devils_claw",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "dim",
+   "to": "rash",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "dong_quai",
+   "to": "bloating",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "dong_quai",
+   "to": "diarrhea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "echinacea",
+   "to": "constipation",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "echinacea",
+   "to": "dizziness",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "echinacea",
+   "to": "headache",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "echinacea",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "echinacea",
+   "to": "rash",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "elderberry",
+   "to": "allergy",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "elderberry",
+   "to": "dizziness",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "elderberry",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "elderberry",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "evening_primrose",
+   "to": "bleeding",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "evening_primrose",
+   "to": "headache",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "evening_primrose",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "evening_primrose",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "fenugreek",
+   "to": "breathing",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "fenugreek",
+   "to": "dizziness",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "fenugreek",
+   "to": "mood",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "fenugreek",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "fenugreek",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "feverfew",
+   "to": "bleeding",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "feverfew",
+   "to": "mood",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "feverfew",
+   "to": "muscle",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "feverfew",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "five_htp",
+   "to": "diarrhea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "five_htp",
+   "to": "headache",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "five_htp",
+   "to": "heartbeat",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "five_htp",
+   "to": "insomnia",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "five_htp",
+   "to": "mood",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "five_htp",
+   "to": "muscle",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "five_htp",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "five_htp",
+   "to": "rash",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "five_htp",
+   "to": "swelling",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "folate",
+   "to": "constipation",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "folate",
+   "to": "diarrhea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "folate",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "folate",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "garcinia",
+   "to": "headache",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "garcinia",
+   "to": "heartbeat",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "garcinia",
+   "to": "mood",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "garcinia",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "garcinia",
+   "to": "rash",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "garcinia",
+   "to": "sweating",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "garlic",
+   "to": "bleeding",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "garlic",
+   "to": "diarrhea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "garlic",
+   "to": "headache",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "garlic",
+   "to": "low_sugar",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "garlic",
+   "to": "sweating",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "garlic",
+   "to": "tiredness",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "ginger",
+   "to": "bleeding",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "ginger",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "ginger",
+   "to": "tiredness",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "ginkgo",
+   "to": "bleeding",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "ginkgo",
+   "to": "headache",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "ginkgo",
+   "to": "rash",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "ginkgo",
+   "to": "seizures",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "ginkgo",
+   "to": "tiredness",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "glucosamine",
+   "to": "breathing",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "glucosamine",
+   "to": "low_pressure",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "glucosamine",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "glucosamine",
+   "to": "rash",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "glucosamine",
+   "to": "sleepiness",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "glucosamine",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "glutamine",
+   "to": "headache",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "glutamine",
+   "to": "liver",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "glutamine",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "green_tea",
+   "to": "headache",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "green_tea",
+   "to": "insomnia",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "green_tea",
+   "to": "liver",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "green_tea",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "green_tea",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "green_tea",
+   "to": "swelling",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "guarana",
+   "to": "heartbeat",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "guarana",
+   "to": "mood",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "guarana",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "guarana",
+   "to": "seizures",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "guggul",
+   "to": "bloating",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "guggul",
+   "to": "diarrhea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "guggul",
+   "to": "headache",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "guggul",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "hawthorn",
+   "to": "dizziness",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "hawthorn",
+   "to": "low_pressure",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "hawthorn",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "horse_chestnut",
+   "to": "breathing",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "horse_chestnut",
+   "to": "heartbeat",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "horse_chestnut",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "horse_chestnut",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "horse_chestnut",
+   "to": "sweating",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "kudzu",
+   "to": "appetite",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "kudzu",
+   "to": "liver",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "kudzu",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "kudzu",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "lavender",
+   "to": "bloating",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "lavender",
+   "to": "muscle",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "lavender",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "licorice",
+   "to": "bleeding",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "licorice",
+   "to": "heartbeat",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "licorice",
+   "to": "high_pressure",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "licorice",
+   "to": "muscle",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "licorice",
+   "to": "tiredness",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "lipoic_acid",
+   "to": "dizziness",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "lipoic_acid",
+   "to": "low_sugar",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "lipoic_acid",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "lipoic_acid",
+   "to": "seizures",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "lipoic_acid",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "maca",
+   "to": "insomnia",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "maca",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "maca",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "magnesium",
+   "to": "appetite",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "magnesium",
+   "to": "constipation",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "magnesium",
+   "to": "diarrhea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "magnesium",
+   "to": "high_pressure",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "magnesium",
+   "to": "low_pressure",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "magnesium",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "magnesium",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "melatonin",
+   "to": "headache",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "melatonin",
+   "to": "heartbeat",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "melatonin",
+   "to": "insomnia",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "melatonin",
+   "to": "rash",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "melatonin",
+   "to": "sleepiness",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "melatonin",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "melatonin",
+   "to": "sweating",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "melatonin",
+   "to": "swelling",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "milk_thistle",
+   "to": "allergy",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "milk_thistle",
+   "to": "diarrhea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "milk_thistle",
+   "to": "heartbeat",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "milk_thistle",
+   "to": "mood",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "milk_thistle",
+   "to": "muscle",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "milk_thistle",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "milk_thistle",
+   "to": "rash",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "milk_thistle",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "milk_thistle",
+   "to": "sweating",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "milk_thistle",
+   "to": "swelling",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "nac",
+   "to": "diarrhea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "nac",
+   "to": "headache",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "nac",
+   "to": "low_pressure",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "nac",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "nac",
+   "to": "rash",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "nac",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "nac",
+   "to": "tiredness",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "nattokinase",
+   "to": "breathing",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "nettle",
+   "to": "low_sugar",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "niacin",
+   "to": "dizziness",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "niacin",
+   "to": "headache",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "niacin",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "niacin",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "niacin",
+   "to": "tiredness",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "olive_leaf",
+   "to": "allergy",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "omega3",
+   "to": "diarrhea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "omega3",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "omega3",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "passionflower",
+   "to": "dizziness",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "passionflower",
+   "to": "heartbeat",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "passionflower",
+   "to": "mood",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "passionflower",
+   "to": "muscle",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "passionflower",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "passionflower",
+   "to": "sleepiness",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "passionflower",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "passionflower",
+   "to": "tiredness",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "peppermint",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "peppermint",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "pomegranate",
+   "to": "appetite",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "pomegranate",
+   "to": "constipation",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "pomegranate",
+   "to": "diarrhea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "pomegranate",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "probiotics",
+   "to": "diarrhea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "probiotics",
+   "to": "sweating",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "propolis",
+   "to": "allergy",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "propolis",
+   "to": "liver",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "propolis",
+   "to": "rash",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "propolis",
+   "to": "swelling",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "red_yeast_rice",
+   "to": "bloating",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "red_yeast_rice",
+   "to": "dizziness",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "red_yeast_rice",
+   "to": "liver",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "red_yeast_rice",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "reishi",
+   "to": "diarrhea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "reishi",
+   "to": "insomnia",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "reishi",
+   "to": "liver",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "reishi",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "resveratrol",
+   "to": "diarrhea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "resveratrol",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "rhodiola",
+   "to": "dizziness",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "rhodiola",
+   "to": "heartbeat",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "same",
+   "to": "bloating",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "same",
+   "to": "diarrhea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "same",
+   "to": "headache",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "same",
+   "to": "mood",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "same",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "saw_palmetto",
+   "to": "bleeding",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "saw_palmetto",
+   "to": "diarrhea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "saw_palmetto",
+   "to": "headache",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "saw_palmetto",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "saw_palmetto",
+   "to": "tiredness",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "schisandra",
+   "to": "sleepiness",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "selenium",
+   "to": "breathing",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "selenium",
+   "to": "mood",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "selenium",
+   "to": "muscle",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "selenium",
+   "to": "tiredness",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "shiitake",
+   "to": "allergy",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "st_johns_wort",
+   "to": "bleeding",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "st_johns_wort",
+   "to": "headache",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "st_johns_wort",
+   "to": "heartbeat",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "st_johns_wort",
+   "to": "mood",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "st_johns_wort",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "st_johns_wort",
+   "to": "sleepiness",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "taurine",
+   "to": "heartbeat",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "taurine",
+   "to": "seizures",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "tribulus",
+   "to": "seizures",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "tribulus",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "turmeric",
+   "to": "rash",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "turmeric",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "valerian",
+   "to": "diarrhea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "valerian",
+   "to": "dizziness",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "valerian",
+   "to": "headache",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "valerian",
+   "to": "mood",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "valerian",
+   "to": "sleepiness",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "valerian",
+   "to": "sweating",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_a",
+   "to": "breathing",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_a",
+   "to": "headache",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_a",
+   "to": "liver",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_a",
+   "to": "muscle",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_a",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_b6",
+   "to": "muscle",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_c",
+   "to": "breathing",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_c",
+   "to": "diarrhea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_c",
+   "to": "headache",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_c",
+   "to": "liver",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_c",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_c",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_d",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_d",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_e",
+   "to": "dizziness",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_e",
+   "to": "muscle",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_e",
+   "to": "rash",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_e",
+   "to": "tiredness",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "zinc",
+   "to": "diarrhea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "zinc",
+   "to": "headache",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "zinc",
+   "to": "mood",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "zinc",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "zinc",
+   "to": "rash",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "zinc",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "zinc",
+   "to": "swelling",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "zinc",
+   "to": "tiredness",
+   "named": [],
+   "basis": ""
+  }
+ ],
+ "listed_for": [
+  {
+   "of": "aloe",
+   "to": "sugar",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "andrographis",
+   "to": "colds",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "arginine",
+   "to": "heart",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "ashwagandha",
+   "to": "joints",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "ashwagandha",
+   "to": "stress",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "ashwagandha",
+   "to": "sugar",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "asian_ginseng",
+   "to": "colds",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "asian_ginseng",
+   "to": "sugar",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "berberine",
+   "to": "cholesterol",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "berberine",
+   "to": "sugar",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "biotin",
+   "to": "skin",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "bitter_melon",
+   "to": "sugar",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "black_cohosh",
+   "to": "period",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "boswellia",
+   "to": "joints",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "bromelain",
+   "to": "joints",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "burdock",
+   "to": "sugar",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "calcium",
+   "to": "bones",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "calcium",
+   "to": "heart",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "carnitine",
+   "to": "heart",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "carnitine",
+   "to": "sugar",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "cats_claw",
+   "to": "digestion",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "cats_claw",
+   "to": "joints",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "cayenne",
+   "to": "sugar",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "chamomile",
+   "to": "digestion",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "chamomile",
+   "to": "stress",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "chasteberry",
+   "to": "period",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "chromium",
+   "to": "sugar",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "cinnamon",
+   "to": "joints",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "cinnamon",
+   "to": "sugar",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "coq10",
+   "to": "cholesterol",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "coq10",
+   "to": "heart",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "cranberry",
+   "to": "bladder",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "cranberry",
+   "to": "heart",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "damiana",
+   "to": "period",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "damiana",
+   "to": "stress",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "damiana",
+   "to": "sugar",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "dandelion",
+   "to": "sugar",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "devils_claw",
+   "to": "digestion",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "devils_claw",
+   "to": "joints",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "dong_quai",
+   "to": "period",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "echinacea",
+   "to": "colds",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "elderberry",
+   "to": "cholesterol",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "elderberry",
+   "to": "colds",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "eleuthero",
+   "to": "colds",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "evening_primrose",
+   "to": "joints",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "fenugreek",
+   "to": "cholesterol",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "fenugreek",
+   "to": "digestion",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "fenugreek",
+   "to": "sugar",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "feverfew",
+   "to": "joints",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "feverfew",
+   "to": "period",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "five_htp",
+   "to": "menopause",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "five_htp",
+   "to": "stress",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "five_htp",
+   "to": "weight",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "flaxseed",
+   "to": "cholesterol",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "flaxseed",
+   "to": "sugar",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "folate",
+   "to": "heart",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "garlic",
+   "to": "cholesterol",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "garlic",
+   "to": "heart",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "ginger",
+   "to": "joints",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "ginkgo",
+   "to": "heart",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "ginkgo",
+   "to": "memory",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "glucosamine",
+   "to": "joints",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "goldenseal",
+   "to": "digestion",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "grape_seed",
+   "to": "cholesterol",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "grape_seed",
+   "to": "heart",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "guggul",
+   "to": "cholesterol",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "guggul",
+   "to": "joints",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "guggul",
+   "to": "skin",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "hawthorn",
+   "to": "heart",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "hops",
+   "to": "joints",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "hops",
+   "to": "sugar",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "horse_chestnut",
+   "to": "heart",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "kudzu",
+   "to": "colds",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "kudzu",
+   "to": "sugar",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "lavender",
+   "to": "stress",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "leucine",
+   "to": "muscles",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "leucine",
+   "to": "sugar",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "licorice",
+   "to": "digestion",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "lipoic_acid",
+   "to": "sugar",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "lutein",
+   "to": "eyes",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "lycopene",
+   "to": "eyes",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "lycopene",
+   "to": "heart",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "magnesium",
+   "to": "bones",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "magnesium",
+   "to": "heart",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "magnesium",
+   "to": "menopause",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "magnesium",
+   "to": "period",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "magnesium",
+   "to": "sugar",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "maitake",
+   "to": "cholesterol",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "maitake",
+   "to": "heart",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "maitake",
+   "to": "sugar",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "nattokinase",
+   "to": "heart",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "nettle",
+   "to": "joints",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "nettle",
+   "to": "prostate",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "niacin",
+   "to": "skin",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "olive_leaf",
+   "to": "cholesterol",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "olive_leaf",
+   "to": "heart",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "omega3",
+   "to": "cholesterol",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "omega3",
+   "to": "heart",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "peppermint",
+   "to": "digestion",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "pomegranate",
+   "to": "cholesterol",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "pomegranate",
+   "to": "heart",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "probiotics",
+   "to": "bladder",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "probiotics",
+   "to": "digestion",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "propolis",
+   "to": "heart",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "propolis",
+   "to": "sugar",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "quercetin",
+   "to": "heart",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "red_clover",
+   "to": "bones",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "red_clover",
+   "to": "cholesterol",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "red_yeast_rice",
+   "to": "cholesterol",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "reishi",
+   "to": "cholesterol",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "resveratrol",
+   "to": "heart",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "resveratrol",
+   "to": "joints",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "resveratrol",
+   "to": "sugar",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "same",
+   "to": "joints",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "same",
+   "to": "menopause",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "selenium",
+   "to": "heart",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "selenium",
+   "to": "sugar",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "shiitake",
+   "to": "cholesterol",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "soy_isoflavones",
+   "to": "bones",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "soy_isoflavones",
+   "to": "cholesterol",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "soy_isoflavones",
+   "to": "heart",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "st_johns_wort",
+   "to": "stress",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "taurine",
+   "to": "heart",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "taurine",
+   "to": "sugar",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "theanine",
+   "to": "stress",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "tribulus",
+   "to": "heart",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "tribulus",
+   "to": "joints",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "turmeric",
+   "to": "joints",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "valerian",
+   "to": "muscles",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "valerian",
+   "to": "stress",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_a",
+   "to": "eyes",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_a",
+   "to": "skin",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_b12",
+   "to": "blood",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_b12",
+   "to": "heart",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_b6",
+   "to": "heart",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_b6",
+   "to": "sugar",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_c",
+   "to": "colds",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_c",
+   "to": "heart",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_d",
+   "to": "bones",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "vitamin_e",
+   "to": "heart",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "zinc",
+   "to": "colds",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "zinc",
+   "to": "joints",
+   "named": [],
+   "basis": ""
+  }
+ ]
+}

@@ -27,6 +27,8 @@ refuses unless the member is verified and the exact cart was read back and confi
 By default nothing leaves the computer. `VOICE_MODEL=1` turns on a second reader for unclear
 messages, which sends them to OpenAI after personal details are removed. It does not write replies.
 
+It also looks at the member's recent simulated orders before it places a new one, offers a cheaper match on request, and answers questions about recalls. [The simulated day](simulated-day.md) tests this with new shoppers each time.
+
 ## Prompts
 
 - [Build the app](../prompts/voice-agent-build.md)

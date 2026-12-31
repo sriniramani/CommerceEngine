@@ -16,7 +16,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from src import tracing
+from src import basket, tracing
 from src.catalog.models import Product, format_cents
 from src.catalog.store import (
     MAX_QUANTITY,
@@ -25,13 +25,17 @@ from src.catalog.store import (
     SearchFilters,
     quarter_end,
 )
+from src.products import get_products
 from src.safety import faa, guard, insurance
-from src.safety.intake import ProfileUpdate, apply, read_profile
+from src.safety.intake import ProfileUpdate, apply, describe, read_profile
 from src.safety.registry import get_registry
 from src.safety.schemas import MemberProfile, SafetyCheckResult
 from src.sales.understanding import Understanding, understand
 from src.security.injection_detector import detect_injection
 from src.security.pii_redactor import PII_PATTERNS, redact_pii
+from src.supplements import finder
+from src.supplements.models import get_guide
+from src.supplements.updates import get_updates, warned
 
 logger = logging.getLogger(__name__)
 
@@ -40,6 +44,11 @@ PILOT_OFF = "OK, I won't show the FAA checks for pilots."
 _ASKS_IF_SAFE = re.compile(
     r"\b(?:can|may|could|should|is it|ok(?:ay)?|safe|mix|combine|together|interact|how much|"
     r"how many)\b.*\b(?:take|taking|use|using|with|fly|flying|safe|together|mix|combine)\b",
+    re.I,
+)
+_RECALL = re.compile(
+    r"\brecall(?:s|ed)\b|\b(?:an?|any|the|fda|product|on|under) recall\b|"
+    r"\bfda (?:warning|alert|list)s?\b",
     re.I,
 )
 # Item category -> a related item to look for. Each is offered once per conversation.
@@ -165,6 +174,8 @@ class SalesAgent:
         return f"{note}\n\n{answer}" if note else answer
 
     def _route(self, session: SalesSession, u: Understanding, text: str, use_model: bool) -> str:
+        if _RECALL.search(text):
+            return self._recall(text)
         names = self.registry.find(text)
         if (
             names
@@ -172,6 +183,9 @@ class SalesAgent:
             and _ASKS_IF_SAFE.search(text)
         ):
             return self._check_medicines(session, names)
+        if u.intent == "unknown" and finder.named_ingredients(text.lower(), get_guide()):
+            if extra := self._outside(session, text):
+                return f"I didn't find that in the {self.catalog.data.plan_year} catalog.{extra}"
         if u.intent == "unknown" and use_model and self.fallback and session.llm_available:
             try:
                 u = self.fallback(text)
@@ -310,6 +324,52 @@ class SalesAgent:
             f"{found}\n\nI can't give medical advice or a dose. Follow the Drug Facts label and "
             'ask your pharmacist: "Can I safely take this with everything else I\'m using?"'
         )
+
+    def _recall(self, text: str) -> str:
+        """What the FDA supplement list we hold says. It has no other kind of product in it."""
+        updates = get_updates()
+        if updates is None:
+            return "I don't have the FDA's list. Please check fda.gov or ask your pharmacist."
+        if notice := warned(text):
+            return (
+                f"**The FDA published a recall or warning for a product with that name on "
+                f"{notice.date}.** Please stop using it and read the notice: {notice.url}"
+            )
+        return (
+            f"I didn't find that product in the FDA's supplement recalls and warnings, read on "
+            f"{updates.read_on}. **That doesn't prove it is safe.** The list I hold covers "
+            "supplements only, so please check fda.gov/safety/recalls for medicines and devices."
+        )
+
+    def _outside(self, session: SalesSession, query: str) -> str:
+        """Checked supplements for a need the catalog can't meet. They are never in the cart."""
+        if session.for_child:
+            return ""
+        about = describe(session.profile)
+        found = finder.find(query, about, use_model=False, limit=3)
+        limit = session.last_filters.get("max_price_cents")
+        rows = [
+            q for o in found.offers
+            if (q := get_products().get(o.sku)) and (limit is None or q.price_cents <= limit)
+        ]  # fmt: skip
+        if found.status != "ok" or not found.sources:
+            return ""
+        if not rows:
+            held = [f'- **{h.name}**. {h.why} NIH: "{h.quote}"' for h in found.held]
+            lead = "\n\nOn supplements, which your allowance doesn't cover:\n\n"
+            return lead + "\n".join(held) if held else ""
+        lines = "\n".join(f"- {q.name}, {q.size}: {q.price} ({q.sku})" for q in rows)
+        ask = "" if about else f" {finder.ASK_FIRST}"
+        return (
+            "\n\nThe supplement list has these. **Your OTC allowance doesn't cover them**, "
+            f"and I can't add them to this order:\n\n{lines}\n\nSee the Supplement Finder for "
+            f"what NIH says about them.{ask}"
+        )
+
+    def _daily_limits(self, session: SalesSession) -> list[str]:
+        """Vitamins and minerals in the cart that go over an adult daily limit."""
+        found = basket.check(session.cart).problems if session.cart else []
+        return [p.text for p in found if p.kind in ("limit", "not_sold")]
 
     def _fly_note(self, session: SalesSession, numbers: list[str]) -> str:
         """DO NOT FLY block, plus a ground trial line for items that are not NO GO."""
@@ -454,7 +514,10 @@ class SalesAgent:
                 return "Every match contains something you're allergic to. Ask your pharmacist."
             limit = filters.max_price_cents
             price = f" at {format_cents(limit)} or less" if limit is not None else ""
-            return f"I didn't find a match{price}. Try different words or a higher price limit."
+            return (
+                f"I didn't find a match{price}. Try different words or a higher price limit."
+                + self._outside(session, session.last_query)
+            )
         session.shown += len(page)
         session.last_results = [p.item_number for p in page]
         lines = "\n".join(
@@ -724,6 +787,7 @@ class SalesAgent:
         else:
             lines = ["**Allergies and medicines were not checked** because you skipped them."]
         lines += result.warnings
+        lines += [f"{w} Ask your pharmacist first." for w in self._daily_limits(session)]
         text = "\n\n**Safety check**\n\n" + "\n".join(f"- {ln}" for ln in lines)
         fly = self._fly_note(session, list(session.cart))
         return f"{text}\n\n{fly}" if fly else text

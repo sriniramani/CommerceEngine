@@ -1,8 +1,7 @@
 # SIMULATED. No member, order, code, fee or policy here is real. Product names, prices and labels
 # are real and come from data/catalog and data/supplements.
 today: 2026-12-30
-members: 60            # usr_0001 to usr_0060, made in src/voice/shop.py from a fixed seed
-seed: 2026
+# The 60 members and their past orders are in members.json.
 shipping: {fee_cents: 599, free_from_cents: 5000, days: "3 to 5 business days"}
 returns: {days: 30}
 identity: {tries: 3, minutes: 15}

@@ -37,6 +37,8 @@ DISEASE_CLAIM = re.compile(
     rf"\b(?:{DISEASE})",
     re.I,
 )
+# The statement the law asks for names a disease on purpose.
+NOTICE = re.compile(r"[^.?!\n]*\bnot intended to (?:diagnose|treat)[^.?!\n]*[.?!]?", re.I)
 _STRUCTURE = re.compile(
     r"\b(?:supports?|helps? (?:support|maintain|promote)|promotes?|maintains?|contributes? to|"
     r"essential for|important for)\b",

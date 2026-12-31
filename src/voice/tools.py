@@ -15,6 +15,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from src import basket
 from src.catalog.models import format_cents
 from src.voice.compliance import DISCLAIMER
 from src.voice.shop import MAX_QUANTITY, Item, Member, Shop
@@ -210,6 +211,8 @@ class Toolbox:
             item = self.shop.items.get(x.sku)
             if item is None:
                 return {"error": "unknown_sku", "sku": x.sku}
+            if item.blocked:
+                return {"error": "not_sold", "sku": x.sku}
             if not item.in_stock:
                 return {"error": "out_of_stock", "sku": x.sku}
             lines.append((item, x.quantity))
@@ -271,6 +274,8 @@ class Toolbox:
             return {"error": "not_verified"}
         if not self.quoted or self.confirmed != quote_key(d.cart_items):
             return {"error": "not_confirmed"}
+        if any(p.level == "stop" for p in basket.check([x.sku for x in d.cart_items]).problems):
+            return {"error": "unsafe_together"}
         if d.payment_ref != member.payment_ref or d.shipping_id != member.shipping_id:
             return {"error": "not_on_file"}
         total, self.quoted, self.confirmed = self.quoted["total"], None, ""

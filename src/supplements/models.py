@@ -27,6 +27,8 @@ class LabelIngredient(BaseModel):
 
     @property
     def text(self) -> str:
+        if self.unit and not self.amount:
+            return f"{self.name} (amount not listed)"
         return f"{self.name} {self.amount} {self.unit}".strip()
 
 
@@ -57,6 +59,11 @@ class Supplement(BaseModel):
     label_marks: list[str] = Field(default_factory=list)  # seals and diet statements as printed
     guide: list[str] = Field(default_factory=list)  # keys in guide.yaml found on the label
     for_children: bool = False
+    rating: float | None = None  # stars out of 5 on the store's own page, for all sizes together
+    reviews: int = 0
+    store_warning: str = ""  # a California warning on the store page
+    filled: dict[str, str] = Field(default_factory=dict)  # facts not from NIH, and their source
+    not_stated: list[str] = Field(default_factory=list)  # printed by neither NIH nor the store
 
     @property
     def price(self) -> str:
@@ -65,6 +72,15 @@ class Supplement(BaseModel):
     @property
     def label_url(self) -> str:
         return f"https://dsld.od.nih.gov/label/{self.label_id}"
+
+    @property
+    def description(self) -> str:
+        """Plain facts from the label. The maker's advertising is not repeated."""
+        named = ", ".join(i.text for i in self.ingredients[:3])
+        more = len(self.ingredients) - 3
+        named += f" and {more} more" if more > 0 else ""
+        kind = self.form or "Supplement"
+        return f"{kind} with {named}. {self.size}. Serving: {self.serving_size}."
 
     @property
     def title(self) -> str:
@@ -105,22 +121,48 @@ class Guide(BaseModel):
     people: dict[str, People]
     ingredients: dict[str, GuideEntry]
     limits: dict[str, float]  # most an adult should take in a day, in mg
+    also: dict[str, str] = {}  # other names a label uses for a nutrient with a limit
+
+    def limited(self, ingredient: str) -> str:
+        """The nutrient with a limit that this label name stands for, or ""."""
+        for name in self.limits:
+            other = f"|{self.also[name]}" if name in self.also else ""
+            if re.match(rf"(?:{name}(?![a-z0-9]){other})", ingredient, re.I):
+                return name
+        return ""
+
+    def amounts(self, product: Supplement) -> dict[str, float | None]:
+        """What one serving holds of each nutrient that has a limit, in mg. None: not readable."""
+        found: dict[str, float | None] = {}
+        for i in product.ingredients:
+            if name := self.limited(i.name):
+                found[name] = _more(found.get(name), in_mg(name, i.amount, i.unit))
+        return found
 
     def over_limit(self, product: Supplement) -> list[str]:
         """Nutrients above the adult daily limit in one serving."""
-        over = []
-        for name, limit in self.limits.items():
-            for i in product.ingredients:
-                if not re.match(rf"{name}(?![a-z0-9])", i.name, re.I):
-                    continue
-                unit = i.unit.lower().split(" ")[0]
-                scale = {"mg": 1, "mcg": 0.001, "g": 1000}.get(unit)
-                if unit == "iu" and name == "Vitamin D":
-                    scale = 0.000025
-                amount = re.sub(r"[^\d.]", "", i.amount)
-                if scale and amount and float(amount) * scale > limit * 1.001:
-                    over.append(i.name)
-        return list(dict.fromkeys(over))
+        amounts = self.amounts(product)
+        return [n for n, mg in amounts.items() if mg is not None and above(mg, self.limits[n])]
+
+
+def _more(a: float | None, b: float | None) -> float | None:
+    """The larger one. A label can list a nutrient twice: as a total and as a part of it."""
+    return b if a is None else a if b is None else max(a, b)
+
+
+def above(mg: float, limit: float) -> bool:
+    return mg > limit * 1.001  # leaves room for rounding on the label
+
+
+def in_mg(nutrient: str, amount: str, unit: str) -> float | None:
+    """None if the amount can't be read. IU is used for vitamin D only: for vitamins A and E the
+    answer depends on the form, which a label may not say."""
+    unit = unit.lower().split(" ")[0]
+    scale = {"mg": 1, "mcg": 0.001, "g": 1000}.get(unit)
+    if unit == "iu" and nutrient == "Vitamin D":
+        scale = 0.000025
+    digits = re.sub(r"[^\d.]", "", amount)
+    return float(digits) * scale if scale and digits.strip(".") else None
 
 
 class Inventory(BaseModel):

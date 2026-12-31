@@ -10,10 +10,12 @@ The demonstration catalog is the HealthSpring 2026 over-the-counter (OTC) bookle
 
 **This is a demonstration.** Payments, clinician approvals, competitor prices and barcodes are simulated and marked as such. It is not connected to HealthSpring's ordering system and does not give medical advice.
 
-- **Watch:** [demo video](docs/safeotc-demo.mp4), about 8 minutes with narration and captions
+- **Watch:** [CommerceEngine demo](docs/commerce-engine-demo.mp4), about 8 minutes: the problem, the design, every module working, and how RAG and Graph RAG find an answer
+- **Watch:** [SafeOTC demo](docs/safeotc-demo.mp4), about 8 minutes: requirements, security, deployment and roadmap in more depth
 - **Watch:** [agentic AI deep dive](docs/agentic-ai-deep-dive.mp4), 13 minutes: every agent, the design choices, trade-offs, weak spots and next steps
 - **Watch:** [customer service agent demo](docs/customer-service-demo.mp4), under 2 minutes, real answers in the SafeOTC shop
 - **Watch:** [content demo](docs/content-demo.mp4), under 2 minutes, drafts for all 628 items
+- **Watch:** [ten component videos](docs/videos/README.md), about 2 minutes each, one for each part of the system
 - **Read:** project guide with requirements, scope and roadmap, as [PDF](docs/project-guide.pdf) or [Word](docs/project-guide.docx)
 
 ## Contents
@@ -40,6 +42,8 @@ The demonstration catalog is the HealthSpring 2026 over-the-counter (OTC) bookle
 | **Commerce publisher** | Drafts product pages, marketplace listings, ad plans, creator briefs and feeds for AI shopping agents | [Publisher](docs/commerce-publisher.md) |
 | **Sales assistant** | Finds products, answers benefit questions with page numbers, keeps a cart and makes an order list | [HealthSpring tools](docs/healthspring.md) |
 | **Supplement finder** | Matches 1,000 supplements to a need, quotes NIH for uses and risks, and holds back items that conflict with a medicine. Includes an MCP data store of 121,959 labels | [Supplements](docs/supplements.md) |
+| **Evidence graph** | Graph RAG: walks 10,605 links between needs, ingredients, medicines, side effects, 2,316 studies and products, and draws the path behind each answer | [Supplements](docs/supplements.md#evidence-graph-graph-rag) |
+| **Simulated day** | Sends made-up shoppers, a flash sale and a recall through the real modules, then a referee checks 16 rules | [Simulated day](docs/simulated-day.md) |
 | **Voice agent** | Answers spoken questions, takes simulated orders and returns, and hands medical questions to a person | [Voice agent](docs/voice-agent.md) |
 | **Agent evaluation** | Traces every agent run, applies ten exact checks, and stops a release when a test case fails | [Evaluation](docs/evaluation.md) |
 
@@ -130,7 +134,7 @@ The full list is in [safeotc/config.py](safeotc/config.py). Settings for `app.py
 ## Tests
 
 ```bash
-pytest tests/ -v         # 574 unit, integration and security tests
+pytest tests/ -v         # 686 unit, integration and security tests
 python -m evals run      # 26 agent test cases; a failure stops a release
 ruff check .
 ```

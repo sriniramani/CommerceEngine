@@ -32,4 +32,10 @@ The empty `__init__.py` files in these folders are inherited too. `README.md` re
 - Deployment files: `deploy/`
 - The other tests, documents and videos
 
+## Outside sources
+
+- [supplements-rag](https://github.com/LOsioChico/supplements-rag) (MIT): ideas for hybrid search and refusals in the evidence graph
+- [iDISK 2.0](https://github.com/houyurain/iDISK2.0) (Apache-2.0; JMIR 2025;27:e67677): interactions and side effects
+- NIH fact pages, the NIH label database and PubMed: quotes, label facts and study references
+
 License terms and copyright notices are in [LICENSE](LICENSE).

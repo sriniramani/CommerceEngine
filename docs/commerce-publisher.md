@@ -33,6 +33,10 @@ All five are fixed rules. No language model is used, so the same input gives the
 
 Walmart, Target Plus and Shopify files use plain field names. Match them to the partner's current template before upload.
 
+### Supplements
+
+`python -m src.publisher.pipeline --items SUP-0369 --output output` drafts listings for items in the supplement inventory. They get no benefit page or plan price. `supplements/facts.json` holds the label facts and `competitor_prices`: what other stores showed, with the date, the link and whether the price came from the store's page or a search result. The review fails a draft that shows another store's price as ours. Recalled items and items over an adult daily limit are refused.
+
 ## Facts only you have
 
 The booklet has no barcodes, maker names, costs, stock or selling prices. Until you give them, each channel lists what is missing. Pass a JSON or CSV file with `--input`. A CSV has an `item_number` column and the same field names:

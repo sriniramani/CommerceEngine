@@ -602,7 +602,12 @@ people:
 # mg from age 51). Read on 2026-12-30 from Health Canada's copy of the National Academies table:
 # https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html
 # https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html
-# Only these label names count: the folate limit is for folic acid, not for food folate.
+# The folate limit is for folic acid, not for food folate. `also` lists other names on labels.
+also:
+  Vitamin A: retinyl
+  Vitamin D: vitamin d-?[23]|cholecalciferol|ergocalciferol
+  Vitamin B6: pyridox
+  Niacin: niacinamide
 limits:
   Vitamin A: 3
   Vitamin C: 2000

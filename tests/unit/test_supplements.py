@@ -3,15 +3,19 @@
 import json
 import sqlite3
 import zipfile
+from datetime import date
 
 import httpx
 import numpy as np
 import pytest
 
 from evals.supplements import run
+from src import basket
+from src.products import get_products
 from src.publisher import amazon
-from src.supplements import build, claims, finder, label_store
+from src.supplements import build, claims, details, finder, label_store, models, updates
 from src.supplements.models import get_guide, get_inventory
+from src.voice import shop
 
 
 def test_inventory_has_1000_unique_real_records():
@@ -216,7 +220,9 @@ def test_mcp_server_has_only_reading_tools():
     names = set(mcp_server.mcp._tool_manager._tools)
     assert names == {"store_status", "search_supplements", "get_supplement",
                      "get_ingredient_guide",
-                     "match_supplements_to_need", "get_amazon_listing"}  # fmt: skip
+                     "match_supplements_to_need", "get_amazon_listing",
+                     "get_fda_updates", "check_together", "find_cheaper_match",
+                     "ask_supplement_graph"}  # fmt: skip
 
 
 def test_amazon_lookup_by_barcode(monkeypatch):
@@ -267,3 +273,135 @@ def test_finder_tab_escapes_outside_text():
     assert json.dumps(supplement_finder.show("", "")) == json.dumps(
         ["Type what you need help with.", ""]
     )
+
+
+# -- FDA updates --
+
+LIST = """Showing 1 to 2 of 2 entries
+| Date | Brand |
+| 12/01/2026 | [Acme](https://www.fda.gov/a) | Zinc 50 mg Capsules | Dietary Supplements | Lead |  |
+| 11/30/2026 | [Cakes](https://www.fda.gov/b) | Cake | Food & Beverages | Undeclared egg |  |
+"""
+
+
+def test_recall_list_keeps_supplements_and_refuses_a_partial_list():
+    (only,) = updates.recall_rows(LIST)
+    assert (only.date, only.brand, only.reason) == ("2026-12-01", "Acme", "Lead")
+    with pytest.raises(updates.UpdateError, match="incomplete"):
+        updates.recall_rows(LIST.replace("of 2 entries", "of 3 entries"))
+
+
+def test_warning_list_must_reach_back_far_enough():
+    row = "| 12/01/2026 | [Zap may be harmful due to hidden ingredient](https://www.fda.gov/z) |\n"
+    whole = "Showing 1 to 1 of 1 entries\n" + row
+    assert len(updates.warning_rows(whole, date(2026, 1, 1))) == 1
+    with pytest.raises(updates.UpdateError):
+        updates.warning_rows(whole.replace("of 1", "of 90"), date(2026, 1, 1))
+
+
+def test_only_real_barcodes_are_read():
+    page = "UPC 0 36000 29145 2, lot 123456789013, call 1-800-555-0199"
+    assert updates.barcodes(page) == ["36000291452"]
+
+
+def test_a_recalled_product_is_matched_and_never_offered():
+    p = finder._checkable()[0]
+    recall = updates.Recall(date="2026-12-01", brand=p.brand, product=p.name, reason="x", url="u")
+    code = recall.model_copy(update={"brand": "?", "product": "?", "barcodes": [p.barcode]})
+    for r in (recall, code):
+        assert p.sku in {m.sku for m in updates.match([r], [p])}
+    with updates.pretend_recall([p.sku]):
+        assert p.sku not in {o.sku for o in finder.find(p.name, use_model=False).offers}
+        assert p.sku not in {q.sku for q in get_products().offered}
+        item = shop.Shop().items[p.sku]
+        assert item.blocked and not item.in_stock
+        assert basket.check([p.sku]).verdict == "stop"
+    assert not get_products().get(p.sku).blocked
+
+
+def test_a_product_the_fda_warned_about_is_never_offered():
+    found = finder.find("Is Ismerely Mire-X good for my joints?", use_model=False)
+    assert found.status == "refer" and not found.offers and "fda.gov" in found.text
+
+
+def test_updates_come_only_from_the_fda(tmp_path):
+    pytest.importorskip("firecrawl")
+    with pytest.raises(updates.UpdateError, match="Not an FDA page"):
+        updates.reader(tmp_path)("https://www.fda.gov.example.com/", False)
+
+
+def test_a_store_page_gives_its_rating_and_california_warning():
+    page = details.read_page(
+        '<script>{"aggregateRating": {"ratingValue": "4.4", "reviewCount": 9}}</script>'
+        '<script>{"aggregateRating": {"ratingValue": 4.76, "reviewCount": 45}}</script>'
+        "<p>Tested. Specific Warning for Unflavored (1 LB). ⚠️ WARNING: Consuming this product can "
+        "expose you to chemicals including lead, which is known to the State of California to "
+        "cause cancer and birth defects or other reproductive harm. For more, go on.</p>"
+    )
+    assert (page.rating, page.reviews) == (4.8, 45)  # the larger total is the newer one
+    assert page.warning.startswith("Specific Warning for Unflavored (1 LB). WARNING: Consuming")
+    assert page.warning.endswith("reproductive harm.")
+
+
+@pytest.mark.parametrize(
+    "source",
+    ['{"aggregateRating": {"ratingValue": "0", "reviewCount": "0"}}', "<p>No reviews yet</p>",
+     "<footer>Prop. 65</footer>", "<p>Our lead limit is below California Proposition 65</p>"],
+)  # fmt: skip
+def test_no_rating_or_warning_is_made_up(source):
+    assert details.read_page(source) == details.Page()
+
+
+def _with_gaps():
+    return get_inventory().products[0].model_copy(
+        update={"form": "", "size": "90 Caplets", "serving_size": "1 Caplet", "precautions": "",
+                "other_ingredients": "", "suggested_use": "NIH's words", "barcode": "743715009103"}
+    )  # fmt: skip
+
+
+def test_gaps_are_filled_only_from_the_page_of_that_item():
+    text = (
+        "Directions\n\nTake ten daily.\n\nCaution / Warning\n\nFor adults only.\n\nUPC\n\n"
+        "| 743715009103 |"
+    )
+    filled = details.fill(_with_gaps(), None, text, "2026-12-30")
+    assert filled.form == "Caplet" and filled.precautions == "For adults only."
+    assert filled.suggested_use == "NIH's words"  # never replaced
+    assert filled.not_stated == ["other_ingredients"]
+    assert filled.filled["precautions"] == "store page, 2026-12-30"
+    other = details.fill(_with_gaps(), None, text.replace("743715009103", "1"), "2026-12-30")
+    assert other.precautions == "" and other.not_stated == []  # not known, so not claimed
+
+
+@pytest.mark.parametrize(
+    ("name", "page", "same"),
+    [
+        ("Lactoferrin 250 mg", "Spermidine Supplement | One Bottle", False),
+        ("Goodbye Stress Berry Verbena", "Sleep Blackberry Zen | 60 Serving Pouch", False),
+        ("AM Formula", "AM/PM Menopause Formula | 60 tablets", False),
+        ("Organic Wheat Grass", "ORGANIC WHEATGRASS POWDER", True),
+        ("MK-7 90 mcg", "MK-7 - 90mcg | 60ct", True),
+        ("Vitamin A 3000 mcg", "Vitamin A", True),
+    ],
+)
+def test_a_wrong_barcode_in_a_store_is_noticed(name, page, same):
+    assert build.same_item(name, "Brand", page) is same
+
+
+def test_a_missing_amount_is_said_plainly():
+    assert models.LabelIngredient(name="Iron", unit="mg").text == "Iron (amount not listed)"
+
+
+def test_size_says_what_the_price_buys():
+    assert build.pack_size("100 Softgels", "D3 (2-Pack) | Default") == "2 packs of 100 Softgels"
+    assert build.pack_size("60 Capsules", "EPS | 30ct") == "30 Capsules"
+    assert build.pack_size("8 Ounces; 227 Grams", "Powder | 60 ct") == "8 Ounces; 227 Grams"
+
+
+def test_every_gap_has_a_source_or_is_marked():
+    for p in get_inventory().products:
+        assert set(p.filled) <= set(details.GAPS) and set(p.not_stated) <= set(details.GAPS)
+        assert not any(getattr(p, f) for f in p.not_stated)
+        assert all(getattr(p, f) for f in p.filled)
+        assert (p.rating is None) == (p.reviews == 0)
+        assert p.form and p.sku not in {"SUP-0055", "SUP-0351", "SUP-0746"}

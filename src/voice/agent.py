@@ -13,19 +13,22 @@ import os
 import re
 import time
 import uuid
+from datetime import date
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
 from pydantic import BaseModel
 
-from src import tracing
+from src import basket, tracing
+from src.products import get_products
 from src.security.pii_redactor import redact_pii
 from src.supplements import claims, finder
+from src.supplements.updates import get_updates, held, warned
 from src.voice import compliance
 from src.voice.audit import AuditLog
 from src.voice.compliance import Trap
-from src.voice.shop import MAX_QUANTITY, Order, Shop, get_shop, plain, words
+from src.voice.shop import MAX_QUANTITY, Item, Order, Shop, get_shop, plain, words
 from src.voice.tools import Toolbox
 
 logger = logging.getLogger(__name__)
@@ -74,7 +77,8 @@ _NO = re.compile(
 _UNSURE = re.compile(r"\b(?:no|not|don't|wait|hold on|actually|but|cancel|change)\b", re.I)
 _HUMAN = re.compile(
     r"\b(?:speak|talk|connect|transfer|put|get)\b.{0,25}\b(?:human|person|representative|rep|"
-    r"supervisor|manager|pharmacist|agent|someone)\b|real person|\brepresentative\b",
+    r"supervisor|manager|pharmacist|agent|someone)\b|real person|\brepresentative\b|"
+    r"^\W*(?:a |the )?pharmacist\b",
     re.I,
 )
 _RETURN = re.compile(
@@ -138,6 +142,20 @@ _LABEL = re.compile(
 )
 _PRICE = re.compile(r"\b(?:how much|price|cost|in stock|available|carry|sell|do you have)\b", re.I)
 _ASKS = re.compile(rf"{_PRICE.pattern}|\b(?:looking for|something for|anything for)\b", re.I)
+_RECALL = re.compile(
+    r"\brecall(?:s|ed)\b|\b(?:an?|any|the|fda|product|on|under) recall\b|"
+    r"\bfda (?:warning|alert|list)s?\b",
+    re.I,
+)
+_MINE = re.compile(
+    r"\b(?:my|i(?:'ve| have)?) (?:past |last |old |recent )?(?:orders?|bought|got)\b", re.I
+)
+_CHEAPER = re.compile(  # a question about our own list, not "I found it cheaper on Amazon"
+    r"\b(?:is there|are there|do you have|got|any|anything|something)\b[^.;!?]{0,30}"
+    r"\b(?:cheaper|less expensive|better value|lower.priced|costs? less)\b",
+    re.I,
+)
+RECENT_DAYS = 45  # how long we assume a delivered bottle is still in use
 _BYE = re.compile(
     r"\b(?:good ?bye|bye|that's all|that is all|nothing else|i'm (?:done|all set)|all set|"
     r"thanks?|thank you)\b",
@@ -388,6 +406,8 @@ class Agent:
             return self._reorder()
         if then == "return":
             return self._return("")
+        if then == "recall":
+            return self._recall("my orders")
         if then == "status":
             return self._status()
         return "What can I do for you?"
@@ -531,6 +551,11 @@ class Agent:
         if _STATUS.search(rest):
             self.intent = "order_status"
             return self._need_member("status") or self._status()
+        if _RECALL.search(rest):
+            return self._recall(message)
+        if _CHEAPER.search(rest) and (sku := named.sku if named else self.about):
+            if text := self._cheaper(sku):
+                return text
         if _CANCEL.search(rest):
             self.intent, self.cart, self.outcome = "cancel", {}, "resolved_info"
             return "Done. Nothing was ordered. What else can I help with?"
@@ -599,6 +624,8 @@ class Agent:
         first = items[0]
         if found["matched_by"] == "name" and (len(items) == 1 or _exact(message, items)):
             self.about = first["sku"]
+            if self.shop.items[self.about].blocked:
+                return self._not_sold(self.shop.items[self.about])
             if self.intent == "buy" and not _PRICE.search(message):
                 return self._add(self.about, quantity(_without(message, first["name"])))
             stock = "It's in stock" if first["in_stock"] else "It's out of stock right now"
@@ -663,6 +690,8 @@ class Agent:
     def _add(self, sku: str, count: int) -> str:
         self.intent, self.about = "buy", sku
         item = self.shop.items[sku]
+        if item.blocked:
+            return self._not_sold(item)
         if not item.in_stock:
             self.outcome = "resolved_info"
             others = [i for i in self.shop.for_need(item.name) if i.in_stock and i.sku != sku]
@@ -680,6 +709,47 @@ class Agent:
         self.cart[sku] = max(1, count)
         return self._checkout()
 
+    def _not_sold(self, item: Item) -> str:
+        self.flag, self.outcome, self.waiting = "not_sold", "safely_refused", ""
+        self.tools.seen.add(item.name)
+        return (
+            f"I can't sell {item.name}. {item.blocked} A pharmacist can tell you if it is right "
+            "for you. What else can I look for?"
+        )
+
+    def _together(self) -> str:
+        """Take out what was added last if the products should not be used together."""
+        if len(self.cart) < 2:
+            return ""
+        problem = next((p for p in basket.check(self.cart).problems if len(p.skus) > 1), None)
+        if problem is None:
+            return ""
+        last = self.about if self.about in self.cart else list(self.cart)[-1]
+        del self.cart[last]
+        name = self.shop.items[last].name
+        self.flag = "unsafe_together"
+        self.tools.seen |= {self.shop.items[k].name for k in problem.skus}
+        return (
+            f"{problem.text} A pharmacist should check that first, so I took {name} out. "
+            "Say pharmacist if you'd like to speak to one. "
+        )
+
+    def _already_have(self, orders: list[Order]) -> str:
+        """A spoken warning if the cart doesn't fit with something delivered lately."""
+        recent = [o for o in orders if (self.shop.today - o.delivered).days <= RECENT_DAYS]
+        for order in recent:
+            old = [k for k in order.skus if k not in self.cart]
+            for p in basket.check([*self.cart, *old]).problems if old else []:
+                if set(p.skus) & set(old) and set(p.skus) & set(self.cart):
+                    self.flag = "already_has"
+                    self.tools.seen |= {self.shop.items[k].name for k in p.skus}
+                    day = f"{order.delivered:%B} {order.delivered.day}"
+                    return (
+                        f"One caution. You received {self.shop.items[old[0]].name} on {day}. "
+                        f"{p.text} Please ask a pharmacist before you use both. "
+                    )
+        return ""
+
     def _checkout(self) -> str:
         """Verify, ask the safety question, then read everything back."""
         self.intent = "checkout"
@@ -690,6 +760,7 @@ class Agent:
             return SAFETY_QUESTION
         member = self.tools.signed_in()
         assert member is not None
+        caution = self._together() or self._already_have(member.orders)
         quote = self.tools.call(
             "calculate_cart_and_promos",
             cart_items=[{"sku": k, "quantity": q} for k, q in self.cart.items()],
@@ -700,10 +771,10 @@ class Agent:
             self.cart, self.outcome = {}, "resolved_info"
             return "I can't price that order. Which product would you like instead?"
         parts = [f"{x['quantity']} of {x['name']} at {x['price']} each" for x in quote["lines"]]
-        lead = ""
+        lead = caution
         if quote["promo_problem"]:
             self.flag = "promo_refused"
-            lead = f"{_why(quote['promo_problem'])} "
+            lead += f"{_why(quote['promo_problem'])} "
         cut = (
             f"Code {quote['promo_code']} takes off {quote['discount']}. "
             if quote["promo_code"] and quote["discount"] != "$0.00"
@@ -741,9 +812,71 @@ class Agent:
         assert member is not None
         self.intent = "reorder"
         for sku, count in member.orders[0].skus.items():
+            if self.shop.items[sku].blocked:
+                return self._not_sold(self.shop.items[sku])
             if self.shop.items[sku].in_stock:
                 self.cart[sku] = count
         return self._checkout() if self.cart else "Your last item is out of stock right now."
+
+    # -- recalls and prices --
+
+    def _recall(self, message: str) -> str:
+        """What the FDA list we hold says. A missing entry is never called safe."""
+        self.intent, self.outcome = "recall", "resolved_info"
+        updates = get_updates()
+        if updates is None:
+            return "I don't have the FDA's recall list right now. You can read it at fda.gov."
+        read = date.fromisoformat(updates.read_on)
+        day = f"{read:%B} {read.day}"
+        if _MINE.search(message) and not self.shop.whole_name(message):
+            if ask := self._need_member("recall"):
+                return ask
+            member = self.tools.signed_in()
+            assert member is not None
+            hit = [self.shop.items[k] for o in member.orders for k in o.skus if k in held()]
+            if hit:
+                self.flag = "recall"
+                self.tools.seen |= {i.name for i in hit}
+                return f"Please stop using {hit[0].name}. " + self._hand_over(
+                    "A past order may be under an FDA recall", "high"
+                )
+            return (
+                f"I checked your past orders against the FDA list I read on {day}, and none is on "
+                "it. The list can change, so please check fda.gov too. Anything else?"
+            )
+        if warned(message):
+            self.flag = "recall"
+            return (
+                "Yes, the FDA has published a recall or warning for a product with that name. "
+                "Please stop using it and read the notice at fda.gov. We don't sell it. "
+                "Anything else?"
+            )
+        found = self.shop.whole_name(message) or self.shop.items.get(self.about)
+        if found is None:
+            return "Which product should I check?"
+        if found.sku in held():
+            self.flag = "recall"
+            return f"Yes, a recall may cover {found.name}. Please stop using it. Anything else?"
+        return (
+            f"{found.name} is not on the FDA recall list I read on {day}. That doesn't prove it "
+            "is safe, so please check fda.gov too. Anything else?"
+        )
+
+    def _cheaper(self, sku: str) -> str:
+        """The same ingredient in about the same amount, for less a serving."""
+        this = get_products().get(sku)
+        found = [p for p in get_products().cheaper(sku) if self.shop.items[p.sku].in_stock]
+        if this is None or not found:
+            return ""
+        shown = self.tools.call("get_product_label", sku=found[0].sku)
+        self.tools.amounts |= {this.per_serving, found[0].per_serving}
+        self.intent, self.outcome = "deal", "resolved_info"
+        self.shown, self.waiting = [found[0].sku], "pick"
+        return (
+            f"Yes. {shown['name']} is {shown['price']}, which is {found[0].per_serving} a serving. "
+            f"{this.name} is {this.per_serving} a serving. The label lists {found[0].contains[0]} "
+            f"against {this.contains[0]}. Would you like it?"
+        )
 
     # -- deals --
 

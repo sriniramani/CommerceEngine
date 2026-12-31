@@ -77,6 +77,8 @@ The policy rubric was corrected with the same labels it was then measured on, so
 
 ## Before release
 
+The gate runs three things: the 26 test cases, [three simulated days](simulated-day.md) with a referee, and 35 questions to the [evidence graph](supplements.md#evidence-graph-graph-rag). Any failure stops the release.
+
 CI runs the gate on every push and pull request, and every Monday. `deploy/bundle.py` also refuses to pack a release that fails. For the judges in CI, add the `OPENAI_API_KEY` secret to the repository. To stop a merge, mark **Agent evaluation (release gate)** as a required check in GitHub's branch settings.
 
 ## In production

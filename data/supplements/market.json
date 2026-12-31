@@ -1,0 +1,238 @@
+{
+ "read_on": "2026-12-30",
+ "note": "What other stores showed for the same product and size, found by web search. A price marked 'search result' was read in the search tool's summary, not on the store's page, so it may be out of date. Prices that disagreed between two pages of one store were left out. The facts are unconfirmed and never replace the label record.",
+ "prices": [
+  {
+   "sku": "SUP-0356",
+   "seller": "Target",
+   "price_cents": 1289,
+   "size": "50 count",
+   "url": "https://www.target.com/p/olly-sleep-vitamin-gummies-blackberry-zen-50ct/-/A-16821437",
+   "read_from": "search result"
+  },
+  {
+   "sku": "SUP-0356",
+   "seller": "H-E-B",
+   "price_cents": 1288,
+   "size": "50 count",
+   "url": "https://www.heb.com/product-detail/olly-sleep-gummies-blackberry-zen-50-ct/2122056",
+   "read_from": "search result"
+  },
+  {
+   "sku": "SUP-0356",
+   "seller": "Vitacost",
+   "price_cents": 1299,
+   "size": "50 count",
+   "url": "https://www.vitacost.com/olly-restful-sleep",
+   "read_from": "search result"
+  },
+  {
+   "sku": "SUP-0357",
+   "seller": "Vitacost",
+   "price_cents": 1799,
+   "size": "130 count",
+   "url": "https://www.vitacost.com/products/olly-women-s-multi-blissful-berry-130-gummies-119184",
+   "read_from": "search result"
+  },
+  {
+   "sku": "SUP-0201",
+   "seller": "Vitacost",
+   "price_cents": 1495,
+   "size": "240 capsules",
+   "url": "https://www.vitacost.com/products/nutricost-ginkgo-biloba-120-mg-240-capsules-140767",
+   "read_from": "search result"
+  },
+  {
+   "sku": "SUP-0201",
+   "seller": "Target (sold by eSupplements)",
+   "price_cents": 1495,
+   "size": "240 capsules",
+   "url": "https://www.target.com/p/product/-/A-88938877",
+   "read_from": "search result"
+  },
+  {
+   "sku": "SUP-0113",
+   "seller": "Vitacost",
+   "price_cents": 2399,
+   "size": "60 tablets",
+   "url": "https://www.vitacost.com/products/megafood-blood-builder-iron-60-tablets-42551",
+   "read_from": "search result"
+  },
+  {
+   "sku": "SUP-0161",
+   "seller": "Vitacost",
+   "price_cents": 1101,
+   "size": "50 tablets",
+   "url": "https://www.vitacost.com/products/nature-s-way-alive-men-s-complete-multivitamin-50-tablets-105876",
+   "read_from": "search result"
+  },
+  {
+   "sku": "SUP-0738",
+   "seller": "H-E-B",
+   "price_cents": 798,
+   "size": "60 count",
+   "url": "https://www.heb.com/product-detail/nature-made-turmeric-curcumin-capsules-60-ct/1556184",
+   "read_from": "search result"
+  },
+  {
+   "sku": "SUP-0808",
+   "seller": "Kroger",
+   "price_cents": 2199,
+   "size": "60 count",
+   "url": "https://www.kroger.com/p/-/0003367463100",
+   "read_from": "search result"
+  },
+  {
+   "sku": "SUP-0960",
+   "seller": "Target (sold by iHerb)",
+   "price_cents": 2699,
+   "size": "30 VegCaps",
+   "url": "https://www.target.com/p/solaray-vital-extracts-super-bio-turmeric-300-mg-30-vegcaps/-/A-1002539006",
+   "read_from": "search result"
+  },
+  {
+   "sku": "SUP-0960",
+   "seller": "Vitacost",
+   "price_cents": 2639,
+   "size": "30 VegCaps",
+   "url": "https://www.vitacost.com/products/solaray-vital-extracts-super-bio-turmeric-300-mg-30-vegcaps-124914",
+   "read_from": "search result"
+  },
+  {
+   "sku": "SUP-0927",
+   "seller": "Vitacost",
+   "price_cents": 2299,
+   "size": "90 caps",
+   "url": "https://www.vitacost.com/products/organic-india-ashwagandha-90-vegetarian-caps-400-mg-per-capsule-24627",
+   "read_from": "search result"
+  },
+  {
+   "sku": "SUP-0674",
+   "seller": "Target",
+   "price_cents": 2683,
+   "size": "120 capsules",
+   "url": "https://target.com/p/jarrow-formulas-inc-vegan-withania-somnifera-ashwagandha-300-mg-120-veg-caps/-/A-90999089",
+   "read_from": "search result"
+  },
+  {
+   "sku": "SUP-0674",
+   "seller": "H-E-B",
+   "price_cents": 2274,
+   "size": "120 count",
+   "url": "https://www.heb.com/product-detail/jarrow-formulas-ashwaganda/793781",
+   "read_from": "search result"
+  },
+  {
+   "sku": "SUP-0020",
+   "seller": "H-E-B",
+   "price_cents": 934,
+   "size": "180 softgels",
+   "url": "https://heb.com/product-detail/doctor-s-best-vitamin-d-3-2000-iu-softgel-capsules/1685991",
+   "read_from": "search result"
+  },
+  {
+   "sku": "SUP-0136",
+   "seller": "Target",
+   "price_cents": 1249,
+   "size": "90 count",
+   "url": "https://www.target.com/p/-/A-13283517",
+   "read_from": "page"
+  },
+  {
+   "sku": "SUP-0369",
+   "seller": "Vitacost",
+   "price_cents": 1019,
+   "size": "100 VegCaps",
+   "url": "https://www.vitacost.com/products/solaray-bio-zinc-15-mg-100-vegcaps-23606",
+   "read_from": "search result"
+  },
+  {
+   "sku": "SUP-0369",
+   "seller": "King Soopers",
+   "price_cents": 999,
+   "size": "100 VegCaps",
+   "url": "https://www.kingsoopers.com/p/solaray-bio-zinc-/0007628004705",
+   "read_from": "search result"
+  },
+  {
+   "sku": "SUP-0369",
+   "seller": "Fruitful Yield",
+   "price_cents": 1129,
+   "size": "100 capsules",
+   "url": "https://www.fruitfulyield.com/bio-zinc-15mg-100caps.html",
+   "read_from": "search result"
+  }
+ ],
+ "unconfirmed_facts": [
+  {
+   "sku": "SUP-0185",
+   "field": "other_ingredients",
+   "says": "Instantized micellar casein (casein protein, sunflower lecithin)",
+   "url": "https://ingredientlist.com/products/casein-protein-unflavored-2-lb-907-g",
+   "quote": "Other Ingredients: Instantized micellar casein (casein protein, sunflower lecithin)."
+  },
+  {
+   "sku": "SUP-0239",
+   "field": "other_ingredients",
+   "says": "None",
+   "url": "https://www.samedaysupplements.com/review/product/list/id/9545/",
+   "quote": "Ingredients: L-Leucine (Instantized) Other Ingredients: None"
+  },
+  {
+   "sku": "SUP-0263",
+   "field": "other_ingredients",
+   "says": "None",
+   "url": "https://www.vitacost.com/products/nutricost-organic-lion-s-mane-mushroom-unflavored-1-lb-454-g-131974",
+   "quote": "Other Ingredients: None."
+  },
+  {
+   "sku": "SUP-0265",
+   "field": "other_ingredients",
+   "says": "None",
+   "url": "https://www.vitacost.com/products/nutricost-organic-spirulina-unflavored-16-2-oz-454-g-139398",
+   "quote": "Ingredients: None"
+  },
+  {
+   "sku": "SUP-0273",
+   "field": "other_ingredients",
+   "says": "None",
+   "url": "https://fitnessvolt.com/nutricost-creatine-review/",
+   "quote": "None on the current manufacturer label."
+  },
+  {
+   "sku": "SUP-0396",
+   "field": "other_ingredients",
+   "says": "None",
+   "url": "https://www.swansonvitamins.com/p/solaray-vitamin-c-powder-5000-mg-8-oz-227-grams-pwdr",
+   "quote": "Other Ingredients: None"
+  },
+  {
+   "sku": "SUP-0511",
+   "field": "other_ingredients",
+   "says": "Soy lecithin granules",
+   "url": "https://www.mydeal.com.au/bluebonnet-nutrition-super-earth-lecithin-granules-12-7-oz-360-g-3900162",
+   "quote": "Other Ingredients: Soy lecithin granules."
+  },
+  {
+   "sku": "SUP-0552",
+   "field": "other_ingredients",
+   "says": "Organic wheatgrass",
+   "url": "https://www.vitacost.com/bluebonnet-nutrition-super-earth-organic-wheatgrass",
+   "quote": "Other Ingredients: Organic wheatgrass."
+  },
+  {
+   "sku": "SUP-0577",
+   "field": "other_ingredients",
+   "says": "None",
+   "url": "https://www.nhc.com/products/sunfiber-powder-by-bluebonnet",
+   "quote": "Other ingredients: None."
+  },
+  {
+   "sku": "SUP-0951",
+   "field": "other_ingredients",
+   "says": "None",
+   "url": "https://mitohealth.com/products/solaray-microbiome-prebiotic-unflavored.md",
+   "quote": "Other Ingredients: None."
+  }
+ ]
+}

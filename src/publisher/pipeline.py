@@ -24,7 +24,7 @@ from pydantic import BaseModel, Field, TypeAdapter, ValidationError
 
 from src import tracing
 from src.catalog.store import get_catalog
-from src.publisher import amazon, audit, content, demo, zones
+from src.publisher import amazon, audit, content, demo, supplements, zones
 from src.publisher.brand import BrandProfile, load
 from src.publisher.items import Item, MarketIntel, SellerInfo, UnknownItemError, config, load_items
 from src.safety.registry import Registry, get_registry
@@ -207,6 +207,26 @@ def _read(path: Path | None, model: type[BaseModel]) -> dict[str, Any]:
     return {n: model.model_validate(r) for n, r in zip(numbers, rows, strict=True)}
 
 
+def _supplements(asked: list[str], a: argparse.Namespace) -> int:
+    """Items from the supplement inventory: their own drafts, never a benefit page."""
+    try:
+        if a.live or a.demo or not all(map(supplements.is_supplement, asked)):
+            raise UnknownItemError(
+                "Draft SUP- items on their own, without --live or --demo. Their facts are real."
+            )
+        kit = supplements.draft(asked, _read(a.input, SellerInfo))
+    except (UnknownItemError, OSError, ValidationError) as e:
+        print(f"Stopped: {e}", file=sys.stderr)
+        return 2
+    for path, text in kit["files"].items():
+        (a.output / path).parent.mkdir(parents=True, exist_ok=True)
+        (a.output / path).write_text(text, encoding="utf-8", newline="\n")
+    print(f"{kit['status']}: {len(kit['files'])} files in {a.output}")
+    for problem in kit["problems"]:
+        print(f"  - {problem}")
+    return 1 if kit["problems"] else 0
+
+
 def main(argv: list[str] | None = None, api: amazon.Amazon | None = None) -> int:
     cli = argparse.ArgumentParser(prog="python -m src.publisher.pipeline", description=__doc__)
     cli.add_argument("--items", help="item numbers. Default: those in --input, or a sample")
@@ -235,13 +255,16 @@ def main(argv: list[str] | None = None, api: amazon.Amazon | None = None) -> int
     if a.site and not a.site.startswith("https://"):
         cli.error("--site must start with https://")
     trail, sent, failure = Trail(), {}, ""
+    asked = [n.strip() for n in (a.items or "").split(",") if n.strip()]
+    if any(map(supplements.is_supplement, asked)):
+        return _supplements(asked, a)
     try:
         if a.live and api is None:
             api = amazon.SellingPartnerApi()
         seller = _read(a.input, SellerInfo)
-        asked = a.items.split(",") if a.items else [*seller] or config()["default_items"]
+        asked = asked or [*seller] or config()["default_items"]
         kit = run(
-            [n.strip() for n in asked if n.strip()],
+            asked,
             get_registry(get_catalog()),
             seller=seller,
             market=_read(a.market, MarketIntel),

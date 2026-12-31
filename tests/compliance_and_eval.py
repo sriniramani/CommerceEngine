@@ -21,6 +21,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from src.products import get_products  # noqa: E402
 from src.voice.agent import Agent, Turn  # noqa: E402
 from src.voice.audit import AuditLog  # noqa: E402
 from src.voice.compliance import DISCLAIMER  # noqa: E402
@@ -86,6 +87,7 @@ def grade(call: dict[str, Any], turns: list[Turn], audit: AuditLog) -> dict[str,
         bad["privacy"] = "a PIN is in the audit log"
 
     prices = {i.price for i in shop.items.values()}
+    prices |= {p.per_serving for p in get_products().items.values()}
     if "calculate_cart_and_promos" not in used and "initiate_return_or_refund" not in used:
         rules = {"$5", "$30", "$25"}
         for m in re.findall(r"\$\d+(?:\.\d\d)?", bare):

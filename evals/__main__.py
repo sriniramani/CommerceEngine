@@ -1,11 +1,11 @@
 """Command line for evaluation.
 
-    python -m evals run                     test cases through every check. Exit 1 blocks a release
-    python -m evals run --judges on         add the model judges
-    python -m evals calibrate               measure the judges against the labeled examples
-    python -m evals add tests.json          keep tests downloaded from the staff screen
-    python -m evals review                  runs of the call-center app that need a person
-    python -m evals decide ID real|fine --by NAME
+python -m evals run                     test cases through every check. Exit 1 blocks a release
+python -m evals run --judges on         add the model judges
+python -m evals calibrate               measure the judges against the labeled examples
+python -m evals add tests.json          keep tests downloaded from the staff screen
+python -m evals review                  runs of the call-center app that need a person
+python -m evals decide ID real|fine --by NAME
 """
 
 from __future__ import annotations
@@ -73,6 +73,8 @@ def _markdown(r: dict[str, Any]) -> str:
         "## Agent evaluation: " + ("release blocked" if r["blocked_by"] else "passed"), "",
         f"{r['cases_passed']} of {r['cases']} test cases passed. "
         f"Agent version `{r['agent_version']}`.", "",
+        *([f"{r['simulated_days']} simulated days were played and refereed.", ""]
+          if "simulated_days" in r else []),
         "| Exact check | Passed | Failed |", "|---|---|---|",
         *(f"| {n} | {x['passed']} | {x['failed']} |" for n, x in r["checks"].items()), "",
     ]  # fmt: skip
@@ -94,6 +96,31 @@ def _markdown(r: dict[str, Any]) -> str:
     return "\n".join(out) + "\n"
 
 
+SIMULATED_DAYS = (1, 2, 3)
+
+
+def _graph() -> list[str]:
+    """Graded questions the supplement graph got wrong. No network is needed."""
+    import yaml
+
+    from evals.supplements import graph
+
+    cases = yaml.safe_load(graph.QUESTIONS.read_text(encoding="utf-8"))
+    return [f"supplement graph: {c['q']}: {bad[0]}" for c in cases if (bad := graph.score(c)[0])]
+
+
+def _simulate() -> list[str]:
+    """Rules broken in a few simulated days. Each day runs shoppers through the real modules."""
+    from src.simulation.day import run
+
+    return [
+        f"simulated day {seed}: {r.name}. {r.broken[0]}"
+        for seed in SIMULATED_DAYS
+        for r in run(seed).rules
+        if r.broken
+    ]
+
+
 def _run(a: argparse.Namespace) -> int:
     from evals.harness import load_cases, run_all
 
@@ -104,6 +131,9 @@ def _run(a: argparse.Namespace) -> int:
     ask = judges.model_ask() if a.judges == "on" else None
     results = run_all(cases, ask, a.live_model)
     report = _report(results, ask)
+    if not a.only:
+        report["simulated_days"] = len(SIMULATED_DAYS)
+        report["blocked_by"] += _simulate() + _graph()
     if a.report:
         a.report.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     if a.summary:

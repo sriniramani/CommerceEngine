@@ -14,6 +14,7 @@ from src.ui.tabs.observability import (
     wire_observability_autoload,
 )
 from src.ui.tabs.sales_assistant import build_sales_assistant_tab
+from src.ui.tabs.simulation import build_simulation_tab
 from src.ui.tabs.supplement_finder import build_supplement_finder_tab
 
 
@@ -21,12 +22,12 @@ def build_app(config, workflow, engine, audit) -> gr.Blocks:
     """Build the complete Gradio application."""
     catalog = get_catalog()
     with gr.Blocks(
-        title="Call Center Intelligence System",
+        title="CommerceEngine",
         theme=gr.themes.Soft(),
     ) as ui:
         gr.Markdown(
-            "# Call Center Intelligence System\n\n"
-            "AI-powered call center analysis platform. Upload audio recordings to "
+            "# CommerceEngine\n\n"
+            "The staff app. Upload call recordings to "
             "generate transcripts, summaries, quality scores, and compliance reports. "
             f"Help members shop the {catalog.data.brand} {catalog.data.plan_year} OTC catalog, "
             "and publish it from the Creative Studio."
@@ -43,6 +44,9 @@ def build_app(config, workflow, engine, audit) -> gr.Blocks:
 
         with gr.Tab("Creative Studio") as studio_tab:
             build_creative_studio_tab(studio_tab, catalog, config, engine, audit)
+
+        with gr.Tab("Simulated Day"):
+            build_simulation_tab()
 
         with gr.Tab("All MP3 History") as history_tab:
             history_table, call_ids_state = build_history_tab(engine)

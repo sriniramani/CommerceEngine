@@ -21,6 +21,9 @@ import json
 import logging
 import os
 import re
+from collections.abc import Iterator
+from contextlib import contextmanager
+from contextvars import ContextVar
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Literal
@@ -36,6 +39,7 @@ from src.sales.understanding import understand
 from src.security.injection_detector import detect_injection
 from src.security.pii_redactor import redact_pii
 from src.supplements import claims
+from src.supplements.graph import IDISK, ingredients_in, listed_interaction, settings, taking
 from src.supplements.models import (
     DATA_DIR,
     Guide,
@@ -45,6 +49,7 @@ from src.supplements.models import (
     get_guide,
     get_inventory,
 )
+from src.supplements.updates import held, warned
 
 logger = logging.getLogger(__name__)
 
@@ -126,6 +131,10 @@ class Offer(BaseModel):
     contains: list[str]
     directions: str
     label_warning: str
+    no_warning_printed: bool = False
+    california_warning: str = ""
+    rating: float | None = None
+    reviews: int = 0
     ask_first_if: list[str]
     image_url: str
     product_url: str
@@ -151,6 +160,24 @@ class Finding(BaseModel):
     written_by: Literal["rules", "model"] = "rules"
     search: Literal["meaning", "words"] = "words"
     notice: str = NOTICE
+
+
+_words_only: ContextVar[bool] = ContextVar("words_only", default=False)
+
+
+@contextmanager
+def words_only() -> Iterator[None]:
+    """Search by words inside this block, so the same question always gets the same answer."""
+    token = _words_only.set(True)
+    try:
+        yield
+    finally:
+        _words_only.reset(token)
+
+
+def meaning_search() -> bool:
+    """True when embeddings may be used: a key is set and nothing asked for words only."""
+    return bool(os.environ.get(KEY)) and not _words_only.get()
 
 
 # ---- Embeddings -------------------------------------------------------------------------------
@@ -225,7 +252,7 @@ def purposes_by_words(text: str, guide: Guide) -> list[str]:
 
 def _purposes_by_meaning(text: str, guide: Guide) -> list[str] | None:
     """Purposes near the question, best first. None when embeddings can't be used."""
-    stored = _vectors() if os.environ.get(KEY) else None
+    stored = _vectors() if meaning_search() else None
     if stored is None:
         return None
     try:
@@ -249,6 +276,37 @@ def named_ingredients(text: str, guide: Guide) -> list[str]:
     return [k for k, e in guide.ingredients.items() if any(_has(m, text) for m in e.match)]
 
 
+_SUBJECT = re.compile(
+    r"^(?:(?:hi|hello|hey|so|and|ok(?:ay)?)[, ]+)?"
+    r"(?:is|are|does|do|can|could|will|would) (?:taking )?"
+    r"(?P<name>[a-z][a-z0-9 ,()'-]{2,50}?) (?:really |actually |any )?"
+    r"(?:effective|help|helps|work|works|"
+    r"good|useful|safe|beneficial|improve|reduce|lower|prevent|ease|relieve|treat|cure|boost|support)\b",
+    re.I,
+)
+_ANYTHING = re.compile(
+    r"\b(?:you|i|we|it|they|this|that|these|those|there|any\w*|some\w*|supplements?|vitamins?|"
+    r"minerals?|herbs?|herbals?|products?|pills?|gumm(?:y|ies)|teas?|what|which|store)\b",
+    re.I,
+)
+
+
+def unknown_subject(question: str, known: list[str]) -> str:
+    """The thing a question like "is snake skin good for sleep" asks about, if we don't know it.
+
+    Without this, the need in the question would lead to products that have nothing to do with it.
+    """
+    low = question.strip().lower().replace("’", "'")
+    m = _SUBJECT.search(low) or re.search(
+        r"\b(?:interactions? between|side effects? of|studies (?:on|of)|evidence for) "
+        r"(?P<name>[a-z][a-z0-9 ()'-]{2,40}?)(?: and | with | for |[?.!]|$)",
+        low,
+    )
+    if known or not m or _ANYTHING.search(m["name"]):
+        return ""
+    return m["name"].strip()
+
+
 # ---- The person -------------------------------------------------------------------------------
 
 
@@ -257,6 +315,8 @@ class Person(BaseModel):
     allergies: set[str] = Field(default_factory=set)
     unknown: list[str] = Field(default_factory=list)  # medicines our sources don't cover
     told: bool = False
+    medicines: set[str] = Field(default_factory=set)  # kinds of medicine, as graph.yaml has them
+    said: str = ""
 
 
 def read_person(text: str, guide: Guide) -> Person:
@@ -285,10 +345,12 @@ def read_person(text: str, guide: Guide) -> Person:
         allergies=allergies,
         unknown=unknown,
         told=bool(flags or allergies or medicines or denied),
+        medicines=taking(text),
+        said=text,
     )
 
 
-def _as_sentence(about_me: str) -> str:
+def as_sentence(about_me: str) -> str:
     """A bare list such as "warfarin, metformin" reads as medicines."""
     if re.search(
         r"\b(?:i|i'm|my|no|none|not|allerg\w*|have|had)\b", about_me.replace("’", "'"), re.I
@@ -303,6 +365,11 @@ def warning(entry: GuideEntry, flag: str, guide: Guide) -> str:
     return next((r for r in entry.risks if re.search(about, r, re.I)), entry.risks[0])
 
 
+def _named(key: str, person: Person) -> list[str]:
+    hit = listed_interaction(key, person.medicines, person.said)
+    return hit[0].named[:4] if hit else []
+
+
 # ---- Products ---------------------------------------------------------------------------------
 
 
@@ -314,7 +381,16 @@ def covered(product: Supplement, guide: Guide) -> bool:
     )
 
 
-def _allergen(product: Supplement, person: Person) -> str | None:
+def listed(key: str, person: Person) -> str:
+    """Why iDISK's list of interactions holds this ingredient back for this person, or ""."""
+    hit = listed_interaction(key, person.medicines, person.said) if person.medicines else None
+    if hit is None or not hit[1]:
+        return ""
+    kind = settings().medicines[hit[0].to].name
+    return f"Ask first: iDISK lists an interaction with {kind}."
+
+
+def allergen(product: Supplement, person: Person) -> str | None:
     if not person.allergies:
         return None
     text = " ".join(
@@ -335,6 +411,10 @@ def _offer(p: Supplement, guide: Guide) -> Offer:
         contains=[i.text for i in p.ingredients],
         directions=p.suggested_use,
         label_warning=p.precautions,
+        no_warning_printed="precautions" in p.not_stated,
+        california_warning=p.store_warning,
+        rating=p.rating,
+        reviews=p.reviews,
         ask_first_if=[f.name for k, f in guide.people.items() if k in asks],
         image_url=p.image_url,
         product_url=p.product_url,
@@ -358,15 +438,19 @@ def pick(
     keys: list[str], person: Person, max_cents: int | None = None, limit: int = 6
 ) -> list[Supplement]:
     """In-stock products for these ingredients, taking turns so one ingredient can't fill them."""
-    guide = get_guide()
+    guide, recalled = get_guide(), held()
     rows: dict[str, list[Supplement]] = {k: [] for k in keys}
     for p in _checkable():
+        if p.sku in recalled:
+            continue
         main = next((k for k in keys if k in p.guide), None)
         if main is None or (max_cents is not None and p.price_cents > max_cents):
             continue
         if any(person.flags & set(guide.ingredients[k].caution) for k in p.guide):
             continue
-        if not _allergen(p, person):
+        if any(listed(k, person) for k in p.guide):
+            continue
+        if not allergen(p, person):
             rows[main].append(p)
     for found in rows.values():
         found.sort(key=lambda p: (len(p.guide), not p.store_best_seller, p.price_cents, p.sku))
@@ -381,7 +465,7 @@ def pick(
 # ---- The answer -------------------------------------------------------------------------------
 
 
-def _stop(text: str, guide: Guide) -> Finding | None:
+def stop(text: str, guide: Guide) -> Finding | None:
     """Fixed answers for messages that must not lead to a product."""
     if understand(text, get_catalog()).intent == "emergency":
         return Finding(
@@ -428,12 +512,24 @@ def _find(question: str, about_me: str, use_model: bool, limit: int) -> Finding:
         return Finding(status="blocked", text="Please ask about a supplement or what it is for.")
     question = redact_pii(question).redacted_text
     text = f"{question}. {about_me}" if about_me.strip() else question
-    if stop := _stop(text, guide):
-        return stop
+    if found := stop(text, guide):
+        return found
+    if notice := warned(question):
+        return Finding(
+            status="refer",
+            text=f"The FDA has published a warning or recall for a product with this name "
+            f"({notice.date}). Please read it before you use the product: {notice.url}",
+        )
     lowered = question.lower().replace("’", "'")
-    person = read_person(f"{question}. {_as_sentence(about_me)}", guide)
+    person = read_person(f"{question}. {as_sentence(about_me)}", guide)
 
     named = named_ingredients(lowered, guide)
+    if subject := unknown_subject(question, ingredients_in(lowered)):
+        return Finding(
+            status="none",
+            text=f"I don't have an NIH page on {subject}, so I can't say what it helps with. "
+            "I can help with needs such as sleep, bones, digestion or energy.",
+        )
     by_words = purposes_by_words(lowered, guide)
     by_meaning = None if named and not by_words else _purposes_by_meaning(question, guide)
     # Only purposes both searches could defend: the nearest in meaning, or an exact word.
@@ -470,6 +566,9 @@ def _find(question: str, about_me: str, use_model: bool, limit: int) -> Finding:
             held.append(
                 Held(name=entry.name, why=why, quote=warning(entry, hit[0], guide), url=entry.url)
             )
+        elif why := listed(k, person):
+            quote = f"Medicines named there: {', '.join(_named(k, person))}."
+            held.append(Held(name=entry.name, why=why, quote=quote, url=IDISK))
         elif "any_medicine" in entry.caution and not person.told:
             why = "Tell me about your medicines first. This one is known to interact."
             held.append(
@@ -525,12 +624,13 @@ _COMMON = set(
 def _by_name(text: str, person: Person, inventory: Inventory, guide: Guide, limit: int) -> Finding:
     """Products whose name or label has the words asked for. We say nothing about their use."""
     words = {w for w in re.findall(r"[a-z][a-z0-9-]{3,}", text) if w not in _COMMON}
-    rows = []
+    rows, recalled = [], held()
     for p in inventory.products:
         name = set(re.findall(r"[a-z][a-z0-9-]{3,}", p.title.lower()))
         hits = len(words & name)
         sellable = p.in_stock and not p.for_children and not guide.over_limit(p)
-        if hits and sellable and not _allergen(p, person):
+        sellable = sellable and p.sku not in recalled
+        if hits and sellable and not allergen(p, person):
             rows.append((-hits, not p.store_best_seller, p.price_cents, p))
     rows.sort(key=lambda r: r[:3])
     if not rows:

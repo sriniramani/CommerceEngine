@@ -150,11 +150,13 @@ export function Panel({
   title,
   onClose,
   side = false,
+  wide = false,
   children,
 }: {
   title: string;
   onClose: () => void;
   side?: boolean;
+  wide?: boolean;
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -165,7 +167,7 @@ export function Panel({
   }, []);
   const place = side
     ? "ml-auto mr-0 my-0 h-dvh max-h-none w-full max-w-lg sm:rounded-l-2xl"
-    : "m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-xl rounded-2xl";
+    : `m-auto max-h-[90dvh] w-[calc(100%-2rem)] ${wide ? "max-w-5xl" : "max-w-xl"} rounded-2xl`;
   return (
     <dialog
       ref={ref}

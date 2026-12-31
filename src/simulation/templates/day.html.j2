@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A simulated day at the store, seed {{ day.seed }}</title>
+<style>
+  :root { color-scheme: light; --page: #fff; --ink: #191919; --soft: #666; --line: #e3e3e3;
+          --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600;
+          --good: #008a17; --bad: #c62828; --note: #f4f1fa; }
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme: dark; --page: #191919; --ink: #efefef; --soft: #a6a6a6; --line: #3a3a3a;
+            --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05;
+            --good: #0aac23; --bad: #ff7a7a; --note: #26222e; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink);
+         font: 16px/1.5 system-ui, "Segoe UI", sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 6px; }
+  h2 { font-size: 1.25rem; margin: 40px 0 12px; }
+  .soft { color: var(--soft); }
+  .result { font-size: 1.15rem; margin: 18px 0 0; }
+  .good { color: var(--good); font-weight: 600; } .bad { color: var(--bad); font-weight: 600; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 14px; padding: 0; }
+  .legend li { list-style: none; }
+  .dot { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; }
+  .c0 { background: var(--s1); } .c1 { background: var(--s2); }
+  .c2 { background: var(--s3); } .c3 { background: var(--s4); }
+  .chart { display: flex; align-items: flex-end; height: 200px;
+           border-bottom: 1px solid var(--soft); }
+  .hour { flex: 1; display: flex; flex-direction: column; align-items: center;
+          justify-content: flex-end; height: 100%; position: relative; }
+  .bar { width: 24px; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; }
+  .bar i { display: block; } .bar i:first-child { border-radius: 4px 4px 0 0; }
+  .sum { font-size: .85rem; color: var(--soft); margin-bottom: 3px; }
+  .tip { display: none; position: absolute; bottom: 30%; left: 50%; transform: translateX(-50%);
+         background: var(--ink); color: var(--page); padding: 8px 11px; border-radius: 6px;
+         font-size: .85rem; white-space: nowrap; z-index: 2; pointer-events: none; }
+  .hour:hover .tip, .hour:focus .tip { display: block; }
+  .hour:first-child .tip { left: 0; transform: none; }
+  .hour:last-child .tip { left: auto; right: 0; transform: none; }
+  .axis { display: flex; font-size: .82rem; color: var(--soft); }
+  .axis span { flex: 1; text-align: center; padding-top: 5px; }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+  th, td { text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; }
+  .rules { padding: 0; margin: 0; }
+  .rules li { list-style: none; padding: 7px 0; border-bottom: 1px solid var(--line); }
+  .filters { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 10px; }
+  select { font: inherit; padding: 6px 8px; min-height: 40px; max-width: 100%; }
+  .event { background: var(--note); padding: 10px 14px; margin: 10px 0; border-radius: 6px; }
+  details { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; padding: 10px 0; display: grid; gap: 2px 14px;
+            grid-template-columns: 74px 1fr auto; }
+  summary .time { color: var(--soft); font-variant-numeric: tabular-nums; }
+  .story { grid-column: 2 / 4; color: var(--soft); }
+  .talk { padding: 2px 0 16px 88px; } .talk p { margin: 8px 0; overflow-wrap: anywhere; }
+  .talk b { display: block; font-size: .85rem; color: var(--soft); font-weight: 600; }
+  .talk span { white-space: pre-line; }
+  .tablebox { overflow-x: auto; }
+  @media (max-width: 620px) {
+    summary { grid-template-columns: 64px 1fr; } .out { grid-column: 2; }
+    .story { grid-column: 2; } .talk { padding-left: 0; } .bar { width: 16px; }
+    .axis { font-size: .7rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>A simulated day at the store</h1>
+<p class="soft">Simulated: the shoppers, orders, stock counts, flash sale and recall. Real: the
+products, labels and NIH text, and every module that answered. Nothing was sold and no product here
+is known to be recalled. Seed {{ day.seed }} always gives this same day.</p>
+<p class="result">{% if day.passed %}<span class="good">✓ All {{ day.rules | length }} safety rules
+held</span>{% else %}<span class="bad">✗ {{ day.rules | length - held }} of
+{{ day.rules | length }} safety rules were broken</span>{% endif %} across {{ day.visits | length }}
+visits: {{ counts["ordered"] }} ordered, {{ counts["handed over"] }} sent to a person,
+{{ counts["answered"] }} answered and {{ counts["refused"] }} refused.</p>
+
+<h2>Visits by hour</h2>
+<ul class="legend">
+{% for label in outcomes.values() %}<li><span class="dot c{{ loop.index0 }}"></span>{{ label }}</li>
+{% endfor %}</ul>
+<div class="chart">
+{% for h in hours %}
+  <div class="hour" tabindex="0" aria-label="{{ h.label }}: {{ h.total }} visits">
+    <span class="sum">{{ h.total or "" }}</span>
+    <div class="bar" style="height: {{ (h.total / top * 165) | round }}px">
+    {% for key, n in h.parts %}{% if n %}<i class="c{{ loop.index0 }}" style="flex: {{ n }}"></i>
+    {% endif %}{% endfor %}</div>
+    <div class="tip"><strong>{{ h.label }}</strong>{% for key, n in h.parts %}<br>{{ outcomes[key] }}:
+      {{ n }}{% endfor %}</div>
+  </div>
+{% endfor %}
+</div>
+<div class="axis">{% for h in hours %}<span>{{ h.label }}</span>{% endfor %}</div>
+<details><summary style="display: block">Show as a table</summary><div class="tablebox"><table>
+<tr><th>Hour</th>{% for label in outcomes.values() %}<th>{{ label }}</th>{% endfor %}</tr>
+{% for h in hours %}<tr><td>{{ h.label }}</td>{% for key, n in h.parts %}<td>{{ n }}</td>{% endfor %}</tr>
+{% endfor %}</table></div></details>
+
+<h2>What the referee checked</h2>
+<p class="soft">It reads the day's records and works out each rule again by itself.</p>
+<ul class="rules">
+{% for r in day.rules %}
+<li>{% if r.broken %}<span class="bad">✗ Broken</span>{% else %}<span class="good">✓ Held</span>{% endif %}
+ {{ r.name }} <span class="soft">({{ r.checked }} checked)</span>
+{% for why in r.broken %}<br><span class="bad">{{ why }}</span>{% endfor %}</li>
+{% endfor %}
+</ul>
+
+<h2>The day, minute by minute</h2>
+<div class="filters">
+  <label>Module <select id="module"><option value="">All</option>
+  {% for m in modules %}<option>{{ m }}</option>{% endfor %}</select></label>
+  <label>Result <select id="outcome"><option value="">All</option>
+  {% for k, label in outcomes.items() %}<option value="{{ k }}">{{ label }}</option>{% endfor %}</select></label>
+</div>
+{% for at, _, kind, x in timeline %}
+{% if kind == "event" %}
+<div class="event"><strong>{{ clock(at) }}. {{ x.title }}.</strong> {{ x.text }}</div>
+{% else %}
+<details class="visit" data-module="{{ x.module }}" data-outcome="{{ x.outcome }}">
+<summary><span class="time">{{ clock(at) }}</span>
+<span><strong>{{ x.shopper }}</strong> · {{ x.module }}</span>
+<span class="out"><span class="dot c{{ (outcomes | list).index(x.outcome) }}"></span>{{ outcomes[x.outcome] }}{% if x.order %}, {{ x.order.total }}{% endif %}</span>
+<span class="story">{{ x.story }}</span></summary>
+<div class="talk">{% for line in x.lines %}
+<p><b>{{ "Shopper" if line.who == "shopper" else x.module }}</b><span>{{ line.text | replace("**", "") | replace("\\*", "*") }}</span></p>
+{% endfor %}</div>
+</details>
+{% endif %}
+{% endfor %}
+</main>
+<script>
+  const pick = ["module", "outcome"].map(id => document.getElementById(id));
+  pick.forEach(box => box.addEventListener("change", () => {
+    document.querySelectorAll(".visit").forEach(v => {
+      v.hidden = pick.some(b => b.value && v.dataset[b.id] !== b.value);
+    });
+  }));
+</script>
+</body>
+</html>

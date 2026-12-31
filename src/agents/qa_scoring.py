@@ -12,7 +12,7 @@ from src.graph.state import (
     SummaryResult,
     TranscriptionResult,
 )
-from src.sales.grounding import benefit_context
+from src.sales.grounding import benefit_context, supplement_context
 from src.utils.formatters import secs_to_mmss
 from src.utils.llm_factory import get_llm, pick_model
 
@@ -143,6 +143,13 @@ def _format_input(transcript: TranscriptionResult, summary: SummaryResult | None
             "as a compliance issue."
         )
         lines.append(rules)
+    if facts := supplement_context("\n".join(seg.text for seg in transcript.segments)):
+        lines.append("\n=== SUPPLEMENT FACTS (reference, not part of the call) ===")
+        lines.append(
+            "Flag each MISMATCH the agent said as a compliance issue. Flag a CLAIM only if the "
+            "agent, not the customer, said it."
+        )
+        lines.append(facts)
     return "\n".join(lines)
 
 

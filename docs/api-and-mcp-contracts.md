@@ -18,6 +18,7 @@ Send `Authorization: Bearer <token>` from `POST /api/session` unless noted. Erro
 | `POST /api/payment-token/{flex or card}` | Simulated payment token |
 | `POST /api/session/checkout` | Needs `COMPLETE TRANSACTION`, and `reviewed` from the last check. 409 if the order changed since |
 | `POST /api/supplements/find` | `question`, `about_me`. Supplements for a need, checked against the medicines, conditions and allergies already given |
+| `POST /api/supplements/graph` | The same fields. Walks the evidence graph and returns the answer, its path, held-back ingredients, studies and products |
 | `POST /api/session/chat`, `/feedback` | Question, rating |
 | `GET /api/session/trace` | Every decision, and exactly what the checks were given |
 | `GET /api/review`, `POST /api/review/{id}` | Clinicians. `X-Reviewer-Key` |

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ need }}: a supplement guide</title>
+<style>
+  body { margin: 0; background: {{ palette.paper }}; color: {{ palette.dark }};
+         font: 17px/1.55 system-ui, "Segoe UI", sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 48px; }
+  .status { background: {{ palette.dark }}; color: #fff; padding: 8px 20px; font-weight: 600; }
+  h1 { font-size: 2.1rem; line-height: 1.15; margin: 0 0 8px; }
+  h2 { font-size: 1.35rem; margin: 36px 0 12px; }
+  h3 { font-size: 1.1rem; margin: 0 0 4px; }
+  blockquote { margin: 6px 0 4px; font-size: 1.02rem; }
+  .source { padding: 14px 0; border-top: 1px solid #d9d2e4; }
+  .grade { font-weight: 600; color: {{ palette.primary }}; }
+  .item { display: flex; gap: 18px; padding: 18px 0; border-top: 1px solid #d9d2e4; }
+  .item img { width: 104px; height: 104px; object-fit: contain; flex: none; }
+  .item p { margin: 4px 0; overflow-wrap: anywhere; }
+  .warn { background: {{ palette.tint }}; padding: 8px 12px; border-radius: 6px; }
+  a { color: {{ palette.primary }}; }
+  footer { margin-top: 36px; border-top: 2px solid {{ palette.dark }}; padding-top: 14px; }
+  @media (max-width: 520px) { .item { flex-direction: column; } }
+</style>
+</head>
+<body>
+<div class="status">{{ status }}</div>
+<main>
+<h1>{{ need }}: what the evidence says</h1>
+<p>Every statement about what a supplement does is quoted from the US National Institutes of
+Health (NIH).{% if personal %} Items were checked against the health details given.{% endif %}</p>
+
+<h2>What NIH says</h2>
+{% for s in found.sources %}
+<div class="source">
+  <h3>{{ s.name }}</h3>
+  <span class="grade">{{ grades[s.evidence] }}</span>
+  <blockquote>{{ s.quote }}</blockquote>
+  <a href="{{ s.url }}">NIH page</a>
+</div>
+{% endfor %}
+{% if found.held %}
+<h2>Ask a pharmacist about these first</h2>
+{% for h in found.held %}
+<div class="source"><h3>{{ h.name }}</h3>{{ h.why }}<blockquote>{{ h.quote }}</blockquote></div>
+{% endfor %}
+{% endif %}
+{% if items %}
+<h2>Products that contain them</h2>
+{% for p in items %}
+<div class="item">
+  <img src="{{ p.image_url }}" alt="" loading="lazy" referrerpolicy="no-referrer">
+  <div>
+    <h3>{{ p.name }}</h3>
+    <p>{{ p.price }}, {{ p.size }}{% if p.per_serving %}, about {{ p.per_serving }} a serving{% endif %}</p>
+    <p><strong>Contains:</strong> {{ p.contains | join(", ") }}</p>
+    {% if uses[p.sku] %}<p><strong>Here because of:</strong> {{ uses[p.sku] }}</p>{% endif %}
+    {% if asks[p.sku] %}<p><strong>Ask first if the person:</strong> {{ asks[p.sku] | join("; ") }}</p>{% endif %}
+    <p class="warn"><strong>Label warning:</strong> {{ p.warnings or "None printed. That does not show it is safe for you." }}</p>
+    {% if p.california %}<p class="warn"><strong>California:</strong> {{ p.california }}</p>{% endif %}
+    <a href="{{ p.label_url }}">NIH label record</a>
+  </div>
+</div>
+{% endfor %}
+{% endif %}
+<footer>
+  <p>{{ found.notice }}</p>
+  <p>These products are not in the HealthSpring OTC catalog and are not covered by its benefit.
+  Prices were read from each store's page and can change.</p>
+</footer>
+</main>
+</body>
+</html>

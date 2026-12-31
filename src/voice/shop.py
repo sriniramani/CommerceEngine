@@ -1,13 +1,13 @@
 """What the voice agent can sell, and the simulated members, orders, codes and rules around it.
 
 Products are real: the HealthSpring catalog (628 items) and the supplement inventory (1,000).
-Members, PINs, orders, promo codes, shipping and return rules are simulated in sandbox.yaml.
+Members, PINs and orders are simulated in members.json. Codes, fees and rules are in sandbox.yaml.
 """
 
 from __future__ import annotations
 
+import json
 import math
-import random
 import re
 from collections import Counter
 from datetime import date, timedelta
@@ -20,8 +20,9 @@ from pydantic import BaseModel, ConfigDict
 
 from src.catalog.models import format_cents
 from src.catalog.store import get_catalog
+from src.products import get_products
 from src.supplements import finder
-from src.supplements.models import get_guide, get_inventory
+from src.supplements.models import get_guide
 
 SANDBOX = Path(__file__).resolve().parents[2] / "data" / "voice" / "sandbox.yaml"
 MAX_QUANTITY = 20
@@ -47,6 +48,7 @@ class Item(BaseModel):
     kind: Literal["supplement", "otc"]
     category: str
     in_stock: bool
+    blocked: str = ""  # why it may not be sold
     taken: bool  # swallowed, so ask the safety question before an order
     claims: tuple[str, ...] = ()
     ingredients: tuple[str, ...] = ()
@@ -103,25 +105,26 @@ class Shop:
         self.rules: dict[str, Any] = yaml.safe_load(SANDBOX.read_text(encoding="utf-8"))
         self.today: date = self.rules["today"]
         self.promos = {k: Promo(**v) for k, v in self.rules["promos"].items()}
-        guide = get_guide()
-        # A product above an adult limit is never offered or sold.
+        # A blocked product stays known, so a caller hears why, but it is never offered or sold.
         self.items: dict[str, Item] = {
             p.sku: Item(
-                sku=p.sku, name=p.title, price_cents=p.price_cents, kind="supplement",
-                category=p.form or "Supplement", in_stock=p.in_stock, taken=True,
-                claims=tuple(p.label_claims), ingredients=tuple(i.text for i in p.ingredients),
-                directions=p.suggested_use, warnings=p.precautions, marks=tuple(p.label_marks),
-                source=p.label_url,
+                sku=p.sku, name=p.name, price_cents=p.price_cents,
+                kind="supplement" if p.source == "supplements" else "otc", category=p.category,
+                in_stock=p.in_stock and not p.blocked, blocked=p.blocked,
+                taken=p.source == "supplements" or not _NOT_TAKEN.search(p.category),
+                claims=p.claims, ingredients=p.contains if p.source == "supplements" else (),
+                directions=p.directions, marks=p.marks,
+                warnings=f"{p.warnings} {p.california}".strip(),
+                source=p.label_url or "HealthSpring 2026 OTC catalog",
             )
-            for p in get_inventory().products
-            if not guide.over_limit(p) and not p.for_children
+            for p in get_products().items.values()
+            if p.source == "catalog" or not p.for_children
         }  # fmt: skip
-        for q in get_catalog().products:
-            self.items[q.item_number] = Item(
-                sku=q.item_number, name=f"{q.name} {q.strength}".strip(),
-                price_cents=q.price_cents, kind="otc", category=q.category, in_stock=True,
-                taken=not _NOT_TAKEN.search(q.category), source="HealthSpring 2026 OTC catalog",
-            )  # fmt: skip
+
+    def update(self, sku: str, **changes: Any) -> None:
+        """Change an item in this copy of the shop. The simulation uses it for its own copy."""
+        self.items[sku] = self.items[sku].model_copy(update=changes)
+        self.__dict__.pop("_plain_names", None)
 
     @cached_property
     def _index(self) -> tuple[dict[str, set[str]], dict[str, float]]:
@@ -189,6 +192,8 @@ class Shop:
         if len(found) < limit:
             for q in get_catalog().search(text, limit=20):
                 item = self.items[q.item_number]
+                if item.blocked:
+                    continue
                 if len(found) < limit and (max_cents is None or item.price_cents <= max_cents):
                     found.append(item)
         return found
@@ -196,25 +201,21 @@ class Shop:
     @cached_property
     def members(self) -> dict[str, Member]:
         """The same simulated members every time."""
-        rng = random.Random(self.rules["seed"])  # noqa: S311 - not a secret
-        stock = sorted(k for k, i in self.items.items() if i.in_stock)
-        out: dict[str, Member] = {}
-        for n in range(1, self.rules["members"] + 1):
-            user = f"usr_{n:04d}"
-            orders = [
-                Order(
-                    order_id=f"ORD-{n:04d}{i}",
-                    skus={rng.choice(stock): rng.randint(1, 2)},
-                    delivered=self.today - timedelta(days=days),
-                )
-                for i, days in enumerate((rng.randint(2, 25), rng.randint(40, 90)), 1)
-            ]
-            out[user] = Member(
-                user_id=user, pin=f"{rng.randint(0, 9999):04d}",
-                tier="plus" if n % 3 == 0 else "standard",
-                payment_ref=f"pay_sim_{n:04d}", shipping_id=f"ship_sim_{n:04d}", orders=orders,
-            )  # fmt: skip
-        return out
+        rows = json.loads(SANDBOX.with_name("members.json").read_text(encoding="utf-8"))["members"]
+        return {
+            r["user_id"]: Member(
+                user_id=r["user_id"], pin=r["pin"], tier=r["tier"],
+                payment_ref=f"pay_sim_{n:04d}", shipping_id=f"ship_sim_{n:04d}",
+                orders=[
+                    Order(
+                        order_id=o["order_id"], skus=o["skus"],
+                        delivered=self.today - timedelta(days=o["days_ago"]),
+                    )
+                    for o in r["orders"]
+                ],
+            )
+            for n, r in enumerate(rows, 1)
+        }  # fmt: skip
 
 
 @lru_cache(maxsize=1)

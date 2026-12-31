@@ -1,6 +1,6 @@
 """MCP server for the commerce publisher. It can read and draft. It has no tool that publishes.
 
-    python -m src.publisher.mcp_server --stdio
+python -m src.publisher.mcp_server --stdio
 """
 
 from __future__ import annotations
@@ -11,7 +11,7 @@ from typing import Any
 from mcp.server.fastmcp import FastMCP
 
 from src.catalog.store import get_catalog
-from src.publisher import amazon, pipeline
+from src.publisher import amazon, pipeline, supplements
 from src.publisher.items import UnknownItemError
 from src.safety.registry import get_registry
 
@@ -35,8 +35,13 @@ def get_competitive_intel(asin: str) -> dict[str, Any]:
 
 @mcp.tool()
 def draft_product(item_numbers: list[str]) -> dict[str, Any]:
-    """Draft catalog items for every channel. A person must review the drafts before any use."""
+    """Draft items for every channel. A person must review the drafts before any use.
+
+    Give catalog item numbers, or SUP- numbers from the supplement inventory, but not both.
+    """
     try:
+        if item_numbers and all(map(supplements.is_supplement, item_numbers)):
+            return supplements.draft(item_numbers)
         kit = pipeline.run(item_numbers, get_registry(get_catalog()))
     except UnknownItemError as e:
         return {"error": str(e)}

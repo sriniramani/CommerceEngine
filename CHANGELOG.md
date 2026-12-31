@@ -31,6 +31,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Chat answers with a wrong item number or price are held back before the shopper sees them.
 - Supplement inventory of 1,000 items, a finder that matches them to a need using NIH quotes, and a read-only MCP data store of 121,959 labels (`src/supplements/`). See `docs/supplements.md`.
 - Voice customer service agent with seven rule-checked tools and an audit log, all simulated (`src/voice/`), 1,000 test calls and the prompts behind them (`prompts/`). See `docs/voice-agent.md`.
+- FDA supplement recalls, hidden-drug warnings and news, read with Firecrawl (`src/supplements/updates.py`). Products a recall may cover are never offered.
+- Supplement gaps filled from the makers' own store pages, read with Firecrawl or directly (`src/supplements/details.py`): form, missing warnings, 809 store ratings and 72 California warnings, each with its source.
+- Fixed: three supplements were joined to the wrong store page by a wrong barcode in the store, and are replaced. Eleven pack sizes now match what the price buys.
+- Ten short technical videos, one for each component, with a list that also links the longer demos (`docs/videos/`).
+- Evidence graph (Graph RAG) for supplements (`src/supplements/graph*.py`): 10,605 sourced links, 2,316 PubMed studies, and a picture of the path behind each answer, in the shop, the staff app, the API and the MCP server. It uses iDISK 2.0 and ideas from supplements-rag. See `docs/supplements.md`.
+- One product list and one basket check for every module (`src/products.py`, `src/basket.py`), with new uses in each. See `docs/simulated-day.md`.
+- Simulated day with a referee (`src/simulation/`), also part of the release gate.
+- Other stores' prices for 13 supplements, found by web search and marked with their source (`data/supplements/market.json`).
+- CommerceEngine demo video (`docs/commerce-engine-demo.mp4`), with animated RAG and Graph RAG explanations and every module working.
 - One more pattern for messages that try to change an agent's rules.
 - QA scoring checks calls that mention the OTC benefit against the booklet's rules and prices.
 

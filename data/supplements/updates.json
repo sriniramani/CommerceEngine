@@ -1,0 +1,1034 @@
+{
+ "read_on": "2026-12-30",
+ "recalls": [
+  {
+   "date": "2026-11-27",
+   "brand": "Advanced Nutritional Supplements LLC",
+   "product": "PRE-FORMANCE BLACK Extreme Preworkout",
+   "reason": "Undeclared DMAA (1,4-dimethylamylamine)",
+   "company": "Advanced Nutritional Supplements LLC",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/advanced-nutritional-supplements-llc-issues-nationwide-recall-pre-formance-black-due-undeclared-dmaa",
+   "barcodes": [
+    "845215988602",
+    "845215988701",
+    "725272730843"
+   ],
+   "page_read": true
+  },
+  {
+   "date": "2026-11-13",
+   "brand": "OsteoDenx",
+   "product": "OsteoDenx capsules",
+   "reason": "Contain undeclared milk.",
+   "company": "bioQuad Life Sciences",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/bioquad-life-sciences-issues-allergy-alert-undeclared-milk-osteodenxr-dietary-supplement",
+   "barcodes": [
+    "857294007228",
+    "857294007341",
+    "857294007259",
+    "857294007242"
+   ],
+   "page_read": true
+  },
+  {
+   "date": "2026-11-12",
+   "brand": "10 Day Forecast",
+   "product": "10 Day Forecast Capsules 3200mg",
+   "reason": "Tainted with Sildenafil and Acetaminophen",
+   "company": "Game Changer Products, LLC",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/game-changer-products-llc-issues-voluntary-nationwide-recall-10-day-forecast-capsules-due-presence",
+   "barcodes": [
+    "191645852717"
+   ],
+   "page_read": true
+  },
+  {
+   "date": "2026-11-12",
+   "brand": "Candy Power For Man",
+   "product": "Honey Dietary Supplement",
+   "reason": "Contain Undeclared Tadalafil",
+   "company": "Eros Apothecary",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/eros-apothecary-issues-recall-candy-power-man-organic-honey-due-undeclared-tadalafil",
+   "barcodes": [
+    "5285002251390"
+   ],
+   "page_read": true
+  },
+  {
+   "date": "2026-10-24",
+   "brand": "Ultimate Forza",
+   "product": "Male Supplement",
+   "reason": "Product contains undeclared Sildenafil, Tadalafil, and Dapoxetine",
+   "company": "Tonight We Ride, LLC",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/tonight-we-ride-llc-issues-voluntary-recall-ultimate-forza-male-supplement-due-presence-undeclared",
+   "barcodes": [
+    "868592000002",
+    "868592000040"
+   ],
+   "page_read": true
+  },
+  {
+   "date": "2026-10-07",
+   "brand": "RAPTURE",
+   "product": "Preworkout Dietary Supplement Powder",
+   "reason": "Product contains 1,3-Dimethylamylamine (DMAA)",
+   "company": "Leader Formulas, LLC.",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/leader-formulas-llc-issues-voluntary-nationwide-recall-rapture-preworkout-due-presence-13",
+   "barcodes": [
+    "710154236506",
+    "710154236544"
+   ],
+   "page_read": true
+  },
+  {
+   "date": "2026-10-07",
+   "brand": "Babies' Magic Tea",
+   "product": "Babies' Magic Tea brand Baby Sleep Gripe Water 4 oz bottle",
+   "reason": "Product contains undeclared ethanol, methanol, and isopropanol",
+   "company": "Pacific Health Sciences",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/pacific-health-sciences-voluntarily-recalls-one-lot-babies-magic-tea-brand-baby-sleep-gripe-water",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2026-09-21",
+   "brand": "Niwali",
+   "product": "Tejocote Capsules and Pieces",
+   "reason": "Products contain yellow oleander (Thevetia peruviana).",
+   "company": "Global Mix Inc.",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/global-mix-inc-recalls-niwali-tejocote-capsules-and-niwali-tejocote-pieces-because-possible-health",
+   "barcodes": [
+    "199284237896"
+   ],
+   "page_read": true
+  },
+  {
+   "date": "2026-09-15",
+   "brand": "biQ-FEL",
+   "product": "biQ-FEL 500mL supplement bottle",
+   "reason": "Product contains sildenafil and tadalafil",
+   "company": "A&P Creations LLC",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/ap-creations-llc-issues-nationwide-recall-biq-fel-due-undeclared-sildenafil-and-tadalafil",
+   "barcodes": [
+    "7709799120663"
+   ],
+   "page_read": true
+  },
+  {
+   "date": "2026-09-15",
+   "brand": "X10",
+   "product": "X10 Natural Enhancement Supplement",
+   "reason": "Product contains sildenafil and tadalafil",
+   "company": "A&P Creations LLC",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/ap-creations-llc-issues-nationwide-recall-x10-natural-enhancement-supplement-due-undeclared",
+   "barcodes": [
+    "7708075247094"
+   ],
+   "page_read": true
+  },
+  {
+   "date": "2026-09-08",
+   "brand": "FI",
+   "product": "Supplements",
+   "reason": "Potential to be contaminated with Salmonella",
+   "company": "Fi Barking Labs Corp",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/fi-recalls-supplements-dogs-because-possible-salmonella-contamination",
+   "barcodes": [
+    "850064800111",
+    "850055111684"
+   ],
+   "page_read": true
+  },
+  {
+   "date": "2026-09-04",
+   "brand": "Business Pill, Branch Manager for Men",
+   "product": "dietary supplements marketed for male sexual enhancement",
+   "reason": "Products contain undeclared yohimbine",
+   "company": "SUPPLX.com",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/supplxcom-issues-voluntary-nationwide-recall-business-pill-and-branch-manager-men-due-undeclared",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2026-08-31",
+   "brand": "Lipofit",
+   "product": "Lipofit Extreme 2.0 Fat Burner Dietary Supplement",
+   "reason": "Undeclared Fluoxetine and 2,4-Dinitrophenol (DNP)",
+   "company": "Ana Salazar Modela Tu Cuerpo Inc.",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/ana-salazar-modela-tu-cuerpo-inc-issues-nationwide-voluntary-recall-lipofit-extreme-fat-burner-20",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2026-05-18",
+   "brand": "Best Supplements Best Prices",
+   "product": "Dietary supplement for sexual enhancement",
+   "reason": "Undeclared Sildenafil, Tadalafil, and Flibanserin",
+   "company": "Best Supplements Best Prices",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/best-supplements-best-prices-issues-voluntary-nationwide-recall-wap-sensual-enhancement-capsules-due",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2026-05-11",
+   "brand": "Better Weather",
+   "product": "Fix Elixir dietary supplements",
+   "reason": "Undeclared Mitragynine and Mitragynine Pseudoindoxyl (Kratom)",
+   "company": "XD Investments LLC",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/xd-investments-llc-recalls-better-weather-fix-elixir-products-due-undeclared-mitragynine-and",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2026-04-10",
+   "brand": "Vital Nutrient",
+   "product": "Aller-C Dietary Supplement",
+   "reason": "Undeclared egg, hazelnut and soy",
+   "company": "Blueroot Health",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/blueroot-health-expands-voluntary-allergy-alert-undeclared-egg-hazelnut-and-soy-vital-nutrients",
+   "barcodes": [
+    "693465524213",
+    "693465000090",
+    "693465524114",
+    "693465000083"
+   ],
+   "page_read": true
+  },
+  {
+   "date": "2026-04-01",
+   "brand": "Kian Pee Wan",
+   "product": "Dietary supplement capsules marketed for treatment for gaining weight and stimulating appetite.",
+   "reason": "Device & Drug Safety/Unapproved Drug",
+   "company": "Aphreseller",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/aphreseller-buy-herbalcom-issues-voluntary-nationwide-recall-kian-pee-wan-capsules-due-presence",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2026-03-27",
+   "brand": "Vital Nutrient",
+   "product": "Aller-C Dietary Supplement",
+   "reason": "Undeclared egg, hazelnut and soy",
+   "company": "Blueroot Health",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/blueroot-health-issues-voluntary-allergy-alert-undeclared-egg-hazelnut-and-soy-vital-nutrients-aller",
+   "barcodes": [
+    "693465524213",
+    "693465000090",
+    "693465524114",
+    "693465000083"
+   ],
+   "page_read": true
+  },
+  {
+   "date": "2026-03-14",
+   "brand": "Boner Bear, Red Bull and Blue Bull",
+   "product": "Honey dietary supplement",
+   "reason": "Product contains sildenafil and tadalafil",
+   "company": "Pure Vitamins and Natural Supplements, LLC",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/pure-vitamins-and-natural-supplements-llc-issues-voluntary-nationwide-recall-honey-products-due",
+   "barcodes": [
+    "788362191603",
+    "9554100205595",
+    "707443349917"
+   ],
+   "page_read": true
+  },
+  {
+   "date": "2026-03-11",
+   "brand": "Primal Herbs",
+   "product": "Dietary supplement",
+   "reason": "Product contains sildenafil",
+   "company": "Primal Supplements Group LLC",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/primal-herbs-issues-voluntary-nationwide-recall-primal-herbs-volume-due-undeclared-sildenafil",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2026-02-17",
+   "brand": "Advanced Alkaloids",
+   "product": "Alkaloids Chewable Tablets—White Vein",
+   "reason": "Product contains 7-Hydroxymitragynine (7-OH) in an amount more than the declared value of 7.5 mg/tablet.",
+   "company": "Shaman Botanicals, LLC",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/shaman-botanicals-llc-issues-voluntary-nationwide-recall-alkaloids-chewable-tablets-white-vein-due",
+   "barcodes": [
+    "810057763724",
+    "810057763830",
+    "810057763779"
+   ],
+   "page_read": true
+  },
+  {
+   "date": "2026-02-13",
+   "brand": "Green Lumber",
+   "product": "Dietary Supplement",
+   "reason": "Undeclared prescription drug-Tadalafil",
+   "company": "Green Lumber Holding, LLC.",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/updated-company-announcement-august-28-2025-recall-announcement",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2026-01-09",
+   "brand": "Silintan",
+   "product": "Dietary supplement capsules marketed for relief of joint and body aches",
+   "reason": "Unapproved new drug found to contain undeclared meloxicam",
+   "company": "Anthony Trinh, 123Herbals LLC",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/anthony-trinh-123herbals-llc-123herbalscom-issues-nationwide-recall-silintan-capsules-due-presence",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2026-01-09",
+   "brand": "Modern Warrior",
+   "product": "Dietary supplement capsules marketed for metabolism moosting, improving brain function, and reducing cravings",
+   "reason": "Unapproved new drug found to contain undeclared 1,4-DMAA and aniracetam, and tianeptine",
+   "company": "Modern Warrior",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/modern-warrior-recalls-modern-warrior-ready-dietary-supplement-due-undeclared-14-dmaa-and-aniracetam",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2026-01-09",
+   "brand": "HerbsForever LLC",
+   "product": "Gastro Care capsule and Hingwastika powder and capsule dietary supplements",
+   "reason": "Potential or Undeclared Allergen – Wheat",
+   "company": "HerbsForever LLC",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/herbsforever-llc-issues-allergy-alert-undeclared-wheat-herbsforever-brand-dietary-supplements",
+   "barcodes": [
+    "807814006224",
+    "807814001335",
+    "807814001243"
+   ],
+   "page_read": true
+  },
+  {
+   "date": "2025-12-26",
+   "brand": "Multiple brand names",
+   "product": "All FDA-regulated products held at facility including drugs, medical devices, cosmetics, dietary supplements, human food, and pet food",
+   "reason": "Potential Salmonella contamination, presence of rodent and avian contamination and insanitary conditions during the storage process.",
+   "company": "Gold Star Distribution, Inc.",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/gold-star-distribution-inc-issues-recall-certain-fda-regulated-products-three-states-including-drugs",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2025-12-16",
+   "brand": "MR7 Super 700000",
+   "product": "Dietary supplement for male enhancement",
+   "reason": "Undeclared Sildenafil and Tadalafil",
+   "company": "StuffbyNainax LLC",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/stuffbynainax-llc-issues-voluntary-nationwide-recall-mr7-super-700000-dietary-supplement-due",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2025-11-04",
+   "brand": "SiluetaYa",
+   "product": "Tejocote Root dietary supplement",
+   "reason": "Product contains yellow oleander",
+   "company": "SiluetaYa",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/siluetaya-recalls-tejocote-product-because-possible-health-risk",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2025-10-28",
+   "brand": "Purity Products",
+   "product": "Dietary Supplement for bladder support",
+   "reason": "Potential contamination with Escherichia coli O7:K1 and 1303",
+   "company": "Dwater",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/purity-products-announces-recall-dietary-supplement-my-bladder-because-possible-health-risk",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2025-08-29",
+   "brand": "Green Lumber",
+   "product": "Dietary Supplement",
+   "reason": "Undeclared prescription drug-Tadalafil",
+   "company": "Green Lumber Holding, LLC.",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/green-lumber-holding-llc-issues-consumer-alert-counterfeit-products-following-fda-findings",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2025-05-06",
+   "brand": "Endurance Boost",
+   "product": "Dietary supplement for male performance and energy",
+   "reason": "Undeclared Propoxyphenylsildenafil, Sildenafil",
+   "company": "EnShiShiXiangNiShangMaoYouXianGongSi",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/enshishixiangnishangmaoyouxiangongsi-issues-voluntary-nationwide-recall-endurance-boost-horny-goat",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2025-04-29",
+   "brand": "Health Fixer",
+   "product": "Male Enhancement Dietary Supplements",
+   "reason": "Undeclared Chloropretadalafil, Propoxyphenylsildenafil, Sildenafil",
+   "company": "Health Fixer",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/health-fixer-issues-voluntary-nationwide-recall-male-ultra-malextra-electro-buzz-ultra-armor-and",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2025-02-23",
+   "brand": "ReadyCare, Imperial",
+   "product": "Frozen supplemental shakes",
+   "reason": "Possible Listeria monocytogenes contamination",
+   "company": "Lyons Magnus LLC",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/lyons-magnus-recalls-lyons-readycare-and-sysco-imperial-frozen-supplemental-shakes-manufactured",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2025-02-20",
+   "brand": "Vitality",
+   "product": "Vitality male enhancement dietary supplement capsules",
+   "reason": "Undeclared Sildenafil and Tadalafil",
+   "company": "One Source Nutrition",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/one-source-nutrition-inc-issues-voluntary-nationwide-recall-vitality-capsules-due-presence",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2024-12-18",
+   "brand": "Fouzee",
+   "product": "SugarLin Herbal Formula Herbal Dietary Supplement",
+   "reason": "Product contains undeclared Metformin and Glyburide",
+   "company": "Shoppers-Plaza",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/shoppers-plaza-issues-voluntary-nationwide-recall-fouzee-sugarlin-herbal-formula-due-presence",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2024-12-16",
+   "brand": "Force Forever",
+   "product": "Dietary Supplement",
+   "reason": "Product contains undeclared diclofenac and dexamethasone",
+   "company": "GNMART Inc",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/gnmart-inc-issues-voluntary-nationwide-recall-force-forever-due-undeclared-drug-ingredients",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2024-12-13",
+   "brand": "VidaSlim",
+   "product": "VidaSlim Brand 90-day, 30-day and 7-day Original Root, Root Plus, and Root Capsules & VidaSlim Hot Body Brew Dietary Supplements",
+   "reason": "Product contains toxic yellow oleander.",
+   "company": "Motivate Me Ashley, LLC",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/motivate-me-ashley-llc-recalling-vidaslim-brand-90-day-30-day-and-7-day-original-root-root-plus-and",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2024-12-13",
+   "brand": "Buy-herbal.com",
+   "product": "Nhan Sam Tuyet Lien Truy Phong Hoan dietary supplement capsules",
+   "reason": "Device & Drug Safety – Unapproved Drug",
+   "company": "Buy-herbal.com",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/buy-herbalcom-issues-voluntary-nationwide-recall-nhan-sam-tuyet-lien-truy-phong-hoan-capsules-due",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2024-11-06",
+   "brand": "VitalityVita",
+   "product": "Marketed as Dietary Supplement",
+   "reason": "Undeclared Sildenafil and Diclofenac",
+   "company": "VitalityVita",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/vitalityvita-issues-voluntary-nationwide-recall-vitalityxtra-and-peakmax-capsules-due-presence",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2024-11-05",
+   "brand": "Boulla LLC",
+   "product": "Marketed as Dietary Supplement",
+   "reason": "Undeclared Sildenafil and Diclofenac",
+   "company": "Boulla LLC",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/boulla-llc-issues-voluntary-nationwide-recall-zoommax-and-zapmax-capsules-due-presence-undeclared",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2024-10-16",
+   "brand": "AK Forte",
+   "product": "AK Forte Dietary Supplement",
+   "reason": "Device & Drug Safety – Unapproved Drug",
+   "company": "C&A Naturistics",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/ca-naturistics-issues-voluntary-nationwide-recall-ak-forte-tablets-con-ortiga-y-omega-3-due-presence",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2024-07-16",
+   "brand": "Infla-650",
+   "product": "Infla-650 Herbal Dietary Supplement Capsules",
+   "reason": "Tainted with the drug ingredients: acetaminophen, diclofenac and phenylbutazone",
+   "company": "Guru Inc.",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/guru-inc-issues-voluntary-nationwide-recall-infla-650-herbal-dietary-supplement-capsules-due-hidden",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2024-07-12",
+   "brand": "Supercore Products Group",
+   "product": "Dietary Supplements for Male Sexual Enhancement.",
+   "reason": "Tainted with Sildenafil and Acetaminophen.",
+   "company": "Supercore Products Group",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/supercore-products-group-inc-issues-voluntary-worldwide-recall-hard-steel-capsules-gold-hard-steel",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2024-06-11",
+   "brand": "Ram It, To The Moon",
+   "product": "Dietary Supplements for Male Sexual Enhancement",
+   "reason": "Product is tainted with sildenafil and tadalafil",
+   "company": "Integrity Products",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/male-enhancement-supplements-recalled",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2024-05-21",
+   "brand": "Green ELV Nutrition",
+   "product": "Elv Control Herbal Supplement",
+   "reason": "Product contains yellow oleander",
+   "company": "World Green Nutrition, Inc.",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/world-green-nutrition-inc-expands-recall-tejocote-products-due-presence-yellow-oleander",
+   "barcodes": [
+    "300320230003"
+   ],
+   "page_read": true
+  },
+  {
+   "date": "2024-05-09",
+   "brand": "FoodScience, LLC",
+   "product": "Amyloid Complete dietary supplement capsules",
+   "reason": "Undeclared shellfish (shrimp, crab) allergens",
+   "company": "FoodScience, LLC",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/davinci-laboratories-issues-allergy-alert-undeclared-shellfish-allergen-amyloid-complete-product-lot",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2024-04-23",
+   "brand": "Schwinnng",
+   "product": "Herbal Dietary Supplement",
+   "reason": "Product is tainted with Nortadalafil",
+   "company": "STOP CLOPEZ CORP",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/stop-clopez-corp-issues-voluntary-worldwide-recall-schwinnng-capsules-due-presence-undeclared",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2024-04-10",
+   "brand": "Eva Nutrition, Science of Alpha, Niwali, NWL Nutra",
+   "product": "Tejocote Dietary Supplements",
+   "reason": "Product contains toxic yellow oleander.",
+   "company": "Global Mix, Inc.",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/global-mix-inc-recalls-tejocote-products-because-possible-health-risk",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2024-04-04",
+   "brand": "Green ELV Nutrition",
+   "product": "Elv Control Herbal Supplement",
+   "reason": "Product contains yellow oleander.",
+   "company": "World Green Nutrition, Inc.",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/world-green-nutrition-inc-announces-expansion-recall-tejocote-products-due-presence-yellow-oleander",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2024-04-02",
+   "brand": "ForeverMen",
+   "product": "Natural Energy Boost",
+   "reason": "Product is tainted with sildenafil and tadalafil",
+   "company": "FAonline Inc",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/forevermen-supplements-recalled",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2024-03-20",
+   "brand": "Various",
+   "product": "Dietary supplements for sexual enhancement",
+   "reason": "Undeclared Sildenafil and/or Tadalafil",
+   "company": "Pyramid Wholesale",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/pyramid-wholesale-issues-recall-various-brands-products-sold-dietary-supplements-sexual-enhancement",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2024-01-12",
+   "brand": "ELV Alipotec",
+   "product": "Mexican Tejocte Root Supplement",
+   "reason": "Product contains yellow oleander.",
+   "company": "World Green Nutrition, Inc.",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/world-green-nutrition-inc-recalling-elv-alipotec-brand-mexican-tejocote-root-supplement-pieces-raiz",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2022-02-18",
+   "brand": "Numerous brand names",
+   "product": "Numerous human food, animal (pet) food, medical devices, and drug products",
+   "reason": "Potential Salmonella contamination and presence of rodent activity at the distribution center",
+   "company": "Family Dollar, Inc.",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/family-dollar-stores-issues-voluntary-recall-certain-fda-regulated-products-six-states-including",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2021-03-25",
+   "brand": "Imperial",
+   "product": "Dietary Supplement for Male Enhancement",
+   "reason": "Undeclared Sildenafil & Tadalafil",
+   "company": "S&B Shopper LLC",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/sb-shopper-llc-issues-voluntary-nationwide-recall-imperial-extreme-2000mg-due-presence-undeclared",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2019-10-22",
+   "brand": "Green Lumber",
+   "product": "Dietary supplements for male sexual enhancement",
+   "reason": "Contains Tadalafil",
+   "company": "GL Holdings",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/gl-holdings-issues-voluntary-worldwide-recall-green-lumber-products-due-presence-undeclared",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2019-05-07",
+   "brand": "THE BEAST",
+   "product": "THE BEAST capsules",
+   "reason": "Contains undeclared sildenafil",
+   "company": "STIFF BOY, LLC",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/stiff-boy-llc-issues-voluntary-nationwide-recall-beast-capsules-due-presence-undeclared-sildenafil",
+   "barcodes": [],
+   "page_read": true
+  },
+  {
+   "date": "2018-02-08",
+   "brand": "Super Panther 7K",
+   "product": "Dietary Supplement",
+   "reason": "Unapproved new drug",
+   "company": "Ultra Shop Supplement",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/ultra-shop-supplement-issues-voluntary-nationwide-recall-super-panther-7k-due-presence-undeclared",
+   "barcodes": [
+    "601577513209"
+   ],
+   "page_read": true
+  },
+  {
+   "date": "2017-10-19",
+   "brand": "A1",
+   "product": "Dietary Supplement A1 Slim",
+   "reason": "Unapproved new drug; tainted with sibutramine, phenolphthalein and N-Desmethyl sibutramine",
+   "company": "Kiriko, LLC",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/kiriko-llc-issues-voluntary-nationwide-recall-a1-slim-due-undeclared-sibutramine-phenolphthalein-and",
+   "barcodes": [],
+   "page_read": true
+  }
+ ],
+ "warnings": [
+  {
+   "date": "2026-12-28",
+   "title": "Revita Roots Turmeric & Black Pepper may be harmful due to hidden ingredients",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/revita-roots-turmeric-black-pepper-may-be-harmful-due-hidden-ingredients"
+  },
+  {
+   "date": "2026-11-12",
+   "title": "Ismerely Mire-X may be harmful due to hidden ingredients",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/ismerely-mire-x-may-be-harmful-due-hidden-ingredients"
+  },
+  {
+   "date": "2026-11-12",
+   "title": "Yuan Bone may be harmful due to hidden ingredients",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/yuan-bone-may-be-harmful-due-hidden-ingredients"
+  },
+  {
+   "date": "2026-10-28",
+   "title": "RX7 Articulaciones may be harmful due to hidden ingredients",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/rx7-articulaciones-may-be-harmful-due-hidden-ingredients"
+  },
+  {
+   "date": "2026-10-28",
+   "title": "Ort-Flx may be harmful due to hidden ingredients",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/ort-flx-may-be-harmful-due-hidden-ingredients"
+  },
+  {
+   "date": "2026-10-27",
+   "title": "Demograss Premier may be harmful due to hidden ingredient",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/demograss-premier-may-be-harmful-due-hidden-ingredient"
+  },
+  {
+   "date": "2026-10-23",
+   "title": "Ultra Bon may be harmful due to hidden ingredient",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/ultra-bon-may-be-harmful-due-hidden-ingredient"
+  },
+  {
+   "date": "2026-10-15",
+   "title": "10 Day Forecast may be harmful due to hidden ingredients",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/10-day-forecast-may-be-harmful-due-hidden-ingredients"
+  },
+  {
+   "date": "2026-09-25",
+   "title": "Miracle Power of King Kong Honey may be harmful due to hidden ingredient",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/miracle-power-king-kong-honey-may-be-harmful-due-hidden-ingredient"
+  },
+  {
+   "date": "2026-09-25",
+   "title": "Candy Power For Man may be harmful due to hidden ingredient",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/candy-power-man-may-be-harmful-due-hidden-ingredient"
+  },
+  {
+   "date": "2026-09-25",
+   "title": "Vital Honey contains hidden drug ingredient",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud/public-notification-vital-honey-contains-hidden-drug-ingredient"
+  },
+  {
+   "date": "2026-09-15",
+   "title": "LUZE Fit Intensity may be harmful due to hidden ingredient",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/luze-fit-intensity-may-be-harmful-due-hidden-ingredient"
+  },
+  {
+   "date": "2026-09-15",
+   "title": "Beauty 911 may be harmful due to hidden ingredient",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/beauty-911-may-be-harmful-due-hidden-ingredient"
+  },
+  {
+   "date": "2026-09-15",
+   "title": "DEEP may be harmful due to hidden ingredient",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/deep-may-be-harmful-due-hidden-ingredient"
+  },
+  {
+   "date": "2026-09-04",
+   "title": "ZUBB Dietary Supplement may be harmful due to hidden ingredient",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/zubb-dietary-supplement-may-be-harmful-due-hidden-ingredient"
+  },
+  {
+   "date": "2026-09-02",
+   "title": "MAXMAN Coffee may be harmful due to hidden drug ingredients",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/maxman-coffee-may-be-harmful-due-hidden-drug-ingredients"
+  },
+  {
+   "date": "2026-08-25",
+   "title": "Qu Feng Huo Luo Dan may be harmful due to hidden ingredient",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/qu-feng-huo-luo-dan-may-be-harmful-due-hidden-ingredient"
+  },
+  {
+   "date": "2026-08-18",
+   "title": "Esbelta Chupapanza Flat Belly may be harmful due to hidden ingredient",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/esbelta-chupapanza-flat-belly-may-be-harmful-due-hidden-ingredient"
+  },
+  {
+   "date": "2026-08-18",
+   "title": "Esbelta Intense Loss may be harmful due to hidden ingredients",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/esbelta-intense-loss-may-be-harmful-due-hidden-ingredients"
+  },
+  {
+   "date": "2026-08-12",
+   "title": "B. MAGI may be harmful due to hidden ingredients",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/b-magi-may-be-harmful-due-hidden-ingredients"
+  },
+  {
+   "date": "2026-08-12",
+   "title": "DMagic Plus may be harmful due to hidden ingredients",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/dmagic-plus-may-be-harmful-due-hidden-ingredients"
+  },
+  {
+   "date": "2026-08-12",
+   "title": "Premium OrgaZEN 10000 may be harmful due to hidden ingredient",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/premium-orgazen-10000-may-be-harmful-due-hidden-ingredient"
+  },
+  {
+   "date": "2026-08-12",
+   "title": "Anaconda Premium 500K may be harmful due to hidden ingredient",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/anaconda-premium-500k-may-be-harmful-due-hidden-ingredient"
+  },
+  {
+   "date": "2026-07-23",
+   "title": "Kangaroo Intense Venus 3000 may be harmful due to hidden drug ingredient",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/kangaroo-intense-venus-3000-may-be-harmful-due-hidden-drug-ingredient"
+  },
+  {
+   "date": "2026-07-14",
+   "title": "Detoxi Slim contains hidden drug ingredient",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/public-notification-detoxi-slim-contains-hidden-drug-ingredient"
+  },
+  {
+   "date": "2026-07-14",
+   "title": "Xian Ling may be harmful due to hidden drug ingredients",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/xian-ling-may-be-harmful-due-hidden-drug-ingredients"
+  },
+  {
+   "date": "2026-07-01",
+   "title": "MAGNUM Brand products may be harmful due to hidden drug ingredients",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/magnum-brand-products-may-be-harmful-due-hidden-drug-ingredients"
+  },
+  {
+   "date": "2026-06-24",
+   "title": "PRE-FORMANCE BLACK may be harmful due to hidden ingredient",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/pre-formance-black-may-be-harmful-due-hidden-ingredient"
+  },
+  {
+   "date": "2026-06-10",
+   "title": "Branch Manager for Men may be harmful due to hidden drug ingredient",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/branch-manager-men-may-be-harmful-due-hidden-drug-ingredient"
+  },
+  {
+   "date": "2026-06-10",
+   "title": "Business Pill may be harmful due to hidden drug ingredient",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/business-pill-may-be-harmful-due-hidden-drug-ingredient"
+  },
+  {
+   "date": "2026-06-05",
+   "title": "Pink Pussycat Brand products may be harmful due to hidden drug ingredients",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/pink-pussycat-brand-products-may-be-harmful-due-hidden-drug-ingredients"
+  },
+  {
+   "date": "2026-06-04",
+   "title": "Lipofit Extreme 2.0 Fat Burner may be harmful due to hidden drug ingredients",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/lipofit-extreme-20-fat-burner-may-be-harmful-due-hidden-drug-ingredients"
+  },
+  {
+   "date": "2026-06-04",
+   "title": "Juicy AF! may be harmful due to hidden drug ingredient",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/juicy-af-may-be-harmful-due-hidden-drug-ingredient"
+  },
+  {
+   "date": "2026-05-29",
+   "title": "Big Dick Energy! may be harmful due to hidden drug ingredient",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/big-dick-energy-may-be-harmful-due-hidden-drug-ingredient"
+  },
+  {
+   "date": "2026-05-29",
+   "title": "X10 Natural Enhancement Supplement may be harmful due to hidden drug ingredients",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/x10-natural-enhancement-supplement-may-be-harmful-due-hidden-drug-ingredients"
+  },
+  {
+   "date": "2026-05-29",
+   "title": "Erectus Plus may be harmful due to hidden drug ingredients",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/erectus-plus-may-be-harmful-due-hidden-drug-ingredients"
+  },
+  {
+   "date": "2026-05-29",
+   "title": "Sensual Miracle Honey may be harmful due to hidden drug ingredients",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/sensual-miracle-honey-may-be-harmful-due-hidden-drug-ingredients"
+  },
+  {
+   "date": "2026-05-29",
+   "title": "Tawon Liar contains hidden drug ingredient",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/tawon-liar-contains-hidden-drug-ingredient"
+  },
+  {
+   "date": "2026-05-29",
+   "title": "Baipho Herbs Tea Drink may be harmful due to hidden drug ingredient",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/baipho-herbs-tea-drink-may-be-harmful-due-hidden-drug-ingredient"
+  },
+  {
+   "date": "2026-05-27",
+   "title": "biQ-FEL may be harmful due to hidden drug ingredients",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/biq-fel-may-be-harmful-due-hidden-drug-ingredients"
+  },
+  {
+   "date": "2026-05-15",
+   "title": "Sâm Xương Khớp Ông Tiên may be harmful due to hidden drug ingredients",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/sam-xuong-khop-ong-tien-may-be-harmful-due-hidden-drug-ingredients"
+  },
+  {
+   "date": "2026-05-07",
+   "title": "Hard AF! contains hidden drug ingredients",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/public-notification-hard-af-contains-hidden-drug-ingredients"
+  },
+  {
+   "date": "2026-05-05",
+   "title": "RAPTURE Preworkout may be harmful due to hidden ingredient",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/rapture-preworkout-may-be-harmful-due-hidden-ingredient"
+  },
+  {
+   "date": "2026-04-07",
+   "title": "Yeicob Ácido Hialurónico may be harmful due to hidden drug ingredients",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/yeicob-acido-hialuronico-may-be-harmful-due-hidden-drug-ingredients"
+  },
+  {
+   "date": "2026-04-07",
+   "title": "KUKA FLEX CBD may be harmful due to hidden drug ingredient",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/kuka-flex-cbd-may-be-harmful-due-hidden-drug-ingredient"
+  },
+  {
+   "date": "2026-04-07",
+   "title": "DINA Acido Hialurónico may be harmful due to hidden drug ingredients",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/dina-acido-hialuronico-may-be-harmful-due-hidden-drug-ingredients"
+  },
+  {
+   "date": "2026-04-07",
+   "title": "RM Joe may be harmful due to hidden drug ingredients",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/rm-joe-may-be-harmful-due-hidden-drug-ingredients"
+  },
+  {
+   "date": "2026-04-07",
+   "title": "Curcuflex may be harmful due to hidden drug ingredients",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/curcuflex-may-be-harmful-due-hidden-drug-ingredients"
+  },
+  {
+   "date": "2026-04-07",
+   "title": "Umary contains hidden drug ingredients",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/umary-contains-hidden-drug-ingredients"
+  },
+  {
+   "date": "2026-04-06",
+   "title": "WAP Sensual Enhancement may be harmful due to hidden drug ingredients",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/wap-sensual-enhancement-may-be-harmful-due-hidden-drug-ingredients"
+  },
+  {
+   "date": "2026-03-30",
+   "title": "Red Bull Extreme and Blue Bull Extreme may be harmful due to hidden drug ingredient",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/red-bull-extreme-and-blue-bull-extreme-may-be-harmful-due-hidden-drug-ingredient"
+  },
+  {
+   "date": "2026-03-30",
+   "title": "Boner Bears Honey may be harmful due to hidden drug ingredients",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/boner-bears-honey-may-be-harmful-due-hidden-drug-ingredients"
+  },
+  {
+   "date": "2026-03-13",
+   "title": "Kian Pee Wan may be harmful due to hidden drug ingredients",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/kian-pee-wan-may-be-harmful-due-hidden-drug-ingredients"
+  },
+  {
+   "date": "2026-03-03",
+   "title": "Artri Ajo Rev and Artri Ajo King may be harmful due to hidden drug ingredients",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud/artri-ajo-rey-and-artri-ajo-king-may-be-harmful-due-hidden-drug-ingredients"
+  },
+  {
+   "date": "2026-02-26",
+   "title": "ULTRA ADVANC3 and ULTRA ADVANC3 GOLD may be harmful due to hidden drug ingredients",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/ultra-advanc3-and-ultra-advanc3-gold-may-be-harmful-due-hidden-drug-ingredients"
+  },
+  {
+   "date": "2026-02-13",
+   "title": "LOVION Chocolate with Ginseng for Men may be harmful due to hidden drug ingredients",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/lovion-chocolate-ginseng-men-may-be-harmful-due-hidden-drug-ingredients"
+  },
+  {
+   "date": "2026-02-13",
+   "title": "Fantasy Aphrodisiac Chocolate may be harmful due to hidden drug ingredient",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/fantasy-aphrodisiac-chocolate-may-be-harmful-due-hidden-drug-ingredient"
+  },
+  {
+   "date": "2026-02-13",
+   "title": "DTF Sexual Chocolate may be harmful due to hidden drug ingredients",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/dtf-sexual-chocolate-may-be-harmful-due-hidden-drug-ingredients"
+  },
+  {
+   "date": "2026-02-13",
+   "title": "Boner Bears Chocolate may be harmful due to hidden drug ingredient",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/boner-bears-chocolate-may-be-harmful-due-hidden-drug-ingredient"
+  },
+  {
+   "date": "2026-02-11",
+   "title": "Rhino Choco VIP Chocolate for Men may be harmful due to hidden drug ingredient",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/rhino-choco-vip-chocolate-men-may-be-harmful-due-hidden-drug-ingredient"
+  },
+  {
+   "date": "2026-02-11",
+   "title": "ilum Male Sexual Enhancement Chocolate may be harmful due to hidden drug ingredient",
+   "text": "",
+   "url": "https://www.fda.gov/drugs/medication-health-fraud-notifications/ilum-male-sexual-enhancement-chocolate-may-be-harmful-due-hidden-drug-ingredient"
+  }
+ ],
+ "news": [
+  {
+   "date": "2026-11-16",
+   "title": "FDA Issues Proposed Rule on NAC Products as Dietary Supplements",
+   "text": "Today, the U.S. Food and Drug Administration issued a proposed rule that, if finalized, would reverse the exclusion of N-acetyl-L-cysteine (NAC) from the definition of “dietary supplement.” The proposed rule would allow NAC-containing products to be lawfully marketed as dietary supplements, provided that such products are not otherwise in violation of the Federal Food, Drug, and Cosmetic Act (FD&C Act).",
+   "url": "https://www.fda.gov/food/hfp-constituent-updates/fda-issues-proposed-rule-nac-products-dietary-supplements"
+  },
+  {
+   "date": "2026-10-19",
+   "title": "FDA Issues Guidance on Identity and Safety Information for New Dietary Ingredient Notifications",
+   "text": "Today, the U.S. Food and Drug Administration announced the availability of a final guidance for industry titled “New Dietary Ingredient (NDI) Notifications and Related Issues; Identity and Safety Information About the NDI.” This guidance is intended to help manufacturers and distributors of NDIs regarding the identity and safety information that should be included in a new dietary ingredient notification (NDIN). The guidance provides recommendations that may help industry comply with the requirements of the NDIN process, which is the agency’s only opportunity to evaluate the safety of NDIs in dietary supplements before they become available to consumers.",
+   "url": "https://www.fda.gov/food/hfp-constituent-updates/fda-issues-guidance-identity-and-safety-information-new-dietary-ingredient-notifications"
+  },
+  {
+   "date": "2026-03-03",
+   "title": "FDA Announces Public Meeting on Dietary Supplement Innovation and the Scope of Dietary Ingredients",
+   "text": "The U.S. Food and Drug Administration (FDA) has posted the agenda and memo to the docket for the public meeting on Dietary Supplement Innovation and the Scope of Dietary Ingredients. Please visit the Public Meeting Webpageto view these materials and for more information on the meeting.",
+   "url": "https://www.fda.gov/food/hfp-constituent-updates/fda-announces-public-meeting-dietary-supplement-innovation-and-scope-dietary-ingredients"
+  },
+  {
+   "date": "2025-06-11",
+   "title": "FDA Releases Educational Materials on the New Dietary Ingredient Notification Process for Dietary Supplements",
+   "text": "Today, the U.S. Food and Drug Administration (FDA) has released two educational videos and a supplemental fact sheet to broaden the dietary supplement industry’s awareness and understanding of the agency’s New Dietary Ingredient Notification (NDIN) review process. These educational materials are intended to help manufacturers and distributors of dietary supplements correctly prepare and submit complete NDINs to the FDA.",
+   "url": "https://www.fda.gov/food/hfp-constituent-updates/fda-releases-educational-materials-new-dietary-ingredient-notification-process-dietary-supplements"
+  }
+ ],
+ "matches": []
+}

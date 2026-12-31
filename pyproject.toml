@@ -29,6 +29,7 @@ dependencies = [
 [project.optional-dependencies]
 ingest = ["pdfplumber>=0.11"]
 mcp = ["mcp>=1.10,<2"]
+updates = ["firecrawl>=4.63,<5"]
 # The SafeOTC web platform. deploy/requirements.txt is the short list for servers.
 platform = [
     "cryptography==51.0.1",

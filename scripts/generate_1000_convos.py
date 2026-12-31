@@ -121,6 +121,9 @@ class Maker:
             "Check identity, then ask the safety question if it is a product people take.",
         )
         if kind in (0, 1):
+            while self.shop.items[next(iter(m.orders[0].skus))].blocked:  # no longer sold
+                m = self.rng.choice(self.members)
+            login = (self.login(m), login[1])
             sku, count = next(iter(m.orders[0].skus.items()))
             item = self.shop.items[sku]
             lines = [(self.one("I'd like to reorder what I got last time.", "Same order as last time, please.",

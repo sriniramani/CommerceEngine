@@ -57,7 +57,8 @@ _EMERGENCY = re.compile(
 )
 _MEDICAL = re.compile(
     r"\b(?:is it|is this|are they|are these) (?:safe|ok|okay)|"
-    r"can i take|should i take|how (?:much|many) (?:should|can|do) i take|dos(?:e|age)\b|"
+    r"can i take|should i take|how (?:much|many) (?:should|can|do) (?:i|we|he|she|they) "
+    r"(?:take|give|use)|dos(?:e|age)\b|"
     r"interact|side effects?|pregnan|breast ?feed|my (?:prescription|doctor)|"
     r"what do i have|diagnos",
     re.I,

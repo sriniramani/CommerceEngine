@@ -11,6 +11,7 @@ from pydantic import ValidationError
 
 from src.catalog.store import Catalog
 from src.services.studio import StudioError, StudioService
+from src.studio import supplement_guide
 from src.studio.schemas import CampaignBrief, CampaignStatus, Channel, StudioState
 
 logger = logging.getLogger(__name__)
@@ -68,6 +69,31 @@ def _report_md(state: StudioState) -> str:
     return "\n\n".join(lines[:3]) + "\n\n" + "\n".join(lines[3:])
 
 
+def _guide(purpose: str, about: str):
+    page = supplement_guide.make(purpose, about)
+    if page.refused:
+        return page.refused, ""
+    note = f"{len(page.skus)} products. {supplement_guide.STATUS}"
+    if page.problems:
+        note += "\n\n" + "\n".join(f"- {p}" for p in page.problems)
+    shown = html.escape(page.html, quote=True)
+    return note, (
+        f'<iframe title="Supplement guide" sandbox srcdoc="{shown}" '
+        'style="width:100%;height:700px;border:1px solid #1F1646;background:#fff"></iframe>'
+    )
+
+
+def build_supplement_guide() -> None:
+    with gr.Accordion("Supplement guide page", open=False):
+        gr.Markdown("One page for one need: NIH's words first, then checked products.")
+        with gr.Row():
+            need = gr.Dropdown(supplement_guide.purposes(), label="Need", value="sleep")
+            about = gr.Textbox(label="Medicines, conditions and allergies (optional)")
+        make = gr.Button("Make the page")
+        note, page = gr.Markdown(), gr.HTML()
+        make.click(_guide, [need, about], [note, page])
+
+
 def build_creative_studio_tab(tab, catalog: Catalog, config, engine, audit) -> None:
     """Build the tab inside an existing gr.Tab context."""
     service = StudioService(catalog, config, engine, audit)
@@ -98,6 +124,8 @@ def build_creative_studio_tab(tab, catalog: Catalog, config, engine, audit) -> N
             gr.Markdown("### 2. Result")
             campaign = gr.Dropdown([], label="Campaign", interactive=True)
             report = gr.Markdown("_Create a campaign, or choose an earlier one._")
+
+    build_supplement_guide()
 
     gr.Markdown("### 3. Preview")
     channel = gr.Radio(CHANNEL_LABELS, label="Piece", value=Channel.CATALOG.value)

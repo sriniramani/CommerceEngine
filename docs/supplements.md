@@ -1,9 +1,12 @@
 # Supplements: inventory, finder and data store
 
-Three parts share the same facts:
+Six parts share the same facts:
 
 - **Inventory**: 1,000 supplements sold in the US, in `data/supplements/supplements.json`.
 - **Finder**: matches a need to ingredients and products, with the source of every claim.
+- **Evidence graph**: joins needs, ingredients, medicines, studies and products, and shows the path.
+- **Basket check**: looks at several products together.
+- **FDA updates**: recalls, hidden-drug warnings and news, read with Firecrawl.
 - **Data store**: an MCP server that lets other agents look up 121,959 supplement labels.
 
 These items are separate from the HealthSpring catalog, and its allowance does not pay for them.
@@ -16,12 +19,13 @@ This is general information, not medical advice.
 | Name, price, stock, picture, store page | The public product feeds of 15 US stores, read on 2026-12-30 |
 | Ingredients, directions, warnings | NIH Dietary Supplement Label Database, matched by exact barcode |
 | Uses and risks | 167 quotes from NIH pages (NCCIH and MedlinePlus), each checked word for word |
+| Star rating, number of reviews, California warnings, and label facts NIH left out | Each product's own store page, read on 2026-12-30 |
 | Adult daily limits | Health Canada's copy of the National Academies table |
 
 **What the list is not:**
 
 - It is not a sales ranking, because no free ranking of US supplement sales was found. Store best
-  sellers come first (401 items), then items chosen to cover more needs.
+  sellers come first (399 items), then items chosen to cover more needs.
 - Amazon item numbers (ASINs) are empty. Amazon does not allow scraping, so none were copied. With
   your own Amazon seller login, `get_amazon_listing` can look them up by barcode. You can also add
   them from a file with `--amazon`.
@@ -36,8 +40,8 @@ SafeOTC.
 2. The question is matched to one of 24 purposes, by words and by meaning.
 3. Fixed rules hold back ingredients that conflict with a medicine, condition or allergy, and say
    why with a quote.
-4. Products over an adult daily limit are never offered. That removes 95 items. For the rest, only
-   products whose ingredients the guide covers can be offered: 361 in all.
+4. Products over an adult daily limit are never offered. That removes 105 items. For the rest, only
+   products whose ingredients the guide covers can be offered: 345 in all.
 5. A model may word the answer from the quotes. If its answer strays from them, the quotes are shown
    instead.
 
@@ -51,6 +55,125 @@ within 2.0 seconds, and 95% within 4.1.
 
 The 98 stored vectors are searched with NumPy. A vector database would add a service to run and no
 speed at this size.
+
+## Evidence graph (Graph RAG)
+
+Plain retrieval finds one passage at a time. It can't join a need, an ingredient and the medicine a
+person takes. The graph can. It is under **Ask the evidence graph** on the Supplement Finder tab, on
+the **Supplements** button in the SafeOTC shop, and at `POST /api/supplements/graph`.
+
+| In the graph | Count | Source |
+|---|---|---|
+| Products | 1,000 | The inventory |
+| Ingredients | 131 | Label records |
+| Needs and study topics | 39 | NIH pages and our own list |
+| Medicines and conditions | 36 | NIH cautions and iDISK |
+| Side effects | 25 | iDISK |
+| Studies, 2015 to 2027 | 2,316 | PubMed: the reference and one sentence of the conclusion |
+| Links | 10,605 | Each one names its source |
+
+How a question is answered:
+
+1. **Gate.** Emergencies, pregnancy, children, treating a disease, and attempts to change the rules
+   stop here.
+2. **Link.** Find the ingredients, needs, medicines, side effects and topics in the question.
+3. **Walk.** Follow links from those points. A question about a medicine walks backwards, from the
+   medicine to the ingredients.
+4. **Hold.** Drop what NIH warns about for this person, and what iDISK lists as interacting.
+5. **Retrieve.** Search the studies by words (BM25) and by meaning, and join the two rankings. A
+   study counts only if its own title names the ingredient.
+6. **Answer.** Quote, cite and draw the path. With nothing to quote, say so.
+
+Choices worth knowing:
+
+- Only an NIH use leads to a product. iDISK's "is effective for" links carry no rating and connect
+  148 ingredients to cancer, so they are kept as "listed for" and never lead to a product.
+- A research question gets studies and no products, so a study never works as a claim for an item on
+  sale. A direction such as "most point to a benefit" needs at least three studies.
+- iDISK added 93 interactions that the NIH cautions did not flag.
+- No model writes the answer. The only model call turns the question into a vector.
+
+`python -m evals.supplements.graph` asks 35 questions, and all pass. They were written with the
+feature, so they guard against mistakes coming back and do not measure new questions. Fixed rules
+label what each study found. On 160 fresh studies, the labels agreed with a second language model
+79% of the time, and said the opposite about 3% of the time. No person has checked them.
+
+To rebuild: `python -m src.supplements.graph_build links --idisk FOLDER`, then `studies --work
+FOLDER`, then `vectors`.
+
+**Credit.** The rank fusion and the refusal ideas follow
+[supplements-rag](https://github.com/LOsioChico/supplements-rag) (MIT). Interactions and side effects
+come from [iDISK 2.0](https://github.com/houyurain/iDISK2.0) (Apache-2.0; JMIR 2025;27:e67677), which
+draws on Memorial Sloan Kettering's herb database. That database's text is not copied here.
+
+## Basket check and other stores' prices
+
+**Check products together** adds up each nutrient over several products, and looks for repeated
+ingredients and clashes with a medicine. The voice agent and the simulated day use the same check.
+
+**Find the same thing for less** compares items with the same ingredient and a similar amount. For
+some items it also shows what other stores charged.
+
+- `data/supplements/market.json` holds 20 prices for 13 items, found by web search on 2026-12-30.
+  One was read on the store's page. The rest come from search result summaries, so they may be out
+  of date, and the table says which is which.
+- Prices that disagreed between two pages of the same store were left out.
+- These prices never become ours. The publisher's review fails a draft that uses one.
+- The file also has 10 "other ingredients" statements found on the web for items whose label record
+  has none. They are marked unconfirmed and are not added to the label facts.
+
+## Filling gaps without Amazon
+
+```bash
+pip install -e ".[updates]"
+python -m src.supplements.details --work FOLDER [--pages export.jsonl]
+```
+
+| Fact | Filled | Still empty, and why |
+|---|---|---|
+| Form | 26 of 26 | None |
+| Label warning | 3 of 33 | 27 Doctor's Best items: neither NIH nor the store prints one. 3 MegaFood items: not confirmed |
+| Other ingredients | 0 of 14 | 11 list none on NIH's record or the store page. 3 not confirmed |
+| Directions | 1 of 1, read from the label photo | None |
+| Rating and number of reviews | 809 of 1,000 | The other stores show none for the item, or do not allow automated reading |
+| California warning | 72 found | The rest show none on the store page. That does not prove none is needed |
+| Amazon number (ASIN) | 0 of 1,000 | Only Amazon gives it. No store page lists one |
+
+- NIH's record is never replaced. `filled` names the source of each added fact, and `not_stated`
+  lists what neither source prints.
+- A page fills a gap only if it shows the product's barcode, or its address names the same form.
+- Ratings are from the maker's or seller's own site and cover all sizes of a product. They are not
+  used to choose or rank products.
+- Some California warnings name the flavors or sizes they cover, so read the whole sentence.
+- This check found three stores' pages with a wrong barcode. Those items (SUP-0055, SUP-0351 and
+  SUP-0746) were replaced by SUP-1001 to SUP-1003, and the build now looks for this. Eleven pack
+  sizes were corrected, seven of them two-packs priced as one.
+
+Of the pages, 283 were read with Firecrawl, where a script draws the page. The rest were read
+directly.
+
+## Latest FDA updates
+
+```bash
+pip install -e ".[updates]"
+python -m src.supplements.updates --work FOLDER
+```
+
+On 2026-12-30 this read 58 supplement recalls (all that FDA's own search listed), 61 products in
+which FDA found hidden drugs in the past year, and 4 news items. The result is in
+`data/supplements/updates.json`, in FDA's words, with a link for each.
+
+- A product that a recall may cover, by barcode or by brand and name, is not offered or sold. None
+  of the 1,000 products matched.
+- If someone asks about a product FDA has warned about, the finder gives FDA's link and offers
+  nothing.
+- The run stops if FDA's list is longer than what was read, so a partial list is never saved as a
+  full one.
+- Firecrawl works without a key, but its free limit ran out during the first run. Set
+  `FIRECRAWL_API_KEY` in your environment for more. Until then, simple pages are read directly from
+  FDA. Only fda.gov is read.
+- It does not run by itself. Run it at least weekly before real use, then have a person look at any
+  match.
 
 ## MCP data store
 
@@ -67,6 +190,10 @@ python -m src.supplements.mcp_server --stdio          # or without --stdio, over
 | `get_supplement` | One label by barcode, with price and picture if it is in the inventory |
 | `get_ingredient_guide` | NIH quotes on uses and risks |
 | `match_supplements_to_need` | The finder |
+| `ask_supplement_graph` | The evidence graph: an answer, its path, studies and held-back items |
+| `check_together` | The basket check |
+| `find_cheaper_match` | Items with the same ingredient for less |
+| `get_fda_updates` | The newest FDA recalls, warnings and news |
 | `get_amazon_listing` | Amazon's item number and rank, through its official seller service |
 
 All tools are read-only. The label file is too large for Git, so each computer builds its own.
@@ -80,6 +207,10 @@ is not proof that a product is legal. The newest label is from 2025-09-25.
 
 ## Known gaps
 
-- Daily limits are checked for each serving, not for several products taken together.
-- The guide covers 53 ingredients. Others are in the inventory but are not recommended.
+- The basket check adds one serving of each product. It can't count food or products not named.
+- Study labels come from fixed rules and are sometimes wrong. Read the linked study.
+- NIH's record gives no number for 40 nutrients on 25 products. They show as "amount not listed", and
+  the daily limit check cannot see them.
+- The guide covers 53 ingredients with an NIH use. The graph knows 78 more for interactions and
+  studies, but does not recommend them.
 - No pharmacist has reviewed the guide. One should before real use.
