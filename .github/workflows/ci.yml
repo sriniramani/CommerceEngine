@@ -123,6 +123,39 @@ jobs:
       - name: Build the page
         run: npm run build
 
+  product-pages:
+    name: Product pages (types, tests, dry run)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: product-listing-enhancer
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: product-listing-enhancer/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Check types
+        run: npm run typecheck
+
+      - name: Run the tests
+        run: npm test
+
+      - name: Build the app
+        run: npm run build
+
+      - name: Make the sample page
+        run: npm run enhance -- --file=examples/sample-sku.json --dry-run
+
   security-audit:
     name: Dependency security audit
     runs-on: ubuntu-latest

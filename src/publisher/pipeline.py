@@ -24,6 +24,7 @@ from pydantic import BaseModel, Field, TypeAdapter, ValidationError
 
 from src import tracing
 from src.catalog.store import get_catalog
+from src.listings import page_copy
 from src.publisher import amazon, audit, content, demo, supplements, zones
 from src.publisher.brand import BrandProfile, load
 from src.publisher.items import Item, MarketIntel, SellerInfo, UnknownItemError, config, load_items
@@ -165,6 +166,8 @@ def run(
         status = "FAILED" if problems else "HELD"
         step.output = {"status": status, "problems": problems}
     log("agent:compliance-audit", "kit_reviewed", status, problems=problems)
+    if pages := {i.number: page for i in items if (page := page_copy(i.number))}:
+        files["product_pages.json"] = json.dumps(pages, indent=2, ensure_ascii=False) + "\n"
     rows = json.loads(files["channels/amazon.json"])["items"]
     ready = {r["item"]: r["draft"]["listing"] for r in rows if r["ready"] and not problems}
     return Kit(

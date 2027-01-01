@@ -56,6 +56,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `.github/workflows/ci.yml` running ruff (lint and format check) and pytest (unit and security suites) on every push and pull request.
 - `.github/ISSUE_TEMPLATE/bug_report.md`, `.github/ISSUE_TEMPLATE/feature_request.md`, and `.github/PULL_REQUEST_TEMPLATE.md`.
 - `Dockerfile` mirroring the HuggingFace Space configuration for local container builds.
+- Product pages (`product-listing-enhancer/`, `src/listings.py`): the first step after the catalog. One SKU becomes a page with pictures, sources, search data and an order calculator that never passes the label or the adult daily limit. It can use Tavily and Gemini, or run without keys. A person approves each page, and the publisher then uses it.
 - Video ads (`ai-video-ads/`): a 30-second TV ad and phone ad from one product record, a claims check, VAST 4.2 tags, Meta campaign drafts, budget rules, a page for one SKU and a demo video. Ad accounts and results are simulated.
 
 ### Fixed

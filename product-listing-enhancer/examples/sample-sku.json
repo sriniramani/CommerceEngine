@@ -1,0 +1,39 @@
+{
+  "sku": "DEMO-CRE-150",
+  "title": "Creatine Monohydrate Powder 150 g",
+  "brand": "Examplia",
+  "category": "Sports nutrition",
+  "kind": "supplement",
+  "simulated": true,
+  "size": "150 Grams",
+  "priceCents": 1899,
+  "priceSource": "an invented price list",
+  "inStock": true,
+  "image": "",
+  "servingSize": "1 Gram [1 scoop]",
+  "servingsPerContainer": 150,
+  "servingRules": { "min": 3, "max": 5, "dailyLimit": 5 },
+  "weightRule": {
+    "mgPerKg": 100,
+    "mgPerServing": 1000,
+    "ingredient": "Creatine",
+    "goals": ["recovery", "performance"],
+    "quote": "creatine supplementation is relatively well tolerated, especially at recommended dosages (i.e. 3-5 g/day or 0.1 g/kg of body mass/day)",
+    "label": "Journal of the International Society of Sports Nutrition, 2021",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33557850/"
+  },
+  "ingredients": [{ "name": "Creatine Monohydrate", "amount": 1, "unit": "g" }],
+  "directions": "Mix 3 to 5 scoops a day with water. Do not take more than 5 scoops in one day.",
+  "warnings": ["Ask your doctor before use if you are pregnant, nursing, take medicine or have a medical condition. Not for anyone under 18. Keep out of reach of children."],
+  "evidence": [
+    {
+      "ingredient": "Creatine",
+      "strength": "some",
+      "quote": "Studies have consistently shown that creatine supplementation increases intramuscular creatine concentrations which may help explain the observed improvements in high intensity exercise performance",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28615996/",
+      "topic": "Exercise"
+    }
+  ],
+  "askFirst": ["has a kidney problem"],
+  "sources": [{ "id": "label", "label": "Invented label for this sample", "url": "" }]
+}

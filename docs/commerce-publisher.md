@@ -8,6 +8,8 @@ python -m src.publisher.pipeline --items 1344,1004,2033,1095 --output output
 
 To compare pages with competitors, or to draft content with a language model, product feeds for ChatGPT and Google, or ad campaigns, use the [growth suite](../brand-ai-growth-suite/README.md).
 
+To make a full product page first, use [product pages](../product-listing-enhancer/README.md). When a person has approved a page, the supplement drafts here use its benefits and questions. For booklet items, the approved text is added as `product_pages.json`. Prices on the page are never carried over.
+
 ## Steps
 
 | | Step | File |

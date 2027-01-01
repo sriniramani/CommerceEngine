@@ -13,6 +13,7 @@ import re
 from typing import Any
 
 from src import tracing
+from src.listings import page_copy
 from src.products import Listing, get_products
 from src.publisher.items import SellerInfo, UnknownItemError, config, dollars
 from src.supplements import claims
@@ -68,6 +69,9 @@ def _facts(p: Listing) -> dict[str, Any]:
         "directions": p.directions,
         "warnings": _warnings(p),
         "maker_claims": [{"claim": c, "statement": DISCLAIMER} for c in p.claims],
+        "page_benefits": [
+            {**b, "statement": DISCLAIMER} for b in (page_copy(p.sku) or {}).get("benefits", [])
+        ],
         "label_record": p.label_url,
         "price_seen": {
             "amount": dollars(p.price_cents), "currency": "USD", "store": record.store,
@@ -83,6 +87,7 @@ def _facts(p: Listing) -> dict[str, Any]:
 
 def _draft(p: Listing, seller: SellerInfo, channel: str) -> dict[str, Any]:
     described = f"{p.name}. {p.size}. Contains {', '.join(p.contains)}."
+    page = page_copy(p.sku)  # the product page a person approved, if there is one
     if channel == "answer_engines":
         return {
             "summary": described,
@@ -91,13 +96,15 @@ def _draft(p: Listing, seller: SellerInfo, channel: str) -> dict[str, Any]:
                 {"question": "How do I use it?", "answer": p.directions or "Read the package."},
                 {"question": "Is it covered by my OTC allowance?",
                  "answer": "No. It is not in the HealthSpring OTC catalog."},
+                *(page["questions"] if page else []),
             ],
             "warnings": _warnings(p),
             "notice": NOTICE,
         }  # fmt: skip
+    more = [f"{b['claim']} (source: {b['source']})" for b in page["benefits"]] if page else []
     return {
         "title": p.name,
-        "description": " ".join([described, *_warnings(p), DISCLAIMER]),
+        "description": " ".join([described, *more, *_warnings(p), DISCLAIMER]),
         "brand": p.brand,
         "gtin": p.barcode,
         "price": f"{dollars(seller.price_cents)} USD" if seller.price_cents else None,
@@ -115,7 +122,7 @@ def review(files: dict[str, str], items: list[Listing]) -> list[str]:
         f = facts.get(p.sku, {})
         if f.get("supplement_facts") != list(p.contains) or f.get("gtin") != p.barcode:
             out.append(f"{p.sku}: ingredients or barcode differ from the label.")
-        for row in f.get("maker_claims", []):
+        for row in f.get("maker_claims", []) + f.get("page_benefits", []):
             if row["statement"] != DISCLAIMER:
                 out.append(f"{p.sku}: a claim stands without the FDA statement.")
             if bad := claims.problems(row["claim"]):

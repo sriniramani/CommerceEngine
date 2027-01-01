@@ -45,6 +45,7 @@ The demonstration catalog is the HealthSpring 2026 over-the-counter (OTC) bookle
 |---|---|---|
 | **SafeOTC** | A web shop that asks six health questions, runs 11 independent checks on every order, and sends risky orders to a clinician before checkout | [Architecture](docs/safeotc-architecture.md) |
 | **Creative studio** | Makes a catalog for a chosen audience, with ingredients, alternatives and California warnings | [HealthSpring tools](docs/healthspring.md) |
+| **Product pages** | The first step after the catalog: turns one SKU into a checked page with pictures, sources and a calculator for how much to take and order. A person approves it before any channel uses it | [Product pages](product-listing-enhancer/README.md) |
 | **Commerce publisher** | Drafts product pages, marketplace listings, ad plans, creator briefs and feeds for AI shopping agents | [Publisher](docs/commerce-publisher.md) |
 | **Growth suite** | Compares the ten best sellers with the page that leads each search and in AI answers, then drafts content, feeds and ads for a person to approve | [Growth suite](brand-ai-growth-suite/README.md) |
 | **Video ads** | Turns one product record into a 30-second TV ad and phone ad with sources on screen, then drafts Meta and connected TV campaigns and applies budget rules. Ad accounts and results are simulated | [Video ads](ai-video-ads/README.md) |
@@ -72,6 +73,7 @@ flowchart LR
   K[Callers] --> V[Voice agent<br/>src/voice]
   API --> C[Orchestrator and<br/>11 safety checks<br/>agents/skills]
   API --> P[Commerce publisher<br/>src/publisher]
+  F --> PP[Product pages<br/>product-listing-enhancer/] --> PA[Person approves] --> P
   API --> ST[Creative studio<br/>src/studio]
   API --> G[Supplement finder,<br/>evidence graph, basket check<br/>src/supplements]
   APP --> ST
@@ -108,6 +110,13 @@ SAFEOTC_ENV=dev SAFEOTC_ADMIN_KEY=choose-a-key python -m safeotc.api   # http://
 ```
 
 On Windows PowerShell, set `$env:SAFEOTC_ENV="dev"` and `$env:SAFEOTC_ADMIN_KEY="choose-a-key"` first, then run `python -m safeotc.api`. The staff tools ask for the admin key you chose.
+
+**Product pages**, one for each SKU. Needs Node 22.18 or later. Without keys it makes a dry run, which costs nothing:
+
+```bash
+cd product-listing-enhancer && npm install
+npm start               # opens on http://127.0.0.1:3100, use the address it prints
+```
 
 **Commerce publisher**, with simulated market facts:
 
@@ -148,7 +157,7 @@ The full list is in [SafeOTC architecture](docs/safeotc-architecture.md#settings
 ## Tests
 
 ```bash
-pytest tests/ -v         # 745 unit, integration and security tests
+pytest tests/ -v         # 764 unit, integration and security tests
 python -m evals run      # 26 agent cases, 3 simulated days, 35 graph questions; a failure stops a release
 ruff check .
 ```
@@ -175,9 +184,11 @@ CommerceEngine/
 │   ├── supplements/ finder, evidence graph, FDA updates and MCP data store
 │   ├── voice/      voice customer service agent
 │   ├── simulation/ the simulated day and its referee
+│   ├── listings.py hands the catalog to the product pages, and approved pages to the publisher
 │   ├── products.py, basket.py   one product list and one basket check for every part
 │   └── ...         call analysis, shared security code and the app.py screens
 ├── brand-ai-growth-suite/   search and AI visibility, product feeds and ad drafts, with a review dashboard
+├── product-listing-enhancer/   a product page for each SKU, with an order calculator and approval (TypeScript)
 ├── ai-video-ads/   video ads for a TV and a phone, claims check, campaigns and budget rules (TypeScript)
 ├── evals/          agent evaluation: checks, judges, test cases
 ├── prompts/        prompts for the voice agent and its test calls
@@ -196,6 +207,7 @@ CommerceEngine/
 | [SafeOTC architecture](docs/safeotc-architecture.md) | Parts, agents and their limits, decisions people make |
 | [HealthSpring tools](docs/healthspring.md) | Sales assistant, creative studio, supplement guide page, loading another catalog |
 | [Call analysis architecture](docs/architecture.md) | How a recorded call becomes a score and a report |
+| [Product pages](product-listing-enhancer/README.md) | Research, writing, claims check, pictures, order calculator, approval |
 | [Commerce publisher](docs/commerce-publisher.md) | Steps, output, mock barcodes, sending to Amazon |
 | [Growth suite](brand-ai-growth-suite/README.md) | Audit against the leading page, content for six channels, feeds, OpenAI, Meta and Google ads, approval |
 | [Video ads](ai-video-ads/README.md) | Script, claims check, rendering, VAST tag, Meta campaigns, budget rules, what is simulated |
