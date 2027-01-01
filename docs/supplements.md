@@ -40,8 +40,11 @@ SafeOTC.
 2. The question is matched to one of 24 purposes, by words and by meaning.
 3. Fixed rules hold back ingredients that conflict with a medicine, condition or allergy, and say
    why with a quote.
-4. Products over an adult daily limit are never offered. That removes 105 items. For the rest, only
-   products whose ingredients the guide covers can be offered: 345 in all.
+4. Products over an adult daily limit are never offered. That removes 93 items. The
+   amount checked is the nutrient's own, such as 60 mg of magnesium, not the 400 mg of magnesium
+   glycinate that holds it. If the label gives no daily value for the nutrient itself, the larger
+   number is used. For the rest, only products whose ingredients the guide covers can be offered:
+   356 in all.
 5. A model may word the answer from the quotes. If its answer strays from them, the quotes are shown
    instead.
 

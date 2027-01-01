@@ -44,7 +44,7 @@ it("takes a product from the catalog to the publisher, in order", async () => {
 }, 30_000);
 it("refuses a live run without keys, and a blocked product", async () => {
   expect((await post("/api/products/SUP-0127/page", { dryRun: false })).body).toContain("TAVILY_API_KEY");
-  expect((await post("/api/products/SUP-0064/page", { dryRun: true })).body).toContain("adult daily limit");
+  expect((await post("/api/products/SUP-0644/page", { dryRun: true })).body).toContain("adult daily limit");
 });
 it("works out an amount, and checks what it is given", async () => {
   expect((await post("/api/products/SUP-0127/dosage", { age: 40, weight: 180, weightUnit: "lbs" })).json()).toMatchObject({ status: "ok", recommendedDailyServings: 1 });

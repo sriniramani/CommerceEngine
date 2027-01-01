@@ -61,6 +61,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The adult daily limit check now reads the magnesium or zinc itself, not the weight of the compound that holds it. This frees 12 products that were wrongly blocked. Without a daily value on the nutrient's own line, the larger number still counts.
+- The voice agent no longer takes "I'm calling from the car" plus a symptom the caller wants help with as a side effect. The 1,000 practice calls were written again, as the shop now offers more products.
 - Someone who takes a blood thinner now needs a clinician's agreement for products with melatonin, as NIH advises. Before, the shop could suggest a melatonin tablet first (`src/safety/guard.py`).
 - The Docker image for the staff app now includes `data/voice`. Without it, the Simulated Day tab failed.
 - The supplement finder tab loads on Python 3.11 again.

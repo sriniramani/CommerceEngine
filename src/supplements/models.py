@@ -132,12 +132,19 @@ class Guide(BaseModel):
         return ""
 
     def amounts(self, product: Supplement) -> dict[str, float | None]:
-        """What one serving holds of each nutrient that has a limit, in mg. None: not readable."""
+        """What one serving holds of each nutrient that has a limit, in mg. None: not readable.
+
+        A label may also give the weight of the whole compound: 400 mg of magnesium glycinate
+        holds 60 mg of magnesium. The nutrient's own line counts, if it has a daily value."""
         found: dict[str, float | None] = {}
+        own: dict[str, float | None] = {}
         for i in product.ingredients:
             if name := self.limited(i.name):
-                found[name] = _more(found.get(name), in_mg(name, i.amount, i.unit))
-        return found
+                mg = in_mg(name, i.amount, i.unit)
+                found[name] = _more(found.get(name), mg)
+                if mg and i.daily_value and i.name.strip().lower() == name.lower():
+                    own[name] = _more(own.get(name), mg)
+        return found | own
 
     def over_limit(self, product: Supplement) -> list[str]:
         """Nutrients above the adult daily limit in one serving."""

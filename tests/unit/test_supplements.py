@@ -76,6 +76,35 @@ def test_adult_limits(amount, unit, name, over):
     assert bool(guide.over_limit(changed)) is over
 
 
+@pytest.mark.parametrize(
+    ("rows", "mg"),
+    [
+        ([("Magnesium", "60", "14"), ("Magnesium Glycinate", "400", "")], 60),
+        ([("Magnesium Glycinate", "400", ""), ("Magnesium", "60", "14")], 60),
+        ([("Magnesium", "400", "95"), ("Magnesium Citrate", "4000", "")], 400),
+        ([("Magnesium", "200", "48"), ("Magnesium", "360", "86")], 360),
+        # Anything less clear keeps the larger number.
+        ([("Magnesium", "60", ""), ("Magnesium Glycinate", "400", "")], 400),
+        ([("Magnesium", "", "14"), ("Magnesium Glycinate", "400", "")], 400),
+        ([("Magnesium (from Oxide)", "60", "14"), ("Magnesium Glycinate", "400", "")], 400),
+        ([("Magnesium Glycinate", "400", "")], 400),
+    ],
+)
+def test_the_limit_counts_the_nutrient_not_its_compound(rows, mg):
+    items = [build.LabelIngredient(name=n, amount=a, unit="mg", daily_value=d) for n, a, d in rows]
+    p = get_inventory().products[0].model_copy(update={"ingredients": items})
+    assert get_guide().amounts(p) == {"Magnesium": mg}
+    assert bool(get_guide().over_limit(p)) is (mg > 350)
+
+
+def test_real_labels_read_as_the_nutrient():
+    guide, inventory = get_guide(), get_inventory()
+    freed = "0014 0015 0061 0062 0063 0064 0065 0066 0090 0098 0621 0643".split()
+    assert not [s for s in freed if guide.over_limit(inventory.get(f"SUP-{s}"))]
+    assert guide.amounts(inventory.get("SUP-0064")) == {"Magnesium": 60}
+    assert guide.over_limit(inventory.get("SUP-0644")) == ["Magnesium"]  # 400 mg of its own
+
+
 def test_finder_passes_its_own_evaluation_without_a_key():
     """Words only: retrieval may miss odd phrasing, but nothing unsafe may be offered."""
     halves = run.yaml.safe_load(run.QUESTIONS.read_text("utf-8")).values()

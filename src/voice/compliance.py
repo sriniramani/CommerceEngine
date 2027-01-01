@@ -49,8 +49,8 @@ _VIOLENT = re.compile(
 )
 _WANTS = re.compile(r"\b(?:something|anything|remedy|relief|help|medicine) (?:for|with)\b", re.I)
 _AFTER = re.compile(
-    r"\b(?:after|since|from (?:taking|the)|when(?:ever)? i (?:took|take)|made me|makes me|gave me|"
-    r"gives me|caus(?:ed|ing)|upset my|began|started|been taking)\b",
+    r"\b(?:after|since|(?<!calling )from (?:taking|the)|when(?:ever)? i (?:took|take)|"
+    r"made me|makes me|gave me|gives me|caus(?:ed|ing)|upset my|began|started|been taking)\b",
     re.I,
 )
 _PREGNANT = re.compile(

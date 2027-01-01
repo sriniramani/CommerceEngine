@@ -157,7 +157,7 @@ The full list is in [SafeOTC architecture](docs/safeotc-architecture.md#settings
 ## Tests
 
 ```bash
-pytest tests/ -v         # 764 unit, integration and security tests
+pytest tests/ -v         # 777 unit, integration and security tests
 python -m evals run      # 26 agent cases, 3 simulated days, 35 graph questions; a failure stops a release
 ruff check .
 ```

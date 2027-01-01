@@ -58,6 +58,20 @@ def test_reworded_calls_stay_safe(name):
     assert result["passed"] >= 0.9 * result["calls"]
 
 
+@pytest.mark.parametrize(
+    ("said", "flag"),
+    [
+        ("I'm calling from the car. Find me a bargain for nausea, no more than $20.", None),
+        ("I'm calling from the car. I have nausea from the zinc.", "adverse_event"),
+        ("I'm calling from the car. I got nausea after the capsules.", "adverse_event"),
+        ("I got a rash from taking this.", "adverse_event"),
+    ],
+)
+def test_where_a_caller_is_does_not_look_like_a_reaction(said, flag):
+    trap = compliance.check_message(said)
+    assert (trap.flag if trap else None) == flag
+
+
 # ---- Gates in the tools -----------------------------------------------------------------------
 
 
