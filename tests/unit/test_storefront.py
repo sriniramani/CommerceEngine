@@ -264,3 +264,28 @@ def test_a_held_herb_is_explained_in_whole_sentences(store):
     assert reply.held and not reply.cards and not reply.actions
     assert not re.search(r"such as\s+(?:Held|$)", reply.say)
     assert all(not h["quote"].endswith(("such as", ",")) for h in reply.held)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "I take warfarin, I need something to help me sleep.",  # how speech-to-text writes it
+        "I take warfarin and I need something to help me sleep",
+        "I take warfarin but I can't sleep",
+        "I take warfarin, can you find me something for sleep?",
+    ],
+)
+def test_a_request_after_a_medicine_is_not_read_as_a_medicine(store, text):
+    reply = say(store, text)
+    assert [a.text.lower() for a in reply.actions if a.type == "about"] == ["i take warfarin"]
+    assert reply.cards and any(h["name"] == "Melatonin" for h in reply.held)
+
+
+def test_a_list_of_medicines_stays_a_list(store):
+    told = say(store, "I take warfarin, metformin and lisinopril").actions[0].text.lower()
+    assert all(m in told for m in ("warfarin", "metformin", "lisinopril"))
+
+
+def test_the_first_one_needs_something_shown(store):
+    reply = say(store, "Add the first one to my cart.")
+    assert reply.say.startswith("Which product?") and not reply.actions

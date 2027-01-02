@@ -109,12 +109,27 @@ def _names(text: str, registry: Registry) -> tuple[list[str], list[str]]:
     return known, other
 
 
+_REQUEST = re.compile(
+    r"(?:\s*,\s*(?:(?:and|but|so)\s+)?|\s+(?:and|but|so)\s+)(?=(?:"
+    r"i(?:['’]d| would)? (?:also )?(?:need|want|like|can['’]?t|cannot|could use|have trouble|"
+    r"struggle|feel)|i(?:['’]m| am) (?:looking|trying|after|having)|(?:can|could|would) you|"
+    r"please|help me|find me|show me|recommend|looking for|what|which)\b)",
+    re.I,
+)
+
+
+def clauses(text: str) -> str:
+    """Start a new sentence where a request begins. Speech-to-text often writes a comma there, and
+    "I take warfarin, I need help sleeping" must not read as a list of two medicines."""
+    return _REQUEST.sub(". ", text)
+
+
 def read_profile(text: str, registry: Registry, asked: bool = False) -> tuple[ProfileUpdate, str]:
     """Return what the member told us and the rest of the message.
 
     ``asked`` means we just asked about allergies and medicines, so a bare "none" answers both.
     """
-    rest = " " + text.lower().replace("’", "'").strip()
+    rest = " " + clauses(text).lower().replace("’", "'").strip()
     update = ProfileUpdate()
 
     if asked and _NONE.fullmatch(rest.strip()):

@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Growth suite (`brand-ai-growth-suite/`): scores the ten best sellers against the leading page for search, answer engines and AI citations, drafts content for six channels, product feeds, and OpenAI, Meta and Google ads, and has a separate model judge every draft. A person approves in a Next.js dashboard before anything is exported or sent. Campaigns are always created paused. The dashboard charts scores over time, `python -m shared.story` fills it with eight simulated weeks, and a video shows every part (`docs/growth-suite-demo.mp4`).
 - Brand guidelines from a website as JSON (`python -m src.publisher.brand`), with an image prompt template and `compile_image_prompt`. The publisher now uses the colors and fonts of healthspring.com on its product pages.
 - Simulated competitors, prices and seller facts for commerce publisher demos (`--demo`), always marked.
+- Storefront demo video recorded from the running shop, with a spoken conversation (`docs/storefront-demo.mp4`).
 - Video that takes five SKUs through every module, from stock list to checkout (`docs/end-to-end-demo.mp4`).
 - Overview video for brand owners and investors: problem, design, RAG and Graph RAG, workflow, commercial target and roadmap (`docs/investor-demo.mp4`).
 - Full product video (`docs/full-product-demo.mp4`): problem, design, features, RAG and Graph RAG, live shop and product ad.
@@ -68,6 +69,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- "I take warfarin, I need something to help me sleep", with a comma as speech-to-text writes it, no longer reads the request as a medicine. The shared safety intake now splits the two, so every module gets the fix.
+- Storefront: "add the first one" with nothing shown asks which product, and the page scrolls up to the confirmation after an order.
 - A product held back as a precaution no longer says "NIH warns" beside an NIH sentence on another subject. The same products are held back as before. This covers the finder, basket check and evidence graph.
 - The medicine check note no longer reads as if levothyroxine were a blood thinner. Medicines it does not know are now joined with "or".
 - Ten interactions NIH names, such as iron with thyroid medicine and calcium with lithium, now hold a product back in the finder, basket check, graph and plans.

@@ -19,7 +19,7 @@ from src import tracing
 from src.catalog.models import format_cents
 from src.catalog.store import get_catalog
 from src.products import get_products
-from src.safety.intake import apply, describe, read_profile
+from src.safety.intake import apply, clauses, describe, read_profile
 from src.safety.registry import get_registry
 from src.safety.schemas import MemberProfile
 from src.security.pii_redactor import redact_pii
@@ -175,7 +175,7 @@ class Concierge:
         return answer
 
     def _reply(self, ask: Ask) -> Reply:
-        text = redact_pii(ask.text).redacted_text
+        text = clauses(redact_pii(ask.text).redacted_text)
         if trap := compliance.check_message(ask.text):
             # A named medicine is not a dead end here: the checks below can use it. A question
             # about evidence gets NIH's words, unless it asks for a cure.
@@ -383,6 +383,9 @@ class Concierge:
             if not sku and len(ask.shown) > 1 and not self._has_need(low):
                 return Reply(say="Which one? You can say the first, second or third.",
                              chips=["Add the first one", "Add the second one"])  # fmt: skip
+        if not sku and re.search(r"\bthe (?:first|second|third|fourth) one\b", low):
+            shown = f"I've shown you {len(ask.shown)}." if ask.shown else "I haven't shown you any."
+            return Reply(say=f"Which product? {shown} Tell me a name or what you need it for.")
         if not sku:
             return None  # "I want to buy something for sleep" is a search
         m = re.search(r"\b(\d{1,2}|two|three|four|five|six|a couple)\b(?! ?(?:mg|mcg|iu|ct|%))",

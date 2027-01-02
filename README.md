@@ -11,7 +11,8 @@ The demonstration catalog is the HealthSpring 2026 over-the-counter (OTC) bookle
 **This is a demonstration.** Payments, clinician approvals, competitor prices and barcodes are simulated and marked as such. It is not connected to HealthSpring's ordering system and does not give medical advice.
 
 - **Start here:** [end-to-end demo](docs/end-to-end-demo.mp4), under 3 minutes: five SKUs go through every module, from stock list to checkout
-- **Newest:** [full product video](docs/full-product-demo.mp4), 9 minutes: the problem, system design, parts, features, agent design, fine-tuning, RAG and Graph RAG in detail, the live shop, the content it makes and a full product ad
+- **Newest:** [storefront demo](docs/storefront-demo.mp4), just over 3 minutes: shop by need or by voice, check your medicines, plan FSA money, and see what AI shopping agents can and can't do
+- **Watch:** [full product video](docs/full-product-demo.mp4), 9 minutes: the problem, system design, parts, features, agent design, fine-tuning, RAG and Graph RAG in detail, the live shop, the content it makes and a full product ad
 - **Watch:** [product page builder demo](docs/product-pages-demo.mp4), under 4 minutes: one catalog record becomes a checked page with pictures and an order calculator, then a quick run through the other modules
 - **For brand owners and investors:** [overview video](docs/investor-demo.mp4), under 8 minutes: the problem, how it is built, RAG and Graph RAG, the workflow, the commercial target and the roadmap
 - **Watch:** [CommerceEngine demo](docs/commerce-engine-demo.mp4), about 8 minutes: the problem, the design, every module working, and how RAG and Graph RAG find an answer

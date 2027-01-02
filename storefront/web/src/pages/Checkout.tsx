@@ -15,7 +15,7 @@ export default function Checkout() {
   const verdict = data?.review.verdict, q = data?.quote;
   const order = async () => {
     setBusy(true); setProblem("");
-    try { setDone(await api("/api/checkout", { items: cart, about_me: about, promo, seen: data!.seen, asked })); set({ cart: {}, promo: "" }); } catch (e) { setProblem((e as Error).message); } finally { setBusy(false); }
+    try { setDone(await api("/api/checkout", { items: cart, about_me: about, promo, seen: data!.seen, asked })); set({ cart: {}, promo: "" }); window.scrollTo({ top: 0 }); } catch (e) { setProblem((e as Error).message); } finally { setBusy(false); }
   };
   const Row = ({ t, v, strong }: { t: string; v?: string; strong?: boolean }) => <p className={`flex justify-between gap-4 ${strong ? "border-t border-line pt-3 text-xl font-semibold" : ""}`}><span>{t}</span><span>{v}</span></p>;
   return (
