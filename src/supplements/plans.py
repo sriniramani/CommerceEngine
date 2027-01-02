@@ -601,6 +601,9 @@ def _watched(rows: list[Watch]) -> list[str]:
     return out
 
 
+UNBRACKET = str.maketrans("[]", "  ")  # brackets in a title would break its link
+
+
 def as_markdown(plan: Plan) -> str:
     """The plan as Markdown, for the staff app and the examples."""
     if plan.status != "ok":
@@ -631,7 +634,7 @@ def as_markdown(plan: Plan) -> str:
         lines += [
             f"#### Supplements that could fill a gap, {plan.monthly_cost} a month",
             "\n".join(
-                f"- **{o.nutrient}**: [{re.sub(r'[\[\]]', ' ', o.title)}]({o.product_url}) "
+                f"- **{o.nutrient}**: [{o.title.translate(UNBRACKET)}]({o.product_url}) "
                 f"({o.sku}), {o.amount} a serving, {o.price}, ${o.monthly_cents / 100:.2f} a month."
                 + (f" California: {o.california_warning}" if o.california_warning else "")
                 for o in plan.options
