@@ -39,7 +39,14 @@ from src.sales.understanding import understand
 from src.security.injection_detector import detect_injection
 from src.security.pii_redactor import redact_pii
 from src.supplements import claims
-from src.supplements.graph import IDISK, ingredients_in, listed_interaction, settings, taking
+from src.supplements.graph import (
+    IDISK,
+    NihLink,
+    ingredients_in,
+    listed_interaction,
+    settings,
+    taking,
+)
 from src.supplements.models import (
     DATA_DIR,
     Guide,
@@ -390,12 +397,15 @@ def covered(product: Supplement, guide: Guide) -> bool:
 
 
 def listed(key: str, person: Person) -> str:
-    """Why iDISK's list of interactions holds this ingredient back for this person, or ""."""
+    """Why a listed interaction holds this ingredient back for this person, or ""."""
     hit = listed_interaction(key, person.medicines, person.said) if person.medicines else None
     if hit is None or not hit[1]:
         return ""
     kind = settings().medicines[hit[0].to].name
-    return f"Ask first: iDISK lists an interaction with {kind}."
+    says = (
+        "NIH warns about taking it" if isinstance(hit[0], NihLink) else "iDISK lists an interaction"
+    )
+    return f"Ask first: {says} with {kind}."
 
 
 def allergen(product: Supplement, person: Person) -> str | None:
@@ -575,8 +585,11 @@ def _find(question: str, about_me: str, use_model: bool, limit: int) -> Finding:
                 Held(name=entry.name, why=why, quote=warning(entry, hit[0], guide), url=entry.url)
             )
         elif why := listed(k, person):
-            quote = f"Medicines named there: {', '.join(_named(k, person))}."
-            held.append(Held(name=entry.name, why=why, quote=quote, url=IDISK))
+            hit = listed_interaction(k, person.medicines, person.said)
+            quote, url = f"Medicines named there: {', '.join(_named(k, person))}.", IDISK
+            if hit and isinstance(hit[0], NihLink):
+                quote, url = hit[0].quote, hit[0].url
+            held.append(Held(name=entry.name, why=why, quote=quote, url=url))
         elif "any_medicine" in entry.caution and not person.told:
             why = "Tell me about your medicines first. This one is known to interact."
             held.append(

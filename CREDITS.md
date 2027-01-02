@@ -39,6 +39,7 @@ The empty `__init__.py` files in these folders are inherited too. `README.md` re
 - [iDISK 2.0](https://github.com/houyurain/iDISK2.0) (Apache-2.0; JMIR 2025;27:e67677): interactions and side effects
 - [Human Nutrition: 2020 Edition](https://pressbooks.oer.hawaii.edu/humannutrition2/), University of Hawaiʻi at Mānoa Food Science and Human Nutrition Program, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): facts, food tables and passages in `data/supplements/nutrition.sqlite`. Text was cut into passages and tables retyped. Pictures and references were left out.
 - Health Canada, Dietary Reference Intakes: adult daily amounts and limits
+- NIH Office of Dietary Supplements fact sheets and Nutrition.gov (USDA): passages in `data/supplements/sources.sqlite`. Neither agency endorses this project
 - NIH fact pages, the NIH label database and PubMed: quotes, label facts and study references
 
 License terms and copyright notices are in [LICENSE](LICENSE).

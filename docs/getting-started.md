@@ -72,9 +72,9 @@ To see pipeline metrics and the audit trail, switch to the **Observability** tab
 ## Run the Tests
 
 ```bash
-make test                    # 889 unit and security tests, 2 to 3 minutes
+make test                    # 967 unit and security tests, 2 to 3 minutes
 make test-integration        # full pipeline (needs an LLM key)
-make test-all                # all 949 tests
+make test-all                # all 1,027 tests
 make evals                   # the release gate: test cases, simulated days and graph questions
 ```
 

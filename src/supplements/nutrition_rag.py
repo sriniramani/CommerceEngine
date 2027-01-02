@@ -22,8 +22,8 @@ from pydantic import BaseModel, Field
 from src import tracing
 from src.products import get_products
 from src.security.pii_redactor import redact_pii
-from src.supplements import evidence, finder
-from src.supplements.graph import get_graph, ingredients_in
+from src.supplements import evidence, finder, sources
+from src.supplements.graph import get_graph, ingredients_in, names, taking
 from src.supplements.graph_rag import _PERSONAL, Answer, Asked, _Walk, gate
 from src.supplements.models import get_guide
 from src.supplements.nutrition import (
@@ -42,6 +42,7 @@ NOTICE = (
     f"Quotes are from {BOOK}, University of Hawaiʻi at Mānoa, CC BY 4.0. This is general "
     "information, not medical advice."
 )
+PAGES_NOTICE = "This is general information, not medical advice."
 NEAR = 0.45  # a passage must be this close in meaning, or hold most of the question's words
 
 
@@ -317,6 +318,14 @@ def ask(question: str, about_me: str = "") -> BookAnswer:
     given = {"question": redact_pii(question).redacted_text}
     with tracing.span("nutrition.graph_rag", "agent", given) as step:
         answer = _ask(question[:500], about_me[:500])
+        if answer.status in ("answered", "no_evidence"):
+            keys = [k for k in link(question, about_me).nutrients if k in names()]
+            keys = keys or ingredients_in(question.lower())
+            sources.add_to(answer, question, keys, taking(f"{question}. {about_me}"))
+            if answer.status == "no_evidence" and answer.official:
+                answer.status = "answered"
+                answer.text = f"{BOOK} has nothing on this. These official pages do."
+                answer.notice = PAGES_NOTICE
         step.output = {"status": answer.status, "intent": answer.intent, "steps": answer.steps,
                        "pages": [q.page for q in answer.quotes]}  # fmt: skip
     return answer

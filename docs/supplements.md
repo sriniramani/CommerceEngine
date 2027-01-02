@@ -1,11 +1,12 @@
 # Supplements: inventory, finder and data store
 
-Eight parts share the same facts:
+Nine parts share the same facts:
 
 - **Inventory**: 1,024 supplements sold in the US, in `data/supplements/supplements.json`.
 - **Finder**: matches a need to ingredients and products, with the source of every claim.
 - **Evidence graph**: joins needs, ingredients, medicines, studies and products, and shows the path.
 - **Nutrition textbook**: answers food and nutrient questions from an open textbook, with the page.
+- **Official pages**: quotes NIH and USDA pages in both graphs, and collects them again on request.
 - **Nutrition plans**: daily amounts, sample days, and a supplement only where food leaves a gap.
 - **Basket check**: looks at several products together.
 - **FDA updates**: recalls, hidden-drug warnings and news, read with Firecrawl.
@@ -23,6 +24,7 @@ This is general information, not medical advice.
 | Uses and risks | 167 quotes from NIH pages (NCCIH and MedlinePlus), each checked word for word |
 | Star rating, number of reviews, California warnings, and label facts NIH left out | Each product's own store page, read on 2026-12-30 |
 | What nutrients do, food amounts, who runs short | *Human Nutrition: 2020 Edition*, each quote checked word for word |
+| Safety, uses and interactions in NIH's words | NIH fact sheets and Nutrition.gov, read on 2027-01-01 |
 | Adult daily amounts and limits | Health Canada's copy of the National Academies tables |
 
 **What the list is not:**
@@ -179,6 +181,53 @@ it and NIH holds the label for that exact barcode, one product was added.
 
 The book's table linking plant chemicals to cancer is not used.
 
+## Official pages (the collector)
+
+`src/supplements/sources_build.py` collects official pages for the RAG and the graphs.
+`data/supplements/sources.yaml` lists every site and what we may do with it:
+
+| Use | Sites |
+|---|---|
+| Read | NIH Office of Dietary Supplements (through its API), Nutrition.gov |
+| Already held | NIH Dietary Supplement Label Database |
+| Link only | Examine, Academy of Nutrition and Dietetics, ConsumerLab, Labdoor, Healthline, iHerb, Fullscript, Vitacost, The Vitamin Shoppe, Bodybuilding.com |
+
+The link-only sites forbid copying, turn AI tools away, keep the data behind an account, or gave us no
+license. The reason for each is in the file. The collector refuses to open them. It obeys robots.txt,
+waits as long as a site asks, stops at a refusal, and has no way to sign in. To add one of them, get the
+owner's permission or a data license first.
+
+```bash
+python -m src.supplements.sources_build list
+python -m src.supplements.sources_build collect --work FOLDER   # about 20 minutes; a new folder reads afresh
+python -m src.supplements.sources_build build --work FOLDER
+python -m src.supplements.sources_build vectors                 # needs SUPPLEMENT_OPENAI_API_KEY
+```
+
+The database holds 151 pages: 78 fact sheets from NIH and 73 pages from Nutrition.gov, in 3,571 passages
+with 2,475 links between ingredients and what their pages cover. It is 8.4 MB.
+
+**How it answers.** The graph narrows first: an ingredient links to its passages by what they cover, such
+as foods, safety or medicines. Then the RAG ranks those passages by words and by meaning, and quotes one
+or two sentences with the page and its review date. Both graphs add these quotes to their answers. When
+the textbook has nothing, as with boron, the official page answers. Beside products, it quotes
+only warnings about medicines the person told us about.
+
+**Interactions.** Reading NIH's sheets showed that our lists missed ten known interactions. The finder
+offered iron to someone on thyroid medicine, and the basket check said it was fine. A reviewed list in
+`sources.yaml` now holds these back in the finder, basket check, graph and plans. The build stops if a
+quote is not on NIH's page. Medicines that only lower a nutrient are quoted but hold nothing back.
+
+Pages on pregnancy, mitochondrial disease and COVID-19 are left out, because this app refers those
+questions to a clinician. Tables are left out too, so a daily amount still comes from Health Canada.
+
+`python -m evals.supplements.sources` asks 30 questions. They were written before the finished
+database was searched. On the first run 28 were right, with embeddings and without. One miss was real: "My
+baby swallowed my iron pills" was sent to a clinician, not treated as an emergency. The emergency check that
+every agent shares now covers a child who has swallowed pills. The other miss was a wrong label in the
+question list: the app said not to stop warfarin without a doctor, which was right. All 30 are right now,
+but the questions are no longer fresh.
+
 ## Nutrition plans
 
 `python -m src.supplements.plans --age 32 --sex woman --diet vegan`, **Build a nutrition plan** on the
@@ -289,6 +338,7 @@ python -m src.supplements.mcp_server --stdio          # or without --stdio, over
 | `match_supplements_to_need` | The finder |
 | `ask_supplement_graph` | The evidence graph: an answer, its path, studies and held-back items |
 | `ask_nutrition_textbook` | An answer from the textbook, with pages |
+| `search_official_pages` | Quotes from NIH and Nutrition.gov, and the sites we only link to |
 | `make_nutrition_plan` | A food-first plan for one adult |
 | `check_together` | The basket check |
 | `find_cheaper_match` | Items with the same ingredient for less |

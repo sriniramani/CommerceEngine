@@ -1,0 +1,125 @@
+# Sites asked for on 2027-01-01, and what this project may do with each.
+#   read  the collector reads it. Only with an open license or a service offered for reuse.
+#   held  we already hold this data, loaded another way.
+#   link  people are sent there. The collector refuses to open it.
+# `why` is what the site's robots.txt or terms said on the day in checked_on. To change a site from
+# link to read, get the owner's permission in writing first and name it in `why`.
+# No source here needs a sign-in, so the collector has no way to take a password.
+
+checked_on: 2027-01-01
+sources:
+  nih_ods:
+    name: NIH Office of Dietary Supplements
+    home: https://ods.od.nih.gov/
+    use: read
+    hosts: [ods.od.nih.gov]
+    pause: 1
+    license: US government work, offered through an API for use in other applications
+    offers: fact sheets on vitamins, minerals and herbs
+    why: NIH offers its fact sheets to developers at https://ods.od.nih.gov/api/, one request for each sheet.
+  nutrition_gov:
+    name: Nutrition.gov (USDA)
+    home: https://www.nutrition.gov/
+    use: read
+    hosts: [www.nutrition.gov]
+    pause: 10
+    license: US government work
+    offers: answers from registered dietitians, and a directory of government pages
+    why: robots.txt allows these pages with 10 seconds between them.
+  nih_labels:
+    name: NIH Dietary Supplement Label Database
+    home: https://dsld.od.nih.gov/
+    use: held
+    offers: what is printed on supplement labels
+    why: Loaded in full from NIH's download. See label_store.py.
+  examine:
+    name: Examine
+    home: https://examine.com/supplements/
+    use: link
+    offers: summaries of studies on supplements
+    why: robots.txt turns away AI crawlers by name and allows search links, not copies. Parts need membership.
+  eatright:
+    name: Academy of Nutrition and Dietetics
+    home: https://www.eatright.org/
+    use: link
+    offers: advice on meals and health from dietitians
+    why: Copyrighted, and we found no license to reuse it.
+  consumerlab:
+    name: ConsumerLab
+    home: https://www.consumerlab.com/
+    use: link
+    offers: laboratory tests of supplements
+    why: The results are paid, members-only content.
+  labdoor:
+    name: Labdoor
+    home: https://labdoor.com/rankings
+    use: link
+    offers: laboratory grades of supplements
+    why: Copyrighted, and we found no license to reuse the scores.
+  healthline:
+    name: Healthline
+    home: https://www.healthline.com/reviews/vitamin-and-supplement-products
+    use: link
+    offers: articles and product reviews checked by dietitians
+    why: robots.txt turns away AI tools by name and programs like this one.
+  iherb:
+    name: iHerb
+    home: https://www.iherb.com/
+    use: link
+    offers: a store
+    why: A commercial catalog we have no permission to copy.
+  fullscript:
+    name: Fullscript
+    home: https://fullscript.com/
+    use: link
+    offers: a store for practitioners and their patients
+    why: The catalog is behind an account, and the terms page refused automated reading.
+  vitacost:
+    name: Vitacost
+    home: https://www.vitacost.com/
+    use: link
+    offers: a store
+    why: The terms forbid robots, scraping and AI tools.
+  vitamin_shoppe:
+    name: The Vitamin Shoppe
+    home: https://www.vitaminshoppe.com/
+    use: link
+    offers: a store
+    why: The site refused automated reading (403).
+  bodybuilding:
+    name: Bodybuilding.com
+    home: https://shop.bodybuilding.com/
+    use: link
+    offers: a store for sports nutrition
+    why: The terms forbid copying, and the product list refused automated reading (429).
+
+# What NIH's fact sheets say a supplement does to a medicine, where our other lists were silent. A
+# person chose these from the pages; `build` stops if a quote is not there word for word. They hold
+# a product back in the finder, the basket check, the graph and the plans.
+#   every  hold it back for everyone who takes this kind of medicine. Otherwise only for the
+#          medicines in `named`.
+# Left out: medicines that only lower a nutrient (such as furosemide and thiamin). Taking the
+# supplement does no harm there.
+interactions:
+  - {of: iron, to: thyroid, every: true, page: Iron-Consumer, named: [Levothyroxine],
+     quote: "Taking iron with levothyroxine can reduce this medication’s effectiveness."}
+  - {of: iron, to: parkinson, every: true, page: Iron-Consumer, named: [Levodopa],
+     quote: "Iron supplements can reduce the amount of levodopa that the body absorbs, making it less effective."}
+  - {of: calcium, to: lithium, every: true, page: Calcium-Consumer, named: [Lithium],
+     quote: "Long-term use of lithium, or taking lithium together with calcium supplements, can lead to abnormally high levels of calcium in your blood."}
+  - {of: calcium, to: hiv, page: Calcium-Consumer, named: [Dolutegravir, Dovato, Tivicay, HIV medic],
+     quote: "Taking calcium supplements at the same time as dolutegravir can lower blood levels of the medicine."}
+  - {of: chromium, to: thyroid, every: true, page: Chromium-Consumer, named: [Levothyroxine],
+     quote: "Taking chromium dietary supplements together with levothyroxine might reduce the amount of levothyroxine your body absorbs so you might not be getting the full effect of the medication."}
+  - {of: iodine, to: blood_pressure, page: Iodine-Consumer,
+     named: [Lisinopril, Benazepril, Fosinopril, Enalapril, Ramipril, ACE inhibitor, Spironolactone, Amiloride, blood pressure medic, blood pressure pill, medicine for blood pressure, medicine for high blood pressure],
+     quote: "Taking potassium iodide with medicines for high blood pressure known as ACE inhibitors could raise the amount of potassium in your blood to an unsafe level."}
+  - {of: vitamin_d, to: blood_pressure, page: VitaminD-Consumer,
+     named: [Hydrochlorothiazide, HCTZ, Chlorthalidone, Chlorothiazide, Metolazone, Indapamide, Thiazide, Microzide, diuretic, water pill],
+     quote: "Thiazide diuretics (such as Hygroton, Lozol, and Microzide) could raise your blood calcium level too high if you take vitamin D supplements."}
+  - {of: vitamin_e, to: cancer, every: true, page: VitaminE-Consumer, named: [Chemotherapy],
+     quote: "Taking antioxidant supplements while undergoing chemotherapy or radiation therapy for cancer could alter the effectiveness of these treatments."}
+  - {of: vitamin_b6, to: seizure, every: true, page: VitaminB6-Consumer, named: [Phenytoin],
+     quote: "Taking certain epilepsy drugs could decrease vitamin B6 levels and reduce the drugs' ability to control seizures."}
+  - {of: vitamin_b6, to: antibiotic, page: VitaminB6-Consumer, named: [Cycloserine, Seromycin],
+     quote: "Vitamin B6 supplements might interact with cycloserine (Seromycin), an antibiotic used to treat tuberculosis, and worsen any seizures and nerve cell damage that the drug might cause."}

@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Official pages (`src/supplements/sources*.py`): a collector for NIH fact sheets and Nutrition.gov, which feeds the RAG and both graphs. Ten other sites are linked, not read.
 - Nutrition textbook graph (`src/supplements/nutrition*.py`): 157 quoted facts, 218 food amounts and 1,286 passages from *Human Nutrition: 2020 Edition* (CC BY 4.0) in one SQLite file, joined to the supplement graph. Answers name the page.
 - Nutrition plans (`src/supplements/plans.py`): daily amounts, two sample days, and a supplement only where food leaves a gap. Eight examples in `docs/nutrition-plans.md`.
 - 24 supplements for components the book teaches, 50 ingredients, 623 studies and two MCP tools.
@@ -65,6 +66,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Ten interactions NIH names, such as iron with thyroid medicine and calcium with lithium, now hold a product back in the finder, basket check, graph and plans.
+- A child who has swallowed pills ("My baby swallowed my iron pills") is now an emergency with the Poison Control number, in every agent. Before, the answer was to ask a doctor or pharmacist.
 - "My 6 year old", "in pregnancy" and "took a whole bottle of pills" now reach the safety checks in the finder, sales chat and voice agent.
 - "Vitamin B1" no longer matches "vitamin B12". 37 products lost a wrong thiamin tag.
 - The SafeOTC header fits on a phone.

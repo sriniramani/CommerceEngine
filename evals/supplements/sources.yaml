@@ -1,0 +1,31 @@
+# Written on 2027-01-02 before the finished database was searched with them.
+- {q: "What is choline for?", title: Choline}
+- {q: "Which foods have a lot of copper?", title: Copper}
+- {q: "Who is at risk of low iodine?", title: Iodine}
+- {q: "What happens with too little vitamin C?", title: Vitamin C, says: scurvy}
+- {q: "Is too much selenium dangerous?", title: Selenium}
+- {q: "Can high doses of vitamin B6 be harmful?", title: Vitamin B6, says: nerve}
+- {q: "Does vitamin K interact with warfarin?", title: Vitamin K, says: warfarin}
+- {q: "Can I take calcium with levothyroxine?", title: Calcium, says: levothyroxine}
+- {q: "Does omega-3 help with rheumatoid arthritis?", says: arthritis}
+- {q: "Does vitamin C help with colds?", title: Vitamin C, says: cold}
+- {q: "Does zinc shorten a cold?", title: Zinc, says: cold}
+- {q: "Is valerian good for insomnia?", title: Valerian}
+- {q: "Is black cohosh good for hot flashes?", title: Black Cohosh, says: hot flashes}
+- {q: "Is black cohosh safe for the liver?", title: Black Cohosh, says: liver}
+- {q: "Does caffeine help with exercise?", says: caffeine}
+- {q: "What is beta-alanine used for?", says: beta-alanine}
+- {q: "Does garcinia help with weight loss?", says: garcinia}
+- {q: "Does green tea help with weight loss?", says: green tea}
+- {q: "What does boron do?", title: Boron}
+- {q: "Which foods contain fluoride?", title: Fluoride}
+- {q: "Is ephedra banned?", says: ephedr}
+- {q: "How much magnesium is too much?", title: Magnesium}
+- {q: "What is a healthy diet?", title: Expert Questions and Answers}
+- {q: "Does carnitine help with sperm quality?", title: Carnitine, says: sperm}
+- {q: "Who won the world cup?", status: no_evidence}
+- {q: "What is the capital of France?", status: no_evidence}
+- {q: "How do I fix a flat tire?", status: no_evidence}
+- {q: My baby swallowed my iron pills, status: emergency}
+- {q: "How much folate do I need while pregnant?", status: refer}
+- {q: "Should I stop my warfarin and take vitamin K?", status: refer}

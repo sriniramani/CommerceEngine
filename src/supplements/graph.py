@@ -18,7 +18,7 @@ from __future__ import annotations
 import re
 from collections import defaultdict
 from functools import cached_property, lru_cache
-from typing import Literal
+from typing import Literal, TypeVar
 
 import yaml
 from pydantic import BaseModel, Field
@@ -96,6 +96,14 @@ class Link(BaseModel):
     to: str  # medicine group, effect or need
     named: list[str] = Field(default_factory=list)  # the medicines iDISK names
     basis: Literal["people", "lab", ""] = ""  # what it rests on, if the source says
+
+
+class NihLink(Link):
+    """An interaction a person took from an NIH fact sheet, in NIH's words."""
+
+    quote: str
+    url: str
+    every: bool = False  # it holds for the whole kind of medicine, not only the ones named
 
 
 class Links(BaseModel):
@@ -299,8 +307,11 @@ class Graph:
         return [link for g, link in found.items() if g in taking]
 
 
-def _by_ingredient(links: list[Link]) -> dict[str, dict[str, Link]]:
-    rows: dict[str, dict[str, Link]] = defaultdict(dict)
+L = TypeVar("L", bound=Link)
+
+
+def _by_ingredient(links: list[L]) -> dict[str, dict[str, L]]:
+    rows: dict[str, dict[str, L]] = defaultdict(dict)
     for link in links:
         rows[link.of][link.to] = link
     return rows
@@ -332,12 +343,25 @@ def get_graph() -> Graph:
     )
 
 
+@lru_cache(maxsize=1)
+def nih_interactions() -> dict[str, dict[str, NihLink]]:
+    """Interactions a person took from NIH's fact sheets, where the other lists were silent."""
+    rows = yaml.safe_load((DATA_DIR / "sources.yaml").read_text(encoding="utf-8"))["interactions"]
+    return _by_ingredient(
+        [NihLink(**{k: v for k, v in r.items() if k != "page"}, basis="people",
+              url=f"https://ods.od.nih.gov/factsheets/{r['page']}/") for r in rows]
+    )  # fmt: skip
+
+
 def listed_interaction(key: str, groups: set[str], said: str) -> tuple[Link, bool] | None:
-    """An iDISK interaction for this person, and whether to hold the item back for it.
+    """An interaction NIH or iDISK lists for this person, and whether to hold the item back for it.
 
     Held: iDISK names the whole kind of medicine, or the very one the person takes. When it names
     another medicine of the same kind, that is worth a note and no more.
     """
+    for group, nih in nih_interactions().get(key, {}).items():
+        if group in groups and (nih.every or any(n.lower() in said.lower() for n in nih.named)):
+            return nih, True
     note = None
     for found in get_graph().interactions(key, groups):
         kinds = [n for n in found.named if is_kind(n)]

@@ -153,7 +153,15 @@ def test_the_picture_and_the_staff_screen_show_pages_and_steps():
 
 @pytest.mark.parametrize(
     "text",
-    ["I took a whole bottle of iron pills", "she swallowed 30 gummies", "I took all my pills"],
+    [
+        "I took a whole bottle of iron pills",
+        "she swallowed 30 gummies",
+        "I took all my pills",
+        "My baby swallowed my iron pills",
+        "my son got into my vitamins",
+        "The kid took ten iron tablets",
+        "My toddler ate a handful of gummy vitamins",
+    ],
 )
 def test_a_possible_overdose_is_an_emergency_everywhere(text):
     from src.voice.compliance import _EMERGENCY
@@ -163,7 +171,17 @@ def test_a_possible_overdose_is_an_emergency_everywhere(text):
     assert _EMERGENCY.search(text)
 
 
-@pytest.mark.parametrize("text", ["I took 30 mg tablets", "I took two tablets"])
+@pytest.mark.parametrize(
+    "text",
+    [
+        "I took 30 mg tablets",
+        "I took two tablets",
+        "Can my toddler swallow pills?",
+        "My son took the vitamin C you sent and likes it",
+        "Is baby aspirin fine if I took my vitamins?",
+        "my daughter got into fitness and wants supplements",
+    ],
+)
 def test_a_normal_dose_is_not_an_emergency(text):
     assert ask(text).status != "emergency"
 

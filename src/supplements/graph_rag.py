@@ -31,11 +31,13 @@ from src.supplements.graph import (
     IDISK_NAME,
     RESULTS,
     Link,
+    NihLink,
     Study,
     get_graph,
     ingredients_in,
     listed_interaction,
     names,
+    nih_interactions,
     settings,
     taking,
     topics_in,
@@ -50,8 +52,8 @@ class Node(BaseModel):
     id: str
     kind: Literal[
         "you", "need", "ingredient", "medicine", "effect", "study", "topic", "product",
-        "group", "point", "helper", "food",
-    ]  # the last four come from the nutrition textbook  # fmt: skip
+        "group", "point", "helper", "food", "page",
+    ]  # group to food come from the nutrition textbook, page from sources.py  # fmt: skip
     label: str
     held: bool = False
 
@@ -88,6 +90,17 @@ class HeldBack(BaseModel):
     quote: str = ""
 
 
+class Said(BaseModel):
+    """Words quoted from one NIH or USDA page. See sources.py."""
+
+    text: str
+    about: str  # what the section covers
+    title: str
+    source: str
+    reviewed: str
+    url: str
+
+
 class Answer(BaseModel):
     status: Status
     text: str
@@ -103,6 +116,8 @@ class Answer(BaseModel):
     window: tuple[int, int] = (0, 0)  # publication years of the studies we hold
     search: str = "words"
     steps: list[str] = Field(default_factory=list)  # what each stage did, for the trace
+    official: list[Said] = Field(default_factory=list)  # quotes from NIH and USDA pages
+    further: list[Said] = Field(default_factory=list)  # other government pages to read
     notice: str = finder.NOTICE
 
 
@@ -214,6 +229,9 @@ def hold_for_listed(product: Supplement, groups: set[str], said: str) -> HeldBac
 
 def _held(key: str, found: Link) -> HeldBack:
     group = settings().medicines[found.to].name
+    if isinstance(found, NihLink):
+        return HeldBack(name=names()[key][0], why=f"Ask first: NIH warns about {group}.",
+                        source="NIH", url=found.url, quote=found.quote)  # fmt: skip
     why = f"Ask first: iDISK lists an interaction with {group} ({', '.join(found.named[:3])})."
     if found.basis == "lab":
         why += " It comes from laboratory or animal work."
@@ -251,6 +269,16 @@ def ask(question: str, about_me: str = "", limit: int = 4) -> Answer:
     given = {"question": redact_pii(question).redacted_text}
     with tracing.span("supplements.graph_rag", "agent", given) as step:
         answer = _ask(question[:500], about_me[:500], limit)
+        if answer.status in ("answered", "no_evidence"):
+            from src.supplements import sources  # it needs the classes above
+
+            asked = link(question, about_me)
+            sources.add_to(answer, question, asked.ingredients, {*asked.medicines})
+            if answer.official:
+                answer.text = answer.text.replace(
+                    "and NIH's page doesn't cover it. That is not proof either way.",
+                    "which is not proof either way. NIH's fact sheet is quoted below.",
+                )
         step.output = {
             "status": answer.status,
             "steps": answer.steps,
@@ -397,12 +425,13 @@ def _interactions(question: str, asked: Asked, steps: list[str]) -> Answer:
                 continue
             row = graph.medicines.get(key, {}).get(group)
             nih = finder.warning(entry, group, guide) if entry and group in entry.caution else ""
+            url = entry.url if entry else ""
+            if not nih and (more := nih_interactions().get(key, {}).get(group)):
+                nih, url = more.quote, more.url
             if row or nih:
                 to = walk.node("medicine", group, _short(group))
-                if nih and entry:
-                    walk.edge(
-                        node, to, "has a warning for", "NIH", url=entry.url, quote=nih, warns=True
-                    )
+                if nih:
+                    walk.edge(node, to, "has a warning for", "NIH", url=url, quote=nih, warns=True)
                 if row:
                     walk.edge(
                         node, to, "is listed as interacting with", IDISK_NAME, url=IDISK, warns=True
@@ -533,7 +562,11 @@ def _hold(
         row, hold = hit
         to = walk.node("medicine", row.to, _short(row.to))
         walk.edge(you, to, "told me about", "you")
-        walk.edge(node, to, "is listed as interacting with", IDISK_NAME, url=IDISK, warns=True)
+        if isinstance(row, NihLink):
+            walk.edge(node, to, "has a warning for", "NIH", url=row.url, quote=row.quote,
+                      warns=True)  # fmt: skip
+        else:
+            walk.edge(node, to, "is listed as interacting with", IDISK_NAME, url=IDISK, warns=True)
         if hold and (not found or "any other medicine" in found.why):
             found = _held(key, row)  # names the medicine, where NIH speaks of medicines at large
         elif hold:

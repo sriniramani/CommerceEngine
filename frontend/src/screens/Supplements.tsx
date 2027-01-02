@@ -16,6 +16,14 @@ interface Edge {
   source: string;
   warns: boolean;
 }
+interface Said {
+  text: string;
+  about: string;
+  title: string;
+  source: string;
+  reviewed: string;
+  url: string;
+}
 interface Answer {
   status: "answered" | "no_evidence" | "declined" | "refer" | "emergency" | "blocked" | "none";
   text: string;
@@ -44,6 +52,8 @@ interface Answer {
     ask_first_if: string[];
   }[];
   steps: string[];
+  official: Said[];
+  further: Said[];
   notice: string;
   // Answers from the nutrition textbook have these too.
   quotes?: { number: number; text: string; page: number }[];
@@ -72,7 +82,7 @@ const EXAMPLES = {
 const COLUMNS = [
   { title: "Your question, and what to watch", kinds: ["need", "topic", "group", "medicine", "point", "effect"] },
   { title: "Ingredients", kinds: ["ingredient"] },
-  { title: "Studies, foods and products", kinds: ["study", "helper", "food", "product"] },
+  { title: "Studies, foods, pages and products", kinds: ["study", "helper", "food", "page", "product"] },
 ];
 const FILL: Record<string, string> = {
   need: "#e6edfb",
@@ -86,6 +96,7 @@ const FILL: Record<string, string> = {
   point: "#e6edfb",
   helper: "#e2f1ec",
   food: "#eef6dc",
+  page: "#e8edf1",
 };
 const WIDE = 270;
 const GAP = 120;
@@ -106,7 +117,7 @@ function lines(label: string): string[] {
 
 /** The links the answer walked. Every line is also listed in words, so nothing needs the picture. */
 function Graph({ nodes, edges }: { nodes: Node[]; edges: Edge[] }) {
-  const late: Record<string, number> = { medicine: 1, point: 1, effect: 2, food: 1, product: 2 };
+  const late: Record<string, number> = { medicine: 1, point: 1, effect: 2, food: 1, page: 2, product: 3 };
   const place = new Map<string, [number, number]>();
   const columns = COLUMNS.map((c) => ({
     ...c,
@@ -312,6 +323,36 @@ export default function Supplements({
                     </li>
                   ))}
                 </ol>
+              </section>
+            )}
+            {answer.official.length > 0 && (
+              <section>
+                <h3 className="font-semibold">What official pages say</h3>
+                <ul className="mt-3 space-y-2 text-sm leading-6">
+                  {answer.official.map((s) => (
+                    <li key={s.url + s.text}>
+                      <q>{s.text}</q>{" "}
+                      <a className={link} href={s.url} target="_blank" rel="noopener">
+                        {s.source}: {s.title}
+                      </a>
+                      {s.reviewed && `, reviewed ${s.reviewed}`}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+            {answer.further.length > 0 && (
+              <section>
+                <h3 className="font-semibold">Read more</h3>
+                <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-6">
+                  {answer.further.map((s) => (
+                    <li key={s.url}>
+                      <a className={link} href={s.url} target="_blank" rel="noopener">
+                        {s.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </section>
             )}
             {!!answer.seen?.length && (

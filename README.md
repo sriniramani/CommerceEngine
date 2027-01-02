@@ -54,6 +54,7 @@ The demonstration catalog is the HealthSpring 2026 over-the-counter (OTC) bookle
 | **Supplement finder** | Matches 1,024 supplements to a need, quotes NIH for uses and risks, and holds back items that conflict with a medicine. Includes an MCP data store of 121,959 labels | [Supplements](docs/supplements.md) |
 | **Evidence graph** | Graph RAG: walks 12,885 links between needs, ingredients, medicines, side effects, 2,939 studies and products, and draws the path behind each answer | [Supplements](docs/supplements.md#evidence-graph-graph-rag) |
 | **Nutrition textbook and plans** | A second graph, from an open textbook: answers food and nutrient questions with the page, and builds a food-first plan with a supplement only where food leaves a gap | [Supplements](docs/supplements.md#nutrition-textbook-a-second-graph) |
+| **Official pages** | Collects NIH fact sheets and Nutrition.gov for the RAG and the graphs, obeys each site's rules, and quotes them with the date reviewed | [Supplements](docs/supplements.md#official-pages-the-collector) |
 | **Simulated day** | Sends made-up shoppers, a flash sale and a recall through the real modules, then a referee checks 16 rules | [Simulated day](docs/simulated-day.md) |
 | **Voice agent** | Answers spoken questions, takes simulated orders and returns, and hands medical questions to a person | [Voice agent](docs/voice-agent.md) |
 | **Agent evaluation** | Traces every agent run, applies ten exact checks, and stops a release when a test case fails | [Evaluation](docs/evaluation.md) |
@@ -159,7 +160,7 @@ The full list is in [SafeOTC architecture](docs/safeotc-architecture.md#settings
 ## Tests
 
 ```bash
-pytest tests/ -v         # 949 unit, integration and security tests
+pytest tests/ -v         # 1,027 unit, integration and security tests
 python -m evals run      # 26 agent cases, 3 simulated days, 35 graph questions; a failure stops a release
 ruff check .
 ```

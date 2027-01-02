@@ -252,7 +252,7 @@ def test_mcp_server_has_only_reading_tools():
                      "match_supplements_to_need", "get_amazon_listing",
                      "get_fda_updates", "check_together", "find_cheaper_match",
                      "ask_supplement_graph", "ask_nutrition_textbook",
-                     "make_nutrition_plan"}  # fmt: skip
+                     "make_nutrition_plan", "search_official_pages"}  # fmt: skip
 
 
 def test_amazon_lookup_by_barcode(monkeypatch):

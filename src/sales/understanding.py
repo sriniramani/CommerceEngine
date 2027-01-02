@@ -57,6 +57,23 @@ SWALLOWED = (
     r"(?:\d{2,}|a handful of|a lot of) (?!m?c?g\b|iu\b|ml\b)(?:\w+ )?"
     r"(?:pills|tablets|capsules|gummies|softgels))"
 )
+# "My baby swallowed my iron pills": a few can poison a child. Not "can my son swallow pills".
+_PILLS = (
+    r"(?:pills?|tablets?|capsules?|gumm(?:y|ies)|softgels?|vitamins?|supplements?|medicines?|"
+    r"medications?|iron|melatonin)\b"
+)
+CHILD_SWALLOWED = (
+    r"\b(?:baby(?! aspirin)|infant|newborn|toddler|child|kid|son|daughter|"
+    r"grand(?:son|daughter|child)|little one|(?:year|month)s?[- ]old)\b"
+    r"(?:(?!\bi\b)[^.?!,]){0,25}\b(?:swallowed|"
+    r"(?:got|gotten|getting) into (?:my|our|the|some|a|his|her)\b|"
+    r"(?:ate|eaten|eating|chewed|drank) (?:my|our|some|a few|a bunch of|a handful of|a lot of)\b|"
+    r"(?:took|taken) (?:my|our|several|a bunch of|a handful of|a lot of)\b|"
+    r"(?:ate|eaten|took|taken) (?:\d{2,}|[4-9]|four|five|six|seven|eight|nine|ten|twelve|twenty)"
+    r"(?! ?(?:m?c?g|iu|ml)\b)\b)"
+    r"[^.?!]{0,25}\b" + _PILLS
+)
+SWALLOWED = rf"(?:{SWALLOWED}|{CHILD_SWALLOWED})"
 _EMERGENCY = re.compile(
     r"chest pain|heart attack|stroke\b|can(?:'|no)?t breathe|trouble breathing|overdos|"
     r"took too many|" + SWALLOWED + r"|unconscious|passed out|suicid|kill myself|hurt myself|"

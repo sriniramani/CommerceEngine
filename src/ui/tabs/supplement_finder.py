@@ -12,7 +12,7 @@ from src import basket
 from src.products import get_products
 from src.supplements import finder, nutrition_rag, plans
 from src.supplements.graph import get_graph
-from src.supplements.graph_rag import ask
+from src.supplements.graph_rag import Answer, ask
 from src.supplements.graph_view import draw
 from src.supplements.market import get_market
 from src.supplements.models import get_inventory
@@ -101,7 +101,7 @@ def explore(question: str, about: str) -> tuple[str, str, str]:
     except Exception:
         logger.exception("The supplement graph failed")
         return "Something went wrong. Please try again.", "", ""
-    lines = []
+    lines = _official(a)
     if a.studies:
         lines += ["#### Studies quoted"]
         lines += [
@@ -128,6 +128,22 @@ def explore(question: str, about: str) -> tuple[str, str, str]:
     )  # fmt: skip
 
 
+def _official(a: Answer) -> list[str]:
+    """Quotes from NIH and USDA pages, then pages to read."""
+    parts = []
+    if a.official:
+        rows = [
+            f'- "{s.text}" {_link(f"{s.source}: {s.title}", s.url)}'
+            + (f", reviewed {s.reviewed}" if s.reviewed else "")
+            for s in a.official
+        ]
+        parts.append("#### What official pages say\n\n" + "\n".join(rows))
+    if a.further:
+        rows = [f"- {_link(s.title, s.url)}" for s in a.further]
+        parts.append("#### Read more\n\n" + "\n".join(rows))
+    return parts
+
+
 def _table(head: str, rows: list[str]) -> str:
     return f"{head}\n|{'---|' * (head.count('|') - 1)}\n" + "\n".join(rows)
 
@@ -152,6 +168,7 @@ def read_book(question: str, about: str) -> tuple[str, str, str]:
     if a.quotes:
         parts.append("#### In the book's words")
         parts.append("\n".join(f'{q.number}. "{q.text}" Page {q.page}.' for q in a.quotes))
+    parts += _official(a)
     if a.seen:
         parts.append(
             "\n".join(f"- Seen for sale: {_link(s.name, s.url)} {s.price}" for s in a.seen)

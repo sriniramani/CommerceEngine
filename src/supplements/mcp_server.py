@@ -18,7 +18,7 @@ from pydantic import ValidationError
 from src import basket
 from src.products import get_products
 from src.publisher import amazon
-from src.supplements import finder, nutrition_rag, plans
+from src.supplements import finder, nutrition_rag, plans, sources
 from src.supplements.graph import get_graph
 from src.supplements.graph_rag import ask
 from src.supplements.label_store import LabelStore, StoreMissingError
@@ -138,6 +138,20 @@ def ask_supplement_graph(question: str, about_person: str = "") -> dict[str, Any
     holds the links walked (nodes, edges), quoted studies, and what was held back and why.
     """
     return ask(question, about_person).model_dump()
+
+
+@mcp.tool()
+def search_official_pages(question: str) -> dict[str, Any]:
+    """Quotes from NIH fact sheets and Nutrition.gov, with links, and the sites we only link to."""
+    return {
+        **sources.search(question),
+        "other_sites": [
+            {"name": s.name, "url": s.home, "offers": s.offers}
+            for s in sources.registry().values()
+            if s.use == "link"
+        ],
+        "notice": finder.NOTICE,
+    }
 
 
 @mcp.tool()

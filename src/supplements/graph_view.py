@@ -15,7 +15,7 @@ from src.supplements.graph_rag import Answer, Node
 COLUMNS = (
     ("The question, and what to watch", ("need", "topic", "group", "medicine", "point", "effect")),
     ("Ingredients", ("ingredient",)),
-    ("Studies, foods and products", ("study", "helper", "food", "product")),
+    ("Studies, foods, pages and products", ("study", "helper", "food", "page", "product")),
 )
 WIDE, GAP, HIGH, SPACE, TOP, MOST = 270, 120, 46, 12, 52, 9
 ORDER = {
@@ -23,18 +23,20 @@ ORDER = {
     "effect": 2,
     "point": 1,
     "food": 1,
-    "product": 2,
+    "page": 2,
+    "product": 3,
 }  # the later kinds in a column
 INK, SOFT, LINE, PAPER = "#1d2a33", "#53636e", "#9aa8b1", "#ffffff"
 WARN, FILL = "#b3261e", {
     "you": "#e8edf1", "medicine": "#fdeceb", "effect": "#fdeceb", "ingredient": "#e2f1ec",
     "need": "#e6edfb", "topic": "#e6edfb", "study": "#f3eefb", "product": "#fdf3de",
     "group": "#e6edfb", "point": "#e6edfb", "helper": "#e2f1ec", "food": "#eef6dc",
+    "page": "#e8edf1",
 }  # fmt: skip
 KIND = {"study": "Study", "product": "Product", "medicine": "Medicine", "effect": "Side effect",
         "need": "Need", "topic": "Topic", "ingredient": "Ingredient", "you": "",
         "group": "People", "point": "What it does", "helper": "Nutrient",
-        "food": "Food"}  # fmt: skip
+        "food": "Food", "page": "Official page"}  # fmt: skip
 
 
 def _box(node: Node, x: int, y: int) -> str:

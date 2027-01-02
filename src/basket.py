@@ -26,7 +26,15 @@ from src.safety.intake import apply, read_profile
 from src.safety.registry import get_registry
 from src.safety.schemas import MemberProfile
 from src.supplements import finder
-from src.supplements.graph import IDISK, get_graph, listed_interaction, names, settings, taking
+from src.supplements.graph import (
+    IDISK,
+    NihLink,
+    get_graph,
+    listed_interaction,
+    names,
+    settings,
+    taking,
+)
 from src.supplements.models import above, get_guide, get_inventory
 
 NOTE = (
@@ -142,18 +150,24 @@ def _cautions(
 def _listed(
     items: list[Listing], text: str, kind: Literal["medicine", "person"], who: str
 ) -> list[Problem]:
-    """Interactions iDISK lists for supplements in the basket. NIH's own warnings come first."""
+    """Interactions NIH or iDISK lists for supplements here. The guide's warnings come first."""
     groups, contents, found = taking(text), get_graph().contents, []
     for p in items:
         for key in contents.get(p.sku, ()) if groups else ():
             hit = listed_interaction(key, groups, text)
             if hit and hit[1]:
                 group = who or settings().medicines[hit[0].to].name
-                said = f"iDISK lists an interaction between {names()[key][0]} and {group}."
+                row, name = hit[0], names()[key][0]
+                said = (
+                    f"NIH warns about taking {name} with {group}." if isinstance(row, NihLink)
+                    else f"iDISK lists an interaction between {name} and {group}."
+                )  # fmt: skip
                 if same := next((x for x in found if x.text == said), None):
                     same.skus.append(p.sku)
                     continue
-                found.append(Problem(kind=kind, level="ask", text=said, skus=[p.sku], url=IDISK))
+                quote, url = (row.quote, row.url) if isinstance(row, NihLink) else ("", IDISK)
+                found.append(Problem(kind=kind, level="ask", text=said, skus=[p.sku],
+                                     quote=quote, url=url))  # fmt: skip
     return found
 
 
