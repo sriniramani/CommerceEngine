@@ -208,7 +208,7 @@ def _person(items: list[Listing], about_me: str) -> list[Problem]:
             text = f"The label of {p.name} names {word}, which you are allergic to."
             found.append(Problem(kind="allergy", level="stop", text=text, skus=[p.sku]))
     if person.unknown and any(p.supplement for p in items):
-        text = f"I can't check {', '.join(person.unknown)} against these supplements."
+        text = f"I can't check {' or '.join(person.unknown)} against these supplements."
         found.append(Problem(kind="person", level="ask", text=text, skus=skus))
     return found
 

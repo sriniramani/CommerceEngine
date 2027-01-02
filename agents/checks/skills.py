@@ -117,7 +117,7 @@ def duplicates(
     check = guard.duplicates(cart, medications, registry)
     if unrecognized_medications and _medicines(cart, registry):
         check.advice.append(
-            f"We couldn't check this order against {', '.join(unrecognized_medications)}. Our "
+            f"We couldn't check this order against {' or '.join(unrecognized_medications)}. Our "
             "sources don't cover it. Ask a pharmacist before you use them together."
         )
     return _from_check(check, "NEEDS_CLINICIAN", cart)

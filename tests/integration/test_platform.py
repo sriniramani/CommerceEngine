@@ -418,6 +418,12 @@ def test_medicines_we_do_not_know_are_never_ignored(client):
     notes = str([r["result"]["advice"] for r in checked["report"]["runs"]])
     assert "couldn't check this order against zoloft" in notes
     assert member.ok("GET", "/api/session")["unchecked"] == ["zoloft"]
+    # "levothyroxine, a blood thinner" read as if the first were the second
+    both = Member(
+        client, is_pilot=False, self_check=[], allergies=[], medications="zoloft, xarelto"
+    )
+    notes = str([r["result"]["advice"] for r in both.cart(_2050=1)["report"]["runs"]])
+    assert "zoloft or " in notes
     member.ok("PUT", "/api/session/intake", {**PILOT, "allergies": [], "medications": "zolpidem"})
     assert member.cart(_1001=1)["report"]["verdict"] == "NEEDS_CLINICIAN"
     assert member.cart(_1344=1)["report"]["verdict"] == "PASS"  # bandages need no AME
