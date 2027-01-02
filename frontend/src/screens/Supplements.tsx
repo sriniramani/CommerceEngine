@@ -1,6 +1,7 @@
 import { type FormEvent, useState } from "react";
 import { type Session, api } from "../lib";
-import { Badge, Button, Notice, Panel, card, input } from "../ui";
+import { Badge, Button, Choice, Notice, Panel, card, input } from "../ui";
+import Plan from "./Plan";
 
 interface Node {
   id: string;
@@ -44,18 +45,34 @@ interface Answer {
   }[];
   steps: string[];
   notice: string;
+  // Answers from the nutrition textbook have these too.
+  quotes?: { number: number; text: string; page: number }[];
+  amounts?: { who: string; amount: string; source: string; url: string }[];
+  foods?: { food: string; serving: string; amount: string; nutrient: string; page: number }[];
+  seen?: { name: string; url: string; price: string }[];
 }
 
-const EXAMPLES = [
-  "Something for joints",
-  "Something for sleep that won't upset my stomach",
-  "Is ashwagandha effective for stress?",
-  "What supplements interact with blood thinners?",
-];
+const MODES = { graph: "Supplements", nutrition: "Food and nutrients", plan: "A nutrition plan" };
+type Mode = keyof typeof MODES;
+
+const EXAMPLES = {
+  graph: [
+    "Something for joints",
+    "Something for sleep that won't upset my stomach",
+    "Is ashwagandha effective for stress?",
+    "What supplements interact with blood thinners?",
+  ],
+  nutrition: [
+    "What should vegans watch for?",
+    "Which foods are high in iron?",
+    "How much calcium does a woman of 60 need?",
+    "Does vitamin C help iron absorption?",
+  ],
+};
 const COLUMNS = [
-  { title: "Your question, and what to watch", kinds: ["need", "topic", "medicine", "effect"] },
+  { title: "Your question, and what to watch", kinds: ["need", "topic", "group", "medicine", "point", "effect"] },
   { title: "Ingredients", kinds: ["ingredient"] },
-  { title: "Studies and products", kinds: ["study", "product"] },
+  { title: "Studies, foods and products", kinds: ["study", "helper", "food", "product"] },
 ];
 const FILL: Record<string, string> = {
   need: "#e6edfb",
@@ -65,6 +82,10 @@ const FILL: Record<string, string> = {
   ingredient: "#e2f1ec",
   study: "#f3eefb",
   product: "#fdf3de",
+  group: "#e6edfb",
+  point: "#e6edfb",
+  helper: "#e2f1ec",
+  food: "#eef6dc",
 };
 const WIDE = 270;
 const GAP = 120;
@@ -85,7 +106,7 @@ function lines(label: string): string[] {
 
 /** The links the answer walked. Every line is also listed in words, so nothing needs the picture. */
 function Graph({ nodes, edges }: { nodes: Node[]; edges: Edge[] }) {
-  const late: Record<string, number> = { medicine: 1, effect: 2, product: 2 };
+  const late: Record<string, number> = { medicine: 1, point: 1, effect: 2, food: 1, product: 2 };
   const place = new Map<string, [number, number]>();
   const columns = COLUMNS.map((c) => ({
     ...c,
@@ -181,6 +202,7 @@ export default function Supplements({
   session: Session;
   onClose: () => void;
 }) {
+  const [mode, setMode] = useState<Mode>("graph");
   const [text, setText] = useState("");
   const [answer, setAnswer] = useState<Answer>();
   const [error, setError] = useState("");
@@ -193,7 +215,7 @@ export default function Supplements({
     setBusy(true);
     setError("");
     try {
-      setAnswer(await api<Answer>("POST", "/api/supplements/graph", { question }));
+      setAnswer(await api<Answer>("POST", `/api/supplements/${mode}`, { question }));
     } catch (e) {
       setError((e as Error).message);
       setAnswer(undefined);
@@ -203,8 +225,24 @@ export default function Supplements({
   }
 
   return (
-    <Panel wide title="Supplements" onClose={onClose}>
-      <form
+    <Panel wide title="Supplements and nutrition" onClose={onClose}>
+      <div role="radiogroup" aria-label="What to look up" className="flex flex-wrap gap-2">
+        {Object.entries(MODES).map(([k, name]) => (
+          <Choice
+            key={k}
+            selected={mode === k}
+            onClick={() => {
+              setMode(k as Mode);
+              setAnswer(undefined);
+              setError("");
+            }}
+          >
+            {name}
+          </Choice>
+        ))}
+      </div>
+      {mode === "plan" && <Plan />}
+      {mode !== "plan" && <form
         className="flex gap-3"
         onSubmit={(e: FormEvent) => {
           e.preventDefault();
@@ -222,10 +260,10 @@ export default function Supplements({
         <Button type="submit" disabled={busy || !text.trim()}>
           {busy ? "Looking" : "Ask"}
         </Button>
-      </form>
-      {!answer && (
+      </form>}
+      {mode !== "plan" && !answer && (
         <div className="flex flex-wrap gap-2">
-          {EXAMPLES.map((q) => (
+          {EXAMPLES[mode].map((q) => (
             <Button key={q} kind="quiet" onClick={() => ask(q)}>
               {q}
             </Button>
@@ -238,7 +276,7 @@ export default function Supplements({
           : "You told us about no medicines or allergies. Add them to your answers for a safer check."}{" "}
         Supplements are not part of your benefit.
       </p>
-      <div aria-live="polite" className="space-y-6">
+      {mode !== "plan" && <div aria-live="polite" className="space-y-6">
         {error && <Notice tone="stop">{error}</Notice>}
         {answer && (
           <>
@@ -249,6 +287,43 @@ export default function Supplements({
                 </p>
               ))}
             </Notice>
+            {!!answer.amounts?.length && (
+              <section>
+                <h3 className="font-semibold">Daily amounts</h3>
+                <ul className="mt-3 space-y-1 text-sm leading-6">
+                  {answer.amounts.map((a) => (
+                    <li key={`${a.who} ${a.amount}`}>
+                      {a.who}: <strong>{a.amount}</strong>{" "}
+                      <a className={link} href={a.url} target="_blank" rel="noopener">
+                        {a.source}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+            {!!answer.quotes?.length && (
+              <section>
+                <h3 className="font-semibold">In the book's words</h3>
+                <ol className="mt-3 space-y-2 text-sm leading-6">
+                  {answer.quotes.map((q) => (
+                    <li key={q.number}>
+                      {q.number}. <q>{q.text}</q> Page {q.page}.
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )}
+            {!!answer.seen?.length && (
+              <p className="text-sm leading-6">
+                Seen for sale elsewhere:{" "}
+                {answer.seen.map((s) => (
+                  <a key={s.url} className={link} href={s.url} target="_blank" rel="noopener">
+                    {s.name}
+                  </a>
+                ))}
+              </p>
+            )}
             {answer.edges.length > 0 && (
               <section>
                 <h3 className="font-semibold">How we got there</h3>
@@ -328,7 +403,7 @@ export default function Supplements({
             <p className="text-sm text-slate-600">{answer.notice}</p>
           </>
         )}
-      </div>
+      </div>}
     </Panel>
   );
 }

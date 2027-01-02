@@ -154,13 +154,13 @@ export default function App() {
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-2">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between px-5 py-2">
           <span className="flex items-center gap-2 text-lg font-semibold tracking-tight">
             <ShieldCheck aria-hidden className="size-6 text-emerald-600" />
             SafeOTC
           </span>
           {session && !admin && (
-            <nav className="flex" aria-label="Tools">
+            <nav className="-mx-3 flex flex-wrap" aria-label="Tools">
               {!session.order && (
                 <button type="button" className={tool} onClick={() => setOpen("chat")}>
                   <MessageCircle aria-hidden className="size-4" />

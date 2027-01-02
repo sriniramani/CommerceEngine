@@ -20,7 +20,7 @@ it("needs the operator key", async () => {
   expect((await app.inject({ method: "POST", url: "/api/products/SUP-0127/page", headers: { authorization: "Bearer wrong" }, payload: { dryRun: true } })).statusCode).toBe(401);
 });
 it("lists and searches the whole catalog", async () => {
-  expect((await get("/api/products")).json().counts.products).toBe(1628);
+  expect((await get("/api/products")).json().counts.products).toBe(1652);
   const found = (await get("/api/products?q=nature%20made%20calcium&show=supplement")).json();
   expect(found.rows.map((r: { sku: string }) => r.sku)).toContain("SUP-0127");
   expect((await get("/api/products?show=nonsense")).statusCode).toBe(400);

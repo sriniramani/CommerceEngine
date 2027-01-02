@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Nutrition textbook graph (`src/supplements/nutrition*.py`): 157 quoted facts, 218 food amounts and 1,286 passages from *Human Nutrition: 2020 Edition* (CC BY 4.0) in one SQLite file, joined to the supplement graph. Answers name the page.
+- Nutrition plans (`src/supplements/plans.py`): daily amounts, two sample days, and a supplement only where food leaves a gap. Eight examples in `docs/nutrition-plans.md`.
+- 24 supplements for components the book teaches, 50 ingredients, 623 studies and two MCP tools.
 - HealthSpring 2026 OTC catalog (`data/catalog/`) and the ingestion that builds it from the booklet PDF (`src/catalog/`).
 - Sales Assistant tab (`src/sales/`): product search, cart, allowance tracking, benefit questions, order list PDF, and QA scoring of chats.
 - Creative Studio tab (`src/studio/`): strategist, copywriter, visual director, compliance auditor and project manager on LangGraph, human approval, and a ZIP with the web and print catalog.
@@ -62,6 +65,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- "My 6 year old", "in pregnancy" and "took a whole bottle of pills" now reach the safety checks in the finder, sales chat and voice agent.
+- "Vitamin B1" no longer matches "vitamin B12". 37 products lost a wrong thiamin tag.
+- The SafeOTC header fits on a phone.
+- A new supplement never takes an item number already in use.
 - The adult daily limit check now reads the magnesium or zinc itself, not the weight of the compound that holds it. This frees 12 products that were wrongly blocked. Without a daily value on the nutrient's own line, the larger number still counts.
 - The voice agent no longer takes "I'm calling from the car" plus a symptom the caller wants help with as a side effect. The 1,000 practice calls were written again, as the shop now offers more products.
 - Someone who takes a blood thinner now needs a clinician's agreement for products with melatonin, as NIH advises. Before, the shop could suggest a melatonin tablet first (`src/safety/guard.py`).

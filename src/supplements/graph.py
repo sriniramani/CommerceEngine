@@ -44,6 +44,9 @@ class More(BaseModel):
     name: str
     match: list[str]
     idisk: str = ""
+    unless: str = ""  # longer names that only look like this one
+    by_name: bool = False  # the product's own name counts, not only its ingredient list
+    part_of: str = ""  # the NIH entry that covers it
 
 
 class Medicines(BaseModel):
@@ -208,8 +211,13 @@ def _name_patterns() -> dict[str, re.Pattern[str]]:
 
 
 def ingredients_in(text: str) -> list[str]:
-    text = text.lower().replace("’", "'")
-    return [k for k, p in _name_patterns().items() if p.search(text)]
+    text, more = text.lower().replace("’", "'"), settings().more
+    found = []
+    for k, p in _name_patterns().items():
+        other = more[k].unless if k in more else ""
+        if p.search(re.sub(other, " ", text) if other else text):
+            found.append(k)
+    return found
 
 
 # ---- The graph --------------------------------------------------------------------------------
@@ -225,10 +233,11 @@ class Graph:
     def contents(self) -> dict[str, list[str]]:
         """Ingredients in each product: those with an NIH page, then the others we can name."""
         more = [k for k in names() if k not in get_guide().ingredients]
+        by_name = {k for k, m in settings().more.items() if m.by_name}
         out = {}
         for p in get_inventory().products:
             label = " | ".join(i.name for i in p.ingredients)
-            found = ingredients_in(label)
+            found = {*ingredients_in(label), *(by_name & {*ingredients_in(p.name)})}
             out[p.sku] = [*p.guide, *(k for k in more if k in found)]
         return out
 

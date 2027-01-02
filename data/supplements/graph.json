@@ -302,6 +302,18 @@
   ],
   "carnitine": [
    "DSI001859"
+  ],
+  "pectin": [
+   "DSI000775"
+  ],
+  "indoles": [
+   "DSI003257"
+  ],
+  "colostrum": [
+   "DSI000603"
+  ],
+  "stevia": [
+   "DSI007242"
   ]
  },
  "medicines": [
@@ -1328,6 +1340,14 @@
    "basis": ""
   },
   {
+   "of": "indoles",
+   "to": "enzymes",
+   "named": [
+    "Cytochrome P450 1A2"
+   ],
+   "basis": "lab"
+  },
+  {
    "of": "kudzu",
    "to": "diabetes",
    "named": [
@@ -1708,6 +1728,14 @@
     "Pentobarbital"
    ],
    "basis": ""
+  },
+  {
+   "of": "pectin",
+   "to": "statin",
+   "named": [
+    "Lovastatin"
+   ],
+   "basis": "people"
   },
   {
    "of": "peppermint",
@@ -2161,6 +2189,22 @@
     "Statins"
    ],
    "basis": ""
+  },
+  {
+   "of": "stevia",
+   "to": "blood_pressure",
+   "named": [
+    "Verapamil"
+   ],
+   "basis": "lab"
+  },
+  {
+   "of": "stevia",
+   "to": "diabetes",
+   "named": [
+    "antidiabetic drugs"
+   ],
+   "basis": "lab"
   },
   {
    "of": "taurine",
@@ -2845,6 +2889,12 @@
    "basis": ""
   },
   {
+   "of": "colostrum",
+   "to": "allergy",
+   "named": [],
+   "basis": ""
+  },
+  {
    "of": "coq10",
    "to": "appetite",
    "named": [],
@@ -3445,6 +3495,12 @@
    "basis": ""
   },
   {
+   "of": "indoles",
+   "to": "rash",
+   "named": [],
+   "basis": ""
+  },
+  {
    "of": "kudzu",
    "to": "appetite",
    "named": [],
@@ -3871,6 +3927,18 @@
    "basis": ""
   },
   {
+   "of": "pectin",
+   "to": "diarrhea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "pectin",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
    "of": "peppermint",
    "to": "nausea",
    "named": [],
@@ -4143,6 +4211,36 @@
   {
    "of": "st_johns_wort",
    "to": "sleepiness",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "stevia",
+   "to": "mood",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "stevia",
+   "to": "muscle",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "stevia",
+   "to": "nausea",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "stevia",
+   "to": "stomach",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "stevia",
+   "to": "tiredness",
    "named": [],
    "basis": ""
   },
@@ -4547,6 +4645,12 @@
   {
    "of": "cinnamon",
    "to": "sugar",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "colostrum",
+   "to": "digestion",
    "named": [],
    "basis": ""
   },
@@ -4965,6 +5069,12 @@
    "basis": ""
   },
   {
+   "of": "pectin",
+   "to": "cholesterol",
+   "named": [],
+   "basis": ""
+  },
+  {
    "of": "peppermint",
    "to": "digestion",
    "named": [],
@@ -5105,6 +5215,18 @@
   {
    "of": "st_johns_wort",
    "to": "stress",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "stevia",
+   "to": "heart",
+   "named": [],
+   "basis": ""
+  },
+  {
+   "of": "stevia",
+   "to": "sugar",
    "named": [],
    "basis": ""
   },

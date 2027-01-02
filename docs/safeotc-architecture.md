@@ -21,7 +21,7 @@ flowchart LR
   O --> W[Creative studio<br/>writer, designer, critic]
   W --> D
   API --> G[Supplement finder, evidence graph<br/>and basket check<br/>src/supplements, src/basket.py]
-  G --> SD[(1,000 supplements, 10,605 links<br/>data/supplements)]
+  G --> SD[(1,024 supplements, 12,885 links<br/>data/supplements)]
   O --> DB[(SQLite<br/>encrypted fields, audit chain)]
   O -.->|trace, after the answer| E[Evaluator<br/>evals/]
   E --> Q[Staff review queue]

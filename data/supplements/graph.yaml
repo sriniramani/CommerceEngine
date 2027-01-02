@@ -83,6 +83,59 @@ more:
   lions_mane: {name: Lion's mane, match: [lion's mane, lions mane, hericium]}
   zeaxanthin: {name: Zeaxanthin, match: [zeaxanthin]}
   bilberry: {name: Bilberry, match: [bilberry]}
+  # From the nutrition textbook (see nutrition.yaml).
+  # unless: longer names that only look like it.  by_name: a food powder, whose label panel lists
+  # nutrients and not the powder itself, so the product's own name counts too
+  manganese: {name: Manganese, match: [manganese]}
+  molybdenum: {name: Molybdenum, match: [molybdenum]}
+  phosphorus: {name: Phosphorus, match: [phosphorus]}
+  electrolytes: {name: Electrolytes, match: [electrolyte, ultima replenisher], by_name: true}
+  lactase: {name: Lactase, match: [lactase]}
+  lipase: {name: Lipase, match: [lipase]}
+  amylase: {name: Amylase, match: [amylase]}
+  pepsin: {name: Pepsin, match: [pepsin]}
+  pancreatin: {name: Pancreatin, match: [pancreatin, trypsin, chymotrypsin]}
+  ox_bile: {name: Ox bile, match: [ox bile, bile extract, bile salt, bile]}
+  glycine: {name: Glycine, match: [glycine, l-glycine], unless: '(?:di|tri)methyl[ -]?glycine|glycine propionyl'}
+  proline: {name: Proline, match: [proline, l-proline], unless: 'hydroxy[ -]?(?:l-)?proline'}
+  lysine: {name: Lysine, match: [lysine, l-lysine], idisk: Lysine}
+  methionine: {name: Methionine, match: [methionine, l-methionine], unless: 'adenosyl[ -]?(?:l-)?methionine'}
+  tryptophan: {name: Tryptophan, match: [tryptophan, l-tryptophan], unless: 'hydroxy[ -]?(?:l-)?tryptophan', idisk: L-Tryptophan}
+  phenylalanine: {name: Phenylalanine, match: [phenylalanine]}
+  histidine: {name: Histidine, match: [histidine]}
+  threonine: {name: Threonine, match: [threonine]}
+  valine: {name: Valine, match: [valine]}
+  isoleucine: {name: Isoleucine, match: [isoleucine]}
+  eaa: {name: Essential amino acids, match: [essential amino acid, eaa], by_name: true}
+  bcaa: {name: Branched-chain amino acids (BCAA), match: [branched-chain amino acid, branched chain amino acid, bcaa], by_name: true}
+  cysteine: {name: Cysteine, match: [cysteine, l-cysteine], unless: 'acetyl[ -]?(?:l[ -])?cysteine'}
+  glutathione: {name: Glutathione, match: [glutathione]}
+  ala: {name: Alpha-linolenic acid (ALA), match: [alpha-linolenic, alpha linolenic, linolenic acid], unless: 'gamma[ -]?linolenic acid'}
+  linoleic_acid: {name: Linoleic acid, match: [linoleic acid], unless: 'conjugated linoleic acids?'}
+  lecithin: {name: Lecithin, match: [lecithin, phosphatidylcholine, phosphatidyl choline]}
+  plant_sterols: {name: Plant sterols, match: [plant sterol, phytosterol, beta-sitosterol, beta sitosterol, stanol]}
+  pectin: {name: Pectin, match: [pectin]}
+  guar: {name: Guar fiber, match: [guar gum, guar fiber, sunfiber], by_name: true, part_of: fiber}
+  polyphenols: {name: Polyphenols, match: [polyphenol]}
+  flavonoids: {name: Flavonoids, match: [flavonoid, bioflavonoid, hesperidin, rutin]}
+  anthocyanins: {name: Anthocyanins, match: [anthocyanin, anthocyanidin, anthocyanoside]}
+  saponins: {name: Saponins, match: [saponin]}
+  indoles: {name: Indole-3-carbinol, match: [indole-3-carbinol, indole]}
+  lignans: {name: Lignans, match: [lignan], by_name: true}
+  whey: {name: Whey protein, match: [whey], by_name: true}
+  casein: {name: Casein, match: [casein], by_name: true}
+  soy_protein: {name: Soy protein, match: [soy protein], by_name: true}
+  egg_protein: {name: Egg white protein, match: [egg white], by_name: true}
+  colostrum: {name: Colostrum, match: [colostrum]}
+  lactoferrin: {name: Lactoferrin, match: [lactoferrin]}
+  ribose: {name: D-ribose, match: [d-ribose, ribose]}
+  nadh: {name: NADH, match: [nadh, nicotinamide adenine dinucleotide hydride]}
+  chlorophyll: {name: Chlorophyll, match: [chlorophyll, chlorophyllin]}
+  stevia: {name: Stevia, match: [stevia], by_name: true}
+  xylitol: {name: Xylitol, match: [xylitol]}
+  ketones: {name: Ketone salts (BHB), match: [beta-hydroxybutyrate, hydroxybutyrate, bhb, ketone], unless: 'raspberry ketones?'}
+  yeast: {name: Brewer’s and nutritional yeast, match: [brewer's yeast, brewers yeast, nutritional yeast], by_name: true}
+  wheat_germ_oil: {name: Wheat germ oil, match: [wheat germ oil]}
 
 # The names iDISK uses for entries in guide.yaml, where they differ.
 idisk:

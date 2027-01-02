@@ -48,7 +48,10 @@ Verdict = Literal["supports", "contradicts", "mixed", "unclear", ""]
 
 class Node(BaseModel):
     id: str
-    kind: Literal["you", "need", "ingredient", "medicine", "effect", "study", "topic", "product"]
+    kind: Literal[
+        "you", "need", "ingredient", "medicine", "effect", "study", "topic", "product",
+        "group", "point", "helper", "food",
+    ]  # the last four come from the nutrition textbook  # fmt: skip
     label: str
     held: bool = False
 

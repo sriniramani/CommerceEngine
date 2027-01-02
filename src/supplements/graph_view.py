@@ -13,19 +13,28 @@ from textwrap import wrap
 from src.supplements.graph_rag import Answer, Node
 
 COLUMNS = (
-    ("The question, and what to watch", ("need", "topic", "medicine", "effect")),
+    ("The question, and what to watch", ("need", "topic", "group", "medicine", "point", "effect")),
     ("Ingredients", ("ingredient",)),
-    ("Studies and products", ("study", "product")),
+    ("Studies, foods and products", ("study", "helper", "food", "product")),
 )
 WIDE, GAP, HIGH, SPACE, TOP, MOST = 270, 120, 46, 12, 52, 9
-ORDER = {"medicine": 1, "effect": 2, "product": 2}  # the later kinds in a column
+ORDER = {
+    "medicine": 1,
+    "effect": 2,
+    "point": 1,
+    "food": 1,
+    "product": 2,
+}  # the later kinds in a column
 INK, SOFT, LINE, PAPER = "#1d2a33", "#53636e", "#9aa8b1", "#ffffff"
 WARN, FILL = "#b3261e", {
     "you": "#e8edf1", "medicine": "#fdeceb", "effect": "#fdeceb", "ingredient": "#e2f1ec",
     "need": "#e6edfb", "topic": "#e6edfb", "study": "#f3eefb", "product": "#fdf3de",
+    "group": "#e6edfb", "point": "#e6edfb", "helper": "#e2f1ec", "food": "#eef6dc",
 }  # fmt: skip
 KIND = {"study": "Study", "product": "Product", "medicine": "Medicine", "effect": "Side effect",
-        "need": "Need", "topic": "Topic", "ingredient": "Ingredient", "you": ""}  # fmt: skip
+        "need": "Need", "topic": "Topic", "ingredient": "Ingredient", "you": "",
+        "group": "People", "point": "What it does", "helper": "Nutrient",
+        "food": "Food"}  # fmt: skip
 
 
 def _box(node: Node, x: int, y: int) -> str:

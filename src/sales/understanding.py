@@ -49,9 +49,17 @@ class Understanding(BaseModel):
     label_filter: tuple[str, ...] = ()
 
 
+# "took a whole bottle of iron pills" or "swallowed 30 gummies", but not "took 30 mg tablets".
+SWALLOWED = (
+    r"\b(?:took|taken|swallowed|ate|drank)\b[^.?!]{0,25}\b(?:"
+    r"(?:whole|entire|full) (?:bottle|pack(?:age|et)?|box|strip)|"
+    r"all (?:of )?(?:the|my|his|her|their) (?:\w+ )?(?:pills|tablets|capsules|gummies|medicine)|"
+    r"(?:\d{2,}|a handful of|a lot of) (?!m?c?g\b|iu\b|ml\b)(?:\w+ )?"
+    r"(?:pills|tablets|capsules|gummies|softgels))"
+)
 _EMERGENCY = re.compile(
     r"chest pain|heart attack|stroke\b|can(?:'|no)?t breathe|trouble breathing|overdos|"
-    r"took too many|unconscious|passed out|suicid|kill myself|hurt myself|"
+    r"took too many|" + SWALLOWED + r"|unconscious|passed out|suicid|kill myself|hurt myself|"
     r"severe(?:ly)? bleeding|throat is closing",
     re.I,
 )

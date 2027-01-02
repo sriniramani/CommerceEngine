@@ -10,14 +10,15 @@ when you give it a login (SP_API_* settings). Its web pages are never scraped.
 from __future__ import annotations
 
 import sys
-from typing import Any
+from typing import Any, Literal
 
 from mcp.server.fastmcp import FastMCP
+from pydantic import ValidationError
 
 from src import basket
 from src.products import get_products
 from src.publisher import amazon
-from src.supplements import finder
+from src.supplements import finder, nutrition_rag, plans
 from src.supplements.graph import get_graph
 from src.supplements.graph_rag import ask
 from src.supplements.label_store import LabelStore, StoreMissingError
@@ -137,6 +138,39 @@ def ask_supplement_graph(question: str, about_person: str = "") -> dict[str, Any
     holds the links walked (nodes, edges), quoted studies, and what was held back and why.
     """
     return ask(question, about_person).model_dump()
+
+
+@mcp.tool()
+def ask_nutrition_textbook(question: str, about_person: str = "") -> dict[str, Any]:
+    """Answer from an open nutrition textbook: what a nutrient does, which foods hold it, how much
+    a day, who runs short, what helps or blocks its uptake. Every quote comes with its page.
+
+    Put the diet and allergies in about_person to fit the foods to them.
+    """
+    return nutrition_rag.ask(question, about_person).model_dump()
+
+
+@mcp.tool()
+def make_nutrition_plan(
+    age: int,
+    sex: Literal["man", "woman"],
+    diet: Literal["everything", "vegetarian", "vegan"] = "everything",
+    goals: list[Literal["bones", "immune", "digestion", "training"]] | None = None,
+    about_person: str = "",
+    monthly_budget: float | None = None,
+) -> dict[str, Any]:
+    """A food-first plan for one adult of 19 or older: daily amounts, two sample days, and a
+    supplement only where the food leaves a gap. Refers pregnancy and kidney or liver disease to
+    a clinician. Put medicines, conditions and allergies in about_person.
+    """
+    try:
+        request = plans.PlanRequest(
+            age=age, sex=sex, diet=diet, goals=goals or [], about_me=about_person,
+            monthly_budget=monthly_budget,
+        )  # fmt: skip
+    except ValidationError as e:
+        return {"error": "; ".join(f"{x['loc'][0]}: {x['msg']}" for x in e.errors())}
+    return plans.make(request).model_dump()
 
 
 @mcp.tool()

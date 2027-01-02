@@ -10,12 +10,13 @@ import gradio as gr
 
 from src import basket
 from src.products import get_products
-from src.supplements import finder
+from src.supplements import finder, nutrition_rag, plans
 from src.supplements.graph import get_graph
 from src.supplements.graph_rag import ask
 from src.supplements.graph_view import draw
 from src.supplements.market import get_market
 from src.supplements.models import get_inventory
+from src.supplements.nutrition import DIETS, get_nutrition
 from src.supplements.updates import get_updates
 
 logger = logging.getLogger(__name__)
@@ -125,6 +126,63 @@ def explore(question: str, about: str) -> tuple[str, str, str]:
     return a.text.replace("\n", "\n\n"), draw(a) + offers, "\n".join(
         f"\n{x}\n" if not x.startswith("-") else x for x in lines
     )  # fmt: skip
+
+
+def _table(head: str, rows: list[str]) -> str:
+    return f"{head}\n|{'---|' * (head.count('|') - 1)}\n" + "\n".join(rows)
+
+
+def read_book(question: str, about: str) -> tuple[str, str, str]:
+    """An answer from the textbook: the text, the picture and products, then pages and amounts."""
+    if not question.strip():
+        return "Type a question.", "", ""
+    try:
+        a = nutrition_rag.ask(question, about)
+    except Exception:
+        logger.exception("The nutrition graph failed")
+        return "Something went wrong. Please try again.", "", ""
+    parts = []
+    if a.amounts:
+        rows = [f"| {t.who} | {t.amount} | {t.basis} | [{t.source}]({t.url}) |" for t in a.amounts]
+        parts.append(_table("| Who | A day | Basis | Source |", rows))
+    if a.foods:
+        rows = [f"| {f.food} | {f.serving} | {f.amount} | {f.nutrient} | {f.page} |"
+                for f in a.foods]  # fmt: skip
+        parts.append(_table("| Food | Serving | Amount | Nutrient | Page |", rows))
+    if a.quotes:
+        parts.append("#### In the book's words")
+        parts.append("\n".join(f'{q.number}. "{q.text}" Page {q.page}.' for q in a.quotes))
+    if a.seen:
+        parts.append(
+            "\n".join(f"- Seen for sale: {_link(s.name, s.url)} {s.price}" for s in a.seen)
+        )
+    if a.paths:
+        paths = "\n".join(f"- {p}" for p in dict.fromkeys(a.paths))
+        parts.append(f"#### Links walked\n\n{paths}")
+    if a.steps:
+        parts.append(f"#### Steps\n\n{' → '.join(a.steps)}")
+    parts.append(f"_{a.notice}_")
+    offers = "".join(_offer(o) for o in a.offers)
+    if offers:
+        offers = f"<h4>Products that contain it</h4>{offers}"
+    return a.text.replace("\n", "\n\n"), draw(a) + offers, "\n\n".join(parts)
+
+
+def build_plan(
+    age: float | None, sex: str, diet: str, goals: list[str], budget: float | None, about: str
+) -> str:
+    """A nutrition plan as Markdown."""
+    if age is None or not 19 <= age <= 120:
+        return "Plans are for adults of 19 to 120. Type an age."
+    try:
+        request = plans.PlanRequest(
+            age=int(age), sex=sex, diet=diet, goals=goals or [], about_me=(about or "")[:500],
+            monthly_budget=min(budget, 1000) if budget else None,
+        )  # fmt: skip
+        return plans.as_markdown(plans.make(request))
+    except Exception:
+        logger.exception("The nutrition plan failed")
+        return "Something went wrong. Please try again."
 
 
 VERDICTS = {
@@ -240,6 +298,34 @@ def build_supplement_finder_tab() -> None:
         found, picture, sources = gr.Markdown(), gr.HTML(), gr.Markdown()
         for event in (walk.click, asked.submit):
             event(explore, [asked, about], [found, picture, sources])
+    with gr.Accordion("Ask the nutrition textbook", open=False):
+        book = get_nutrition()
+        have = book.size()
+        gr.Markdown(
+            f"{have['facts']} checked facts, {have['food_amounts']} food amounts and "
+            f"{have['passages']:,} passages from [{book.about['title']}]({book.about['url']}). "
+            "Every answer names its page."
+        )
+        query = gr.Textbox(label="Question", placeholder="What should vegans watch for?")
+        look = gr.Button("Ask the textbook")
+        said, drawn, pages = gr.Markdown(), gr.HTML(), gr.Markdown()
+        for event in (look.click, query.submit):
+            event(read_book, [query, about], [said, drawn, pages])
+    with gr.Accordion("Build a nutrition plan", open=False):
+        gr.Markdown("For adults. Food comes first. Health details come from above.")
+        with gr.Row():
+            age = gr.Number(label="Age", value=40, minimum=19, maximum=120, precision=0)
+            sex = gr.Radio(["woman", "man"], label="Daily amounts for a", value="woman")
+            diet = gr.Radio([*DIETS], label="Eats", value="everything")
+        with gr.Row():
+            names = [(g.name, k) for k, g in book.goals.items()]
+            goals = gr.CheckboxGroup(names, label="Goals")
+            budget = gr.Number(
+                label="Supplement budget a month, in dollars (0 for no limit)", minimum=0
+            )
+        plan = gr.Button("Build the plan")
+        planned = gr.Markdown()
+        plan.click(build_plan, [age, sex, diet, goals, budget, about], planned)
     with gr.Accordion("Check products together", open=False):
         gr.Markdown("SUP- numbers or HealthSpring item numbers. Health details come from above.")
         numbers = gr.Textbox(label="Product numbers", placeholder="SUP-0253, 1879")

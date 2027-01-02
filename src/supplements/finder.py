@@ -75,10 +75,11 @@ ASK_FIRST = (
     "Do you take any medicines, have a health condition or allergy, or have surgery planned? "
     "Tell me and I will check the NIH warnings."
 )
-_PREGNANT = re.compile(r"\bpregnant\b|\bduring (?:my )?pregnancy|breast ?-?feed|\bnursing\b", re.I)
+_PREGNANT = re.compile(r"\bpregnan(?:t|cy|cies)\b|breast ?-?feed|\bnursing\b", re.I)
 _CHILD = re.compile(
     r"\b(?:\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten)[- ]"
-    r"(?:year[- ]old (?:son|daughter|boy|girl|kid|child)|months?[- ]old)|\bteen(?:ager)?s?\b",
+    r"(?:year[- ]old (?:son|daughter|boy|girl|kid|child)|months?[- ]old)|"
+    r"(?<![\d.])(?:[1-9]|1[0-7])[- ](?:years?|yrs?|yr)[- ]old\b|\bteen(?:ager)?s?\b",
     re.I,
 )
 _DROP_MEDICINE = re.compile(
@@ -239,7 +240,8 @@ def _vectors() -> tuple[list[str], np.ndarray] | None:
 
 def _has(word: str, text: str) -> bool:
     stem = re.escape(word.lower().removesuffix("s"))
-    return bool(re.search(rf"(?<![a-z]){stem}(?:s|es)?(?![a-z])", text))
+    end = r"(?!\d)" if stem[-1:].isdigit() else ""  # "vitamin b1" isn't in "vitamin b12"
+    return bool(re.search(rf"(?<![a-z]){stem}{end}(?:s|es)?(?![a-z])", text))
 
 
 def purposes_by_words(text: str, guide: Guide) -> list[str]:
@@ -374,7 +376,13 @@ def _named(key: str, person: Person) -> list[str]:
 
 
 def covered(product: Supplement, guide: Guide) -> bool:
-    """True when every active ingredient has an NIH entry, so every one can be checked."""
+    """True when every active ingredient has an NIH entry, so every one can be checked.
+
+    The label of a food powder such as casein lists its vitamins and not the powder itself."""
+    more = settings().more
+    powders = [more[k] for k in ingredients_in(product.name) if k in more and more[k].by_name]
+    if any(m.part_of not in product.guide for m in powders):
+        return False
     words = [m for key in product.guide for m in guide.ingredients[key].match]
     return bool(product.guide) and all(
         any(_has(w, i.name.lower()) for w in words) for i in product.ingredients

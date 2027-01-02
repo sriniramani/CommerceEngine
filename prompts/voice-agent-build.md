@@ -11,7 +11,7 @@ compliant in every turn.
 
 ## Use what is here
 
-- `data/supplements/supplements.json`: 1,000 supplements with price, stock, label facts and `claims`.
+- `data/supplements/supplements.json`: 1,024 supplements with price, stock, label facts and `claims`.
   Sell only those `src/supplements` marks as offerable. Never sell one over an adult daily limit.
 - `data/catalog/`: the 628 items of the HealthSpring 2026 OTC catalog.
 - `data/supplements/guide.yaml`: words for medicines, conditions and people who need a pharmacist.

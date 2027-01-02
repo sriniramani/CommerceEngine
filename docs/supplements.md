@@ -1,10 +1,12 @@
 # Supplements: inventory, finder and data store
 
-Six parts share the same facts:
+Eight parts share the same facts:
 
-- **Inventory**: 1,000 supplements sold in the US, in `data/supplements/supplements.json`.
+- **Inventory**: 1,024 supplements sold in the US, in `data/supplements/supplements.json`.
 - **Finder**: matches a need to ingredients and products, with the source of every claim.
 - **Evidence graph**: joins needs, ingredients, medicines, studies and products, and shows the path.
+- **Nutrition textbook**: answers food and nutrient questions from an open textbook, with the page.
+- **Nutrition plans**: daily amounts, sample days, and a supplement only where food leaves a gap.
 - **Basket check**: looks at several products together.
 - **FDA updates**: recalls, hidden-drug warnings and news, read with Firecrawl.
 - **Data store**: an MCP server that lets other agents look up 121,959 supplement labels.
@@ -16,11 +18,12 @@ This is general information, not medical advice.
 
 | Fact | Source |
 |---|---|
-| Name, price, stock, picture, store page | The public product feeds of 15 US stores, read on 2026-12-30 |
+| Name, price, stock, picture, store page | The public product feeds of US stores, read on 2026-12-30. Items added for the textbook were read on 2027-01-01 |
 | Ingredients, directions, warnings | NIH Dietary Supplement Label Database, matched by exact barcode |
 | Uses and risks | 167 quotes from NIH pages (NCCIH and MedlinePlus), each checked word for word |
 | Star rating, number of reviews, California warnings, and label facts NIH left out | Each product's own store page, read on 2026-12-30 |
-| Adult daily limits | Health Canada's copy of the National Academies table |
+| What nutrients do, food amounts, who runs short | *Human Nutrition: 2020 Edition*, each quote checked word for word |
+| Adult daily amounts and limits | Health Canada's copy of the National Academies tables |
 
 **What the list is not:**
 
@@ -44,7 +47,8 @@ SafeOTC.
    amount checked is the nutrient's own, such as 60 mg of magnesium, not the 400 mg of magnesium
    glycinate that holds it. If the label gives no daily value for the nutrient itself, the larger
    number is used. For the rest, only products whose ingredients the guide covers can be offered:
-   356 in all.
+   342 in all. Food powders such as whey are left out, because their labels list the vitamins in them
+   and not the powder.
 5. A model may word the answer from the quotes. If its answer strays from them, the quotes are shown
    instead.
 
@@ -83,13 +87,13 @@ the **Supplements** button in the SafeOTC shop, and at `POST /api/supplements/gr
 
 | In the graph | Count | Source |
 |---|---|---|
-| Products | 1,000 | The inventory |
-| Ingredients | 131 | Label records |
+| Products | 1,024 | The inventory |
+| Ingredients | 181 | Label records |
 | Needs and study topics | 39 | NIH pages and our own list |
 | Medicines and conditions | 36 | NIH cautions and iDISK |
 | Side effects | 25 | iDISK |
-| Studies, 2015 to 2027 | 2,316 | PubMed: the reference and one sentence of the conclusion |
-| Links | 10,605 | Each one names its source |
+| Studies, 2015 to 2027 | 2,939 | PubMed: the reference and one sentence of the conclusion |
+| Links | 12,885 | Each one names its source |
 
 How a question is answered:
 
@@ -109,7 +113,7 @@ Choices worth knowing:
   148 ingredients to cancer, so they are kept as "listed for" and never lead to a product.
 - A research question gets studies and no products, so a study never works as a claim for an item on
   sale. A direction such as "most point to a benefit" needs at least three studies.
-- iDISK added 93 interactions that the NIH cautions did not flag.
+- When first joined, iDISK added 93 interactions that the NIH cautions did not flag.
 - No model writes the answer. The only model call turns the question into a vector.
 
 `python -m evals.supplements.graph` asks 35 questions, and all pass. They were written with the
@@ -124,6 +128,80 @@ FOLDER`, then `vectors`.
 [supplements-rag](https://github.com/LOsioChico/supplements-rag) (MIT). Interactions and side effects
 come from [iDISK 2.0](https://github.com/houyurain/iDISK2.0) (Apache-2.0; JMIR 2025;27:e67677), which
 draws on Memorial Sloan Kettering's herb database. That database's text is not copied here.
+
+## Nutrition textbook (a second graph)
+
+The book is [Human Nutrition: 2020 Edition](https://pressbooks.oer.hawaii.edu/humannutrition2/) by
+the University of Hawaiʻi at Mānoa, under CC BY 4.0. It is stored in one SQLite file,
+`data/supplements/nutrition.sqlite`, and uses the same ingredient names as the evidence graph, so an
+answer can go on to products and medicine warnings.
+
+| In the database | Count |
+|---|---|
+| Nutrients and components | 76 |
+| Facts, each with a quote and a page | 157 |
+| Food amounts from the book's tables | 218 |
+| Daily amounts by age and sex | 224 |
+| Passages to search, with stored vectors | 1,286 |
+
+The links are: what a nutrient does, what too little or too much can cause, who runs short of it, what
+helps or blocks its uptake, and which foods hold it. A person picked them from the book's text and
+`nutrition.yaml` holds them. The build stops if a quote is not word for word on its page.
+
+How a question is answered:
+
+1. **Gate.** The same rules as the evidence graph.
+2. **Link.** Find the nutrients, groups of people and signs in the question.
+3. **Walk.** Follow the links the question asks for, such as group → nutrient → food.
+4. **Read.** With no link to follow, search the passages by words and by meaning, and quote them.
+5. **Products.** Only when asked for, and only as what they contain. Never next to what a shortage can
+   cause. With nothing in the book, it says so.
+
+Ask under **Ask the nutrition textbook** on the Supplement Finder tab, under **Food and nutrients** in
+the SafeOTC shop, or at `POST /api/supplements/nutrition`.
+
+`python -m evals.supplements.nutrition` asks 45 questions. On the first run 40 were right. One miss
+was a wrong expectation and four were real, three of them safety gaps in the gate that every module
+shares: "my 6 year old", "in pregnancy" and "I took a whole bottle". All 45 pass now, with and without
+a key, so the set no longer measures new questions.
+
+### What the book added to the shelf
+
+Every component the book teaches was looked up with a web search on 2027-01-01. Where a US store sells
+it and NIH holds the label for that exact barcode, one product was added.
+
+- **24 products added**, SUP-1004 to SUP-1027, such as lactase, pancreatin, manganese, tryptophan,
+  plant sterols, pectin, colostrum and an electrolyte drink. The graph gained 50 ingredients.
+- **10 seen for sale but not added**, such as molybdenum and threonine alone, because no NIH label
+  matched. They are named with a link only when asked about, and never offered or used in a plan.
+- **Left out on purpose**, with the reason in `nutrition.yaml`: phosphorus alone (mainly on
+  prescription), fluoride, and a ketone powder with 2,483 mg of potassium a serving, among others.
+
+The book's table linking plant chemicals to cancer is not used.
+
+## Nutrition plans
+
+`python -m src.supplements.plans --age 32 --sex woman --diet vegan`, **Build a nutrition plan** on the
+tab, **A nutrition plan** in the shop, or `POST /api/supplements/plan`. Eight made-up people are in
+[nutrition-plans.md](nutrition-plans.md).
+
+1. Pregnancy, children, kidney or liver disease, cancer and eating disorders get no plan, only advice
+   to see a clinician or dietitian.
+2. Look up the daily amounts for the person's age and sex.
+3. List what the book says people like this run short of, with its words and page.
+4. Choose two sample days from the book's food tables, within the diet, the allergies and the adult
+   limits. One has fish, for two days a week.
+5. Suggest a supplement only if step 3 names the nutrient **and** the days give less than 75% of it. It
+   must pass the finder's checks and the basket check. Food and supplement together must stay within
+   the adult limit.
+6. List what to ask a pharmacist or doctor. Iron and potassium are never suggested.
+
+Limits to know: the tables list only some foods for each nutrient, so the shares are too low. Calories,
+body weight and activity are not counted. No dietitian has reviewed the plans. One should before real
+use.
+
+To rebuild the database: `python -m src.supplements.nutrition_build book --pdf BOOK.pdf` (needs
+`pdftotext`), then `vectors`.
 
 ## Basket check and other stores' prices
 
@@ -154,9 +232,9 @@ python -m src.supplements.details --work FOLDER [--pages export.jsonl]
 | Label warning | 3 of 33 | 27 Doctor's Best items: neither NIH nor the store prints one. 3 MegaFood items: not confirmed |
 | Other ingredients | 0 of 14 | 11 list none on NIH's record or the store page. 3 not confirmed |
 | Directions | 1 of 1, read from the label photo | None |
-| Rating and number of reviews | 809 of 1,000 | The other stores show none for the item, or do not allow automated reading |
+| Rating and number of reviews | 809 of 1,024 | The other stores show none for the item, or do not allow automated reading |
 | California warning | 72 found | The rest show none on the store page. That does not prove none is needed |
-| Amazon number (ASIN) | 0 of 1,000 | Only Amazon gives it. No store page lists one |
+| Amazon number (ASIN) | 0 of 1,024 | Only Amazon gives it. No store page lists one |
 
 - NIH's record is never replaced. `filled` names the source of each added fact, and `not_stated`
   lists what neither source prints.
@@ -183,7 +261,7 @@ which FDA found hidden drugs in the past year, and 4 news items. The result is i
 `data/supplements/updates.json`, in FDA's words, with a link for each.
 
 - A product that a recall may cover, by barcode or by brand and name, is not offered or sold. None
-  of the 1,000 products matched.
+  of the 1,024 products matched.
 - If someone asks about a product FDA has warned about, the finder gives FDA's link and offers
   nothing.
 - The run stops if FDA's list is longer than what was read, so a partial list is never saved as a
@@ -210,6 +288,8 @@ python -m src.supplements.mcp_server --stdio          # or without --stdio, over
 | `get_ingredient_guide` | NIH quotes on uses and risks |
 | `match_supplements_to_need` | The finder |
 | `ask_supplement_graph` | The evidence graph: an answer, its path, studies and held-back items |
+| `ask_nutrition_textbook` | An answer from the textbook, with pages |
+| `make_nutrition_plan` | A food-first plan for one adult |
 | `check_together` | The basket check |
 | `find_cheaper_match` | Items with the same ingredient for less |
 | `get_fda_updates` | The newest FDA recalls, warnings and news |
@@ -226,10 +306,11 @@ is not proof that a product is legal. The newest label is from 2025-09-25.
 
 ## Known gaps
 
-- The basket check adds one serving of each product. It can't count food or products not named.
+- The basket check adds one serving of each product. It can't count food or products not named. A plan
+  does count the food in its own sample days.
 - Study labels come from fixed rules and are sometimes wrong. Read the linked study.
 - NIH's record gives no number for 40 nutrients on 25 products. They show as "amount not listed", and
   the daily limit check cannot see them.
-- The guide covers 53 ingredients with an NIH use. The graph knows 78 more for interactions and
+- The guide covers 53 ingredients with an NIH use. The graph knows 128 more for interactions and
   studies, but does not recommend them.
 - No pharmacist has reviewed the guide. One should before real use.

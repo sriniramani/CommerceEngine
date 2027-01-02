@@ -18,10 +18,10 @@ from src.supplements.models import get_guide, get_inventory
 from src.voice import shop
 
 
-def test_inventory_has_1000_unique_real_records():
+def test_inventory_has_1024_unique_real_records():
     products = get_inventory().products
-    assert len(products) == 1000
-    assert len({p.sku for p in products}) == len({p.barcode for p in products}) == 1000
+    assert len(products) == 1024
+    assert len({p.sku for p in products}) == len({p.barcode for p in products}) == 1024
     for p in products:
         assert p.price_cents > 0 and p.ingredients and p.label_id
         assert p.image_url.startswith("https://") and p.product_url.startswith("https://")
@@ -251,7 +251,8 @@ def test_mcp_server_has_only_reading_tools():
                      "get_ingredient_guide",
                      "match_supplements_to_need", "get_amazon_listing",
                      "get_fda_updates", "check_together", "find_cheaper_match",
-                     "ask_supplement_graph"}  # fmt: skip
+                     "ask_supplement_graph", "ask_nutrition_textbook",
+                     "make_nutrition_plan"}  # fmt: skip
 
 
 def test_amazon_lookup_by_barcode(monkeypatch):

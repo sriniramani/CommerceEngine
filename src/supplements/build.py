@@ -40,6 +40,7 @@ from src.supplements.models import (
     Inventory,
     LabelIngredient,
     Supplement,
+    get_inventory,
     load_guide,
 )
 
@@ -214,11 +215,12 @@ def read_labels(path: Path, wanted: set[str]) -> dict[str, dict[str, Any]]:
 def guide_keys(names: list[str], guide: Guide) -> list[str]:
     """Guide entries named on the label. Whole words only, so "iron" is not found in "environ"."""
     text = " | ".join(names).lower()
-    return [
-        key
-        for key, entry in guide.ingredients.items()
-        if any(re.search(rf"(?<![a-z]){re.escape(m.lower())}(?![a-z])", text) for m in entry.match)
-    ]
+
+    def found(match: str) -> bool:
+        end = r"(?![a-z\d])" if match[-1].isdigit() else r"(?![a-z])"  # B1 is not in B12
+        return bool(re.search(rf"(?<![a-z]){re.escape(match.lower())}{end}", text))
+
+    return [k for k, entry in guide.ingredients.items() if any(map(found, entry.match))]
 
 
 def ingredients(label: dict[str, Any]) -> list[LabelIngredient]:
@@ -341,6 +343,80 @@ def asins(path: Path | None) -> dict[str, str]:
     return {k: v for k, v in found.items() if len(k) >= 9 and re.fullmatch(r"[A-Z0-9]{10}", v)}
 
 
+NO_LABEL = "no NIH label with this barcode"
+REPEAT = "repeat, no ingredients, or excluded for safety"
+OTHER_ITEM = "the store's page is for another product"
+
+
+def record(
+    o: dict[str, Any], label: dict[str, Any], guide: Guide, asin: str | None = None
+) -> Supplement | str:
+    """One store offer joined to its NIH label, or why it is left out."""
+    listed = ingredients(label)
+    names = [i.name for i in listed]
+    statements: dict[str, list[str]] = label["statements"]
+    everything = " ".join([label["Product Name"], *names, *statements.get("Formulation", [])])
+    if not names or LEFT_OUT.search(everything) or concerns(everything):
+        return REPEAT
+    if not same_item(label["Product Name"], label["Brand Name"], f"{o['title']} {o['handle']}"):
+        return OTHER_ITEM
+    said = [s for v in statements.values() for s in v]
+    marks = {clean(m.group()).lower() for s in said for m in DIET.finditer(s)}
+    return Supplement(
+        sku="SUP-0000",
+        name=clean(label["Product Name"]),
+        brand=clean(label["Brand Name"]),
+        form=form(label["Supplement Form [LanguaL]"]),
+        size=pack_size(count(label["Net Contents"]), o["title"]),
+        price_cents=o["price"],
+        price_date=o["read"],
+        in_stock=o["in_stock"],
+        store=o["store"].removeprefix("www."),
+        store_best_seller=o["best"],
+        product_url=f"https://{o['store']}/products/{o['handle']}",
+        image_url=o["image"],
+        barcode=o["code"].zfill(12),
+        label_id=label["DSLD ID"],
+        asin=asin,
+        serving_size=count(label["Serving Size"]),
+        ingredients=listed,
+        other_ingredients=label["other"],
+        suggested_use=clean(label["Suggested Use"]),
+        precautions=" ".join(dict.fromkeys(statements.get("Precautions", []))),
+        label_claims=allowed_claims(said),
+        label_marks=sorted(marks),
+        guide=guide_keys(names, guide),
+        for_children=bool(CHILDREN.search(f"{label['Brand Name']} {label['Product Name']}")),
+    )
+
+
+def add(work: Path, codes: list[str]) -> list[str]:
+    """Append products to the inventory by barcode, under the same rules. Returns what it could
+    not add. Existing numbers never change."""
+    inventory, guide = get_inventory(), load_guide()
+    have = {digits(p.barcode) for p in inventory.products}
+    wanted = {digits(c) for c in codes} - have
+    found = [o for o in candidates(work) if o["code"] in wanted]
+    offers = {o["code"]: o for o in sorted(found, key=lambda o: (o["in_stock"], -o["price"]))}
+    labels = read_labels(work / "dsld.zip", set(offers)) if offers else {}
+    new, problems = [], [f"{c}: {NO_LABEL}" for c in sorted(wanted - set(labels))]
+    for code in (c for c in map(digits, codes) if c in labels):
+        made = record(offers[code], labels[code], guide)
+        if isinstance(made, str):
+            problems.append(f"{code}: {made}")
+        else:
+            # Not the count: retired numbers leave gaps, and a number is never used twice.
+            number = max(int(p.sku[4:]) for p in [*inventory.products, *new]) + 1
+            new.append(made.model_copy(update={"sku": f"SUP-{number:04d}"}))
+    save(inventory.model_copy(update={"products": [*inventory.products, *new]}))
+    return problems
+
+
+def save(inventory: Inventory) -> None:
+    text = inventory.model_dump_json(indent=1, exclude_defaults=True) + "\n"
+    (DATA_DIR / "supplements.json").write_text(text, "utf-8", newline="\n")
+
+
 def build(work: Path, size: int, amazon: Path | None = None) -> Inventory:
     work.mkdir(parents=True, exist_ok=True)
     guide = load_guide()
@@ -355,53 +431,15 @@ def build(work: Path, size: int, amazon: Path | None = None) -> Inventory:
     found, seen, left_out = [], set(), Counter[str]()
     for o in sorted(offers, key=lambda o: (not o["best"], not o["in_stock"])):
         label = labels.get(o["code"])
-        if label is None:
-            left_out["no NIH label with this barcode"] += 1
-            continue
-        listed = ingredients(label)
-        names = [i.name for i in listed]
-        statements: dict[str, list[str]] = label["statements"]
-        everything = " ".join([label["Product Name"], *names, *statements.get("Formulation", [])])
-        key = (label["Brand Name"].lower(), label["Product Name"].lower())
-        if not names or LEFT_OUT.search(everything) or concerns(everything) or key in seen:
-            left_out["repeat, no ingredients, or excluded for safety"] += 1
-            continue
-        if not same_item(label["Product Name"], label["Brand Name"], f"{o['title']} {o['handle']}"):
-            left_out["the store's page is for another product"] += 1
-            continue
-        seen.add(key)
-        said = [s for v in statements.values() for s in v]
-        marks = {clean(m.group()).lower() for s in said for m in DIET.finditer(s)}
-        found.append(
-            Supplement(
-                sku="SUP-0000",
-                name=clean(label["Product Name"]),
-                brand=clean(label["Brand Name"]),
-                form=form(label["Supplement Form [LanguaL]"]),
-                size=pack_size(count(label["Net Contents"]), o["title"]),
-                price_cents=o["price"],
-                price_date=o["read"],
-                in_stock=o["in_stock"],
-                store=o["store"].removeprefix("www."),
-                store_best_seller=o["best"],
-                product_url=f"https://{o['store']}/products/{o['handle']}",
-                image_url=o["image"],
-                barcode=o["code"].zfill(12),
-                label_id=label["DSLD ID"],
-                asin=amazon_ids.get(o["code"]),
-                serving_size=count(label["Serving Size"]),
-                ingredients=listed,
-                other_ingredients=label["other"],
-                suggested_use=clean(label["Suggested Use"]),
-                precautions=" ".join(dict.fromkeys(statements.get("Precautions", []))),
-                label_claims=allowed_claims(said),
-                label_marks=sorted(marks),
-                guide=guide_keys(names, guide),
-                for_children=bool(
-                    CHILDREN.search(f"{label['Brand Name']} {label['Product Name']}")
-                ),
-            )
-        )
+        made = record(o, label, guide, amazon_ids.get(o["code"])) if label else NO_LABEL
+        if isinstance(made, Supplement):
+            key = (made.brand.lower(), made.name.lower())
+            if key not in seen:
+                seen.add(key)
+                found.append(made)
+                continue
+            made = REPEAT
+        left_out[made] += 1
     picked = choose(found, size)
     products = [p.model_copy(update={"sku": f"SUP-{i:04d}"}) for i, p in enumerate(picked, 1)]
     print(f"{len(offers)} offers, {len(found)} joined to a label, {len(products)} chosen")
@@ -424,9 +462,8 @@ def main() -> None:
     parser.add_argument("--amazon", type=Path)
     args = parser.parse_args()
     inventory = build(args.work, args.size, args.amazon)
-    out = DATA_DIR / "supplements.json"
-    out.write_text(inventory.model_dump_json(indent=1, exclude_defaults=True) + "\n", "utf-8")
-    print(f"{len(inventory.products)} products written to {out}")
+    save(inventory)
+    print(f"{len(inventory.products)} products written")
 
 
 if __name__ == "__main__":

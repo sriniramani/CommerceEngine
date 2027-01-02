@@ -38,7 +38,7 @@ from src.catalog.store import DEFAULT_CATALOG_PATH
 from src.safety.intake import describe
 from src.safety.schemas import MemberProfile
 from src.studio.editions import Audience
-from src.supplements import finder, graph_rag
+from src.supplements import finder, graph_rag, nutrition_rag, plans
 
 logger = logging.getLogger("safeotc")
 # Reachable without signing in. The A2A route checks its own key.
@@ -344,6 +344,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def graph(body: SupplementQuestion, session: Member) -> graph_rag.Answer:
         """An answer with its evidence: the links walked, quoted studies and what was held back."""
         return graph_rag.ask(body.question, _about(session.sales.profile, body.about_me))
+
+    @app.post("/api/supplements/nutrition")
+    def nutrition(body: SupplementQuestion, session: Member) -> nutrition_rag.BookAnswer:
+        """An answer from the nutrition textbook, with the page of every quote."""
+        return nutrition_rag.ask(body.question, _about(session.sales.profile, body.about_me))
+
+    @app.post("/api/supplements/plan")
+    def plan(body: plans.PlanRequest, session: Member) -> plans.Plan:
+        """A food-first nutrition plan for an adult. The session's medicines are checked too."""
+        about = _about(session.sales.profile, body.about_me)[:500]
+        return plans.make(body.model_copy(update={"about_me": about}))
 
     @app.post("/api/supplements/together")
     def together(body: Together, session: Member) -> basket.Basket:

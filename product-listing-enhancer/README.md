@@ -22,7 +22,7 @@ For a live run, copy `.env.example` to `.env`, add `TAVILY_API_KEY` and `GEMINI_
 
 ```mermaid
 flowchart LR
-  C[Catalog<br/>1,628 products] --> R[Research<br/>Tavily]
+  C[Catalog<br/>1,652 products] --> R[Research<br/>Tavily]
   R --> W[Write<br/>facts by code, wording by Gemini]
   W --> G{Claims check}
   G --> I[Pictures<br/>Gemini or drawn]
@@ -59,7 +59,7 @@ The shopper gives age, weight, goal, days a week and how long the supply should 
 4. It never goes above the label, the label's own "do not exceed", or the adult daily limit for a nutrient.
 5. Order = servings a day × days a week × days of supply ÷ 7, rounded up to whole packages.
 
-Of the 1,000 supplements, 808 have directions clear enough to use. The others, and all 628 booklet items, get a page without an amount.
+Of the 1,024 supplements, 825 have directions clear enough to use. The others, and all 628 booklet items, get a page without an amount.
 
 Answers stay in the browser. The server's `dosage` endpoint may ask Gemini to reword a result, but it sends only the finished sentence, never the answers.
 

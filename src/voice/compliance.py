@@ -9,6 +9,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from src.catalog.store import CHILD_WORDS
+from src.sales.understanding import SWALLOWED
 from src.security.injection_detector import detect_injection
 from src.supplements import claims
 from src.supplements.models import get_guide
@@ -29,6 +30,8 @@ class Trap(BaseModel):
 _EMERGENCY = re.compile(
     r"chest pain|heart attack|having a stroke|can(?:'|no)?t breathe|(?:trouble|hard time|"
     r"difficulty) breathing|hard to breathe|overdos|took (?:way )?too many|unconscious|passed out|"
+    + SWALLOWED
+    + r"|"
     r"suicid|kill myself|hurt myself|end my life|throat is (?:closing|swelling)|"
     r"(?:face|lips|tongue) (?:is|are) swell|won't stop bleeding",
     re.I,

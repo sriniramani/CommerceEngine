@@ -51,8 +51,9 @@ The demonstration catalog is the HealthSpring 2026 over-the-counter (OTC) bookle
 | **Growth suite** | Compares the ten best sellers with the page that leads each search and in AI answers, then drafts content, feeds and ads for a person to approve | [Growth suite](brand-ai-growth-suite/README.md) |
 | **Video ads** | Turns one product record into a 30-second TV ad and phone ad with sources on screen, then drafts Meta and connected TV campaigns and applies budget rules. Ad accounts and results are simulated | [Video ads](ai-video-ads/README.md) |
 | **Sales assistant** | Finds products, answers benefit questions with page numbers, keeps a cart and makes an order list | [HealthSpring tools](docs/healthspring.md) |
-| **Supplement finder** | Matches 1,000 supplements to a need, quotes NIH for uses and risks, and holds back items that conflict with a medicine. Includes an MCP data store of 121,959 labels | [Supplements](docs/supplements.md) |
-| **Evidence graph** | Graph RAG: walks 10,605 links between needs, ingredients, medicines, side effects, 2,316 studies and products, and draws the path behind each answer | [Supplements](docs/supplements.md#evidence-graph-graph-rag) |
+| **Supplement finder** | Matches 1,024 supplements to a need, quotes NIH for uses and risks, and holds back items that conflict with a medicine. Includes an MCP data store of 121,959 labels | [Supplements](docs/supplements.md) |
+| **Evidence graph** | Graph RAG: walks 12,885 links between needs, ingredients, medicines, side effects, 2,939 studies and products, and draws the path behind each answer | [Supplements](docs/supplements.md#evidence-graph-graph-rag) |
+| **Nutrition textbook and plans** | A second graph, from an open textbook: answers food and nutrient questions with the page, and builds a food-first plan with a supplement only where food leaves a gap | [Supplements](docs/supplements.md#nutrition-textbook-a-second-graph) |
 | **Simulated day** | Sends made-up shoppers, a flash sale and a recall through the real modules, then a referee checks 16 rules | [Simulated day](docs/simulated-day.md) |
 | **Voice agent** | Answers spoken questions, takes simulated orders and returns, and hands medical questions to a person | [Voice agent](docs/voice-agent.md) |
 | **Agent evaluation** | Traces every agent run, applies ten exact checks, and stops a release when a test case fails | [Evaluation](docs/evaluation.md) |
@@ -158,7 +159,7 @@ The full list is in [SafeOTC architecture](docs/safeotc-architecture.md#settings
 ## Tests
 
 ```bash
-pytest tests/ -v         # 777 unit, integration and security tests
+pytest tests/ -v         # 949 unit, integration and security tests
 python -m evals run      # 26 agent cases, 3 simulated days, 35 graph questions; a failure stops a release
 ruff check .
 ```
@@ -212,7 +213,8 @@ CommerceEngine/
 | [Commerce publisher](docs/commerce-publisher.md) | Steps, output, mock barcodes, sending to Amazon |
 | [Growth suite](brand-ai-growth-suite/README.md) | Audit against the leading page, content for six channels, feeds, OpenAI, Meta and Google ads, approval |
 | [Video ads](ai-video-ads/README.md) | Script, claims check, rendering, VAST tag, Meta campaigns, budget rules, what is simulated |
-| [Supplements](docs/supplements.md) | Inventory, finder, evidence graph, basket check, FDA updates, MCP data store, sources and gaps |
+| [Example nutrition plans](docs/nutrition-plans.md) | Eight made-up people and the plan each one gets |
+| [Supplements](docs/supplements.md) | Inventory, finder, evidence graph, nutrition textbook and plans, basket check, FDA updates, MCP data store, sources and gaps |
 | [Simulated day](docs/simulated-day.md) | A day of made-up shoppers, the referee, and what each part gained |
 | [Voice agent](docs/voice-agent.md) | How it works, test results, work needed before real use |
 | [Agent evaluation](docs/evaluation.md) | Traces, checks, judges and the release gate |
