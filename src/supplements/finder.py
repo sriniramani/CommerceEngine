@@ -370,8 +370,21 @@ def as_sentence(about_me: str) -> str:
 
 def warning(entry: GuideEntry, flag: str, guide: Guide) -> str:
     """The NIH sentence that fits this person, word for word."""
+    return stated(entry, flag, guide) or entry.risks[0]
+
+
+def stated(entry: GuideEntry, flag: str, guide: Guide) -> str:
+    """The NIH sentence that is about this kind of person, or "" when we hold none."""
     about = guide.people[flag].about
-    return next((r for r in entry.risks if re.search(about, r, re.I)), entry.risks[0])
+    return next((r for r in entry.risks if re.search(about, r, re.I)), "")
+
+
+def caution(entry: GuideEntry, flag: str, guide: Guide) -> tuple[str, str]:
+    """Why to ask first, and NIH's words. It names NIH only when NIH's words say it."""
+    who, quote = guide.people[flag].name, stated(entry, flag, guide)
+    if quote:
+        return f"Ask first: NIH warns someone who {who}.", quote
+    return f"Ask first: we hold this back from anyone who {who}, as a precaution.", ""
 
 
 def _named(key: str, person: Person) -> list[str]:
@@ -580,10 +593,8 @@ def _find(question: str, about_me: str, use_model: bool, limit: int) -> Finding:
     for k in dict.fromkeys([k for k, _ in keys] + named):
         entry = guide.ingredients[k]
         if hit := [f for f in guide.people if f in person.flags & set(entry.caution)]:
-            why = f"Ask first: NIH warns someone who {guide.people[hit[0]].name}."
-            held.append(
-                Held(name=entry.name, why=why, quote=warning(entry, hit[0], guide), url=entry.url)
-            )
+            why, quote = caution(entry, hit[0], guide)
+            held.append(Held(name=entry.name, why=why, quote=quote, url=entry.url))
         elif why := listed(k, person):
             hit = listed_interaction(k, person.medicines, person.said)
             quote, url = f"Medicines named there: {', '.join(_named(k, person))}.", IDISK

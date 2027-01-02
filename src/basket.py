@@ -133,7 +133,11 @@ def _cautions(
             entry = guide.ingredients[key]
             if hit := [f for f in guide.people if f in flags & set(entry.caution)]:
                 why = who or f"someone who {guide.people[hit[0]].name}"
-                text = f"NIH has a warning about {entry.name} for {why}."
+                quote = finder.stated(entry, hit[0], guide)
+                text = (
+                    f"NIH has a warning about {entry.name} for {why}." if quote
+                    else f"As a precaution, ask first about {entry.name} for {why}."
+                )  # fmt: skip
                 if same := next((x for x in found if x.text == text), None):
                     same.skus.append(p.sku)
                     continue
@@ -141,7 +145,7 @@ def _cautions(
                     Problem(
                         kind=kind, level="ask", skus=[p.sku],
                         text=text,
-                        quote=finder.warning(entry, hit[0], guide), url=entry.url,
+                        quote=quote, url=entry.url,
                     )
                 )  # fmt: skip
     return found

@@ -47,13 +47,13 @@ jobs:
 
       - name: Ruff lint
         # The same folders as CODE in the Makefile.
-        run: ruff check src/ tests/ agents/ safeotc/ evals/ mcp_server/ deploy/ scripts/ brand-ai-growth-suite/ app.py
+        run: ruff check src/ tests/ agents/ safeotc/ evals/ mcp_server/ deploy/ scripts/ brand-ai-growth-suite/ storefront/*.py app.py
 
       - name: Ruff format check
-        run: ruff format --check src/ tests/ agents/ safeotc/ evals/ mcp_server/ deploy/ scripts/ brand-ai-growth-suite/ app.py
+        run: ruff format --check src/ tests/ agents/ safeotc/ evals/ mcp_server/ deploy/ scripts/ brand-ai-growth-suite/ storefront/*.py app.py
 
       - name: Compile-check
-        run: python -m compileall -q app.py src/ agents/ safeotc/ evals/ mcp_server/ deploy/ scripts/ brand-ai-growth-suite/
+        run: python -m compileall -q app.py src/ agents/ safeotc/ evals/ mcp_server/ deploy/ scripts/ brand-ai-growth-suite/ storefront/*.py
 
       - name: Run unit and security tests
         run: python -m pytest tests/unit/ tests/security/ tests/integration/test_platform.py -v --tb=short
@@ -155,6 +155,30 @@ jobs:
 
       - name: Make the sample page
         run: npm run enhance -- --file=examples/sample-sku.json --dry-run
+
+  storefront:
+    name: Storefront (types, page)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: storefront/web
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: storefront/web/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Check types and build the page
+        run: npm run build
 
   security-audit:
     name: Dependency security audit

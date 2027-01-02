@@ -424,7 +424,7 @@ def _interactions(question: str, asked: Asked, steps: list[str]) -> Answer:
             if group == "enzymes":
                 continue
             row = graph.medicines.get(key, {}).get(group)
-            nih = finder.warning(entry, group, guide) if entry and group in entry.caution else ""
+            nih = finder.stated(entry, group, guide) if entry and group in entry.caution else ""
             url = entry.url if entry else ""
             if not nih and (more := nih_interactions().get(key, {}).get(group)):
                 nih, url = more.quote, more.url
@@ -474,7 +474,7 @@ def _reverse(question: str, asked: Asked, steps: list[str]) -> Answer | None:
         to = walk.node("medicine", m, _short(m))
         for key, (name, _) in names().items():
             entry, row = guide.ingredients.get(key), graph.medicines.get(key, {}).get(m)
-            nih = finder.warning(entry, m, guide) if entry and m in entry.caution else ""
+            nih = finder.stated(entry, m, guide) if entry and m in entry.caution else ""
             if not (nih or row):
                 continue
             node = walk.node("ingredient", key, name, held=True)
@@ -549,14 +549,13 @@ def _hold(
     entry, name = guide.ingredients.get(key), names()[key][0]
     if entry:
         for flag in (f for f in guide.people if f in person.flags & set(entry.caution)):
-            words = finder.warning(entry, flag, guide)
-            who = guide.people[flag].name
+            why, words = finder.caution(entry, flag, guide)
             to = walk.node("medicine", flag, _short(flag))
             walk.edge(you, to, "told me about", "you")
-            walk.edge(node, to, "has a warning for", "NIH", url=entry.url, quote=words, warns=True)
+            says, source = ("has a warning for", "NIH") if words else ("is held back for", "us")
+            walk.edge(node, to, says, source, url=entry.url, quote=words, warns=True)
             found = found or HeldBack(
-                name=name, why=f"Ask first: NIH warns someone who {who}.",
-                source="NIH", url=entry.url, quote=words,
+                name=name, why=why, source=source, url=entry.url, quote=words,
             )  # fmt: skip
     if hit := listed_interaction(key, groups, said):
         row, hold = hit

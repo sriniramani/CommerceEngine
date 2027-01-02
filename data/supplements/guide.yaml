@@ -569,7 +569,7 @@ ingredients:
     url: https://www.nccih.nih.gov/health/st-johns-wort
     uses: []
     risks:
-      - For example, St. John’s wort can weaken the effects of many medicines, including crucially important medicines such as
+      - For example, St. John’s wort can weaken the effects of many medicines
       - Other side effects can include diarrhea, dizziness, trouble sleeping, restlessness, and skin tingling.
     caution: [any_medicine]
 
