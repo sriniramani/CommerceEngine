@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Simulated competitors, prices and seller facts for commerce publisher demos (`--demo`), always marked.
 - Video that takes five SKUs through every module, from stock list to checkout (`docs/end-to-end-demo.mp4`).
 - Overview video for brand owners and investors: problem, design, RAG and Graph RAG, workflow, commercial target and roadmap (`docs/investor-demo.mp4`).
+- Product page builder demo video: making, checking and approving one page, the safety fix it led to, and a quick run through the other modules (`docs/product-pages-demo.mp4`).
 - Video of the customer service agent answering in the SafeOTC shop (`docs/customer-service-demo.mp4`).
 - Technical video on the agentic AI design, its trade-offs and possible improvements (`docs/agentic-ai-deep-dive.mp4`).
 - Content demo (`python -m src.publisher.gallery`): drafts for every catalog item, with a page to browse and present them, and a short video (`docs/content-demo.mp4`).
